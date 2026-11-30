@@ -66,6 +66,8 @@ func main() {
 	setTheme(colors[selectedColorIndex])
 
 	err = win.Bind(func(w *ui.Window) error {
+		ui.SetHandler(w, "fetchUser", func() {
+		})
 		ui.SetData(w, "image1Path", images[selectedColorIndex][0])
 		ui.SetData(w, "image2Path", images[selectedColorIndex][1])
 		ui.SetData(w, "image3Path", images[selectedColorIndex][2])

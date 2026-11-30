@@ -1,18 +1,63 @@
 bridge {
-	isReviewsExpanded  bool
-	selectedSize       int
-	selectedImageIndex int
-	colors             []color
-	image1Path         string
-	image2Path         string
-	image3Path         string
-	selectedColorIndex int
-	isFavourite        bool
-	onToggleReviews    func()
-	onToggleFavourite  func()
-	onSelectColor      func(index int)
-	onSelectSize       func(size int)
-	onSelectImage      func(index int)
+	colors        []color
+	onSelectColor func(index int)
+}
+
+setup {
+	var isFavourite = false
+
+	var images = [][]string{
+		{
+			"goi://images/model1pink.jpg",
+			"goi://images/model2pink.png",
+			"goi://images/model3pink.png",
+		},
+		{
+			"goi://images/model1blue.jpg",
+			"goi://images/model2blue.png",
+			"goi://images/model3blue.png",
+		},
+		{
+			"goi://images/model1purple.jpg",
+			"goi://images/model2purple.png",
+			"goi://images/model3purple.jpg",
+		},
+	}
+	var imagePath1 = images[0][0]
+	var imagePath2 = images[0][1]
+	var imagePath3 = images[0][2]
+
+	func toggleFavourite() {
+		isFavourite = !isFavourite
+	}
+
+	var areReviewsExpanded = true
+
+	func toggleReviews() {
+		areReviewsExpanded = !areReviewsExpanded
+	}
+
+	var selectedSize = -1
+
+	func setSelectedSize(s int) {
+		selectedSize = s
+	}
+
+	var selectedImageIndex = 0
+
+	func setSelectedImageIndex(s int) {
+		selectedImageIndex = s
+	}
+
+	var selectedColorIndex int
+
+	func setSelectedColorIndex(s int) {
+		selectedColorIndex = s
+		imagePath1 = images[selectedColorIndex][0]
+		imagePath2 = images[selectedColorIndex][1]
+		imagePath3 = images[selectedColorIndex][2]
+		bridge.onSelectColor(s)
+	}
 }
 
 Window {
@@ -178,81 +223,58 @@ Window {
 								gap:            20
 
 								Image {
-									src:             bridge.image1Path
+									src:             imagePath1
 									width:           responsive {
 										base: 80%
 										md: 100%
 									}
 									height:          responsive {
 										base: 300
-										md: bridge.selectedImageIndex == 0 && window.width >= 768 ? 500 : 200
+										md: selectedImageIndex == 0 && window.width >= 768 ? 500 : 200
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         bridge.onSelectImage(0)
+									onClick:         setSelectedImageIndex(0)
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
 								}
 
 								Image {
-									src:             bridge.image2Path
+									src:             imagePath2
 									width:           responsive {
 										base: 80%
 										md: 100%
 									}
 									height:          responsive {
 										base: 300
-										md: bridge.selectedImageIndex == 1 && window.width >= 768 ? 500 : 200
+										md: selectedImageIndex == 1 && window.width >= 768 ? 500 : 200
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         bridge.onSelectImage(1)
+									onClick:         setSelectedImageIndex(1)
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
 								}
 
 								Image {
-									src:             bridge.image3Path
+									src:             imagePath3
 									width:           responsive {
 										base: 80%
 										md: 100%
 									}
 									height:          responsive {
 										base: 300
-										md: bridge.selectedImageIndex == 2 && window.width >= 768 ? 500 : 200
+										md: selectedImageIndex == 2 && window.width >= 768 ? 500 : 200
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         bridge.onSelectImage(2)
+									onClick:         setSelectedImageIndex(2)
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
 								}
-								// for i, imageList := range bridge.images {
-								// 	if i != bridge.selectedColorIndex {
-								// 		continue
-								// 	}
-								// for j, imagePath := range imageList {
-								// 	Image {
-								// 		src:             imagePath
-								// 		width:           responsive {
-								// 			base: 80%
-								// 			md: 100%
-								// 		}
-								// 		height:          responsive {
-								// 			base: 300
-								// 			md: bridge.selectedImageIndex == j && window.width >= 768 ? 500 : 200
-								// 		}
-								// 		radius:          20
-								// 		scrollSnapAlign: start
-								// 		onClick:         bridge.onSelectImage(j)
-								// 		transition:      height 500ms
-								// 		ripple:          true
-								// 	}
-								// }
-								// }
 							}
 
 							// content
@@ -340,12 +362,12 @@ Window {
 												Chip {
 													label:      formatf("%02d", i)
 													background: conditional {
-														i == bridge.selectedSize: theme.primaryContainer
+														i == selectedSize: theme.primaryContainer
 													}
 													labelColor: conditional {
-														i == bridge.selectedSize: theme.onPrimaryContainer
+														i == selectedSize: theme.onPrimaryContainer
 													}
-													onClick:    bridge.onSelectSize(i)
+													onClick:    setSelectedSize(i)
 												}
 											}
 										}
@@ -375,11 +397,11 @@ Window {
 												Rectangle {
 													background:      c
 													width:           48
-													height:          bridge.selectedColorIndex == i ? 40 : 20
+													height:          selectedColorIndex == i ? 40 : 20
 													radius:          10
-													borderThickness: bridge.selectedColorIndex == i ? 2 : 0
+													borderThickness: selectedColorIndex == i ? 2 : 0
 													borderColor:     theme.onSurface
-													onClick:         bridge.onSelectColor(i)
+													onClick:         setSelectedColorIndex(i)
 													transition:      height 200ms
 												}
 											}
@@ -400,20 +422,21 @@ Window {
 											radius:     10
 											flex:       1
 											height:     100%
+											disabled:   selectedSize == -1
 										}
 
 										IconButton {
 											icon:       favorite
 											iconColor:  conditional {
-												bridge.isFavourite: red
+												isFavourite: red
 											}
-											filledIcon: bridge.isFavourite
+											filledIcon: isFavourite
 											variant:    tonal
 											background: theme.primaryContainer
 											radius:     10
 											height:     100%
 											width:      50
-											onClick:    bridge.onToggleFavourite()
+											onClick:    toggleFavourite()
 										}
 									}
 
@@ -435,8 +458,8 @@ Window {
 										padding:    10
 										marginTop:  10
 										gap:        conditional {
-											!bridge.isReviewsExpanded: 0
-											bridge.isReviewsExpanded: 6
+											!areReviewsExpanded: 0
+											areReviewsExpanded: 6
 										}
 										background: theme.secondaryContainer
 										radius:     10
@@ -449,9 +472,9 @@ Window {
 											crossAxisAlign: center
 											background:     theme.surfaceContainer
 											radiusTop:      5
-											radiusBottom:   bridge.isReviewsExpanded ? 0 : 5
+											radiusBottom:   areReviewsExpanded ? 0 : 5
 											transition:     radiusBottom 200ms
-											onClick:        bridge.onToggleReviews()
+											onClick:        toggleReviews()
 
 											Text {
 												text: "Ratings and Reviews"
@@ -459,21 +482,21 @@ Window {
 											}
 
 											Icon {
-												icon: bridge.isReviewsExpanded ? keyboard_arrow_up : keyboard_arrow_down
+												icon: areReviewsExpanded ? keyboard_arrow_up : keyboard_arrow_down
 											}
 										}
 
 										Column {
 											height:       conditional {
-												!bridge.isReviewsExpanded: 0
-												bridge.isReviewsExpanded: 120
+												!areReviewsExpanded: 0
+												areReviewsExpanded: 120
 											}
 											padding:      10
 											background:   theme.surfaceContainer
 											radiusBottom: 5
 											opacity:      conditional {
-												!bridge.isReviewsExpanded: 0
-												bridge.isReviewsExpanded: 1
+												!areReviewsExpanded: 0
+												areReviewsExpanded: 1
 											}
 											transition:   height 500ms, opacity 500ms
 
@@ -517,11 +540,11 @@ Window {
 
 				// NavigationBar Bottom
 				Positioned {
-					visible: responsive {
-						base: true
-						md: false
+					bottom:     responsive {
+						base: 0
+						md: -80
 					}
-					bottom:  0
+					transition: bottom 500ms
 
 					NavigationBar {
 						NavigationItem {
@@ -554,14 +577,15 @@ Window {
 
 				// Shopping Cart
 				Positioned {
-					bottom: responsive {
+					bottom:     responsive {
 						base: 100
 						md: 20
 					}
-					right:  responsive {
-						base: -1
+					right:      responsive {
+						base: nil
 						md: 20
 					}
+					transition: right 500ms, bottom 500ms
 
 					Row {
 						background:     theme.primaryContainer
