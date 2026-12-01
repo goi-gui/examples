@@ -1,6 +1,6 @@
 // Command popover shows the Popover component: three alignments, a panel that
 // flips above the bottom edge instead of leaving the window, and a design that
-// opens one panel through a bridge value and the Popover's show property.
+// opens one panel through a store value and the Popover's show property.
 //
 // Run with: make popover (or cd popover && goi run)
 package main
@@ -31,17 +31,17 @@ func main() {
 	err = win.Bind(func(w *ui.Window) error {
 		// The design shows the panel whose key matches this value; clicking the
 		// anchor toggles it.
-		if err := ui.SetHandler(w, "onOpen", func(which string) {
+		if err := w.Store("App").SetHandler("onOpen", func(which string) {
 			if open == which {
 				open = ""
 			} else {
 				open = which
 			}
-			ui.SetData(w, "open", open)
+			w.Store("App").SetData("open", open)
 		}); err != nil {
 			return err
 		}
-		ui.SetData(w, "open", open)
+		w.Store("App").SetData("open", open)
 		return nil
 	})
 	if err != nil {

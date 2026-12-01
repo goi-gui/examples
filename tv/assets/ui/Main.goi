@@ -1,4 +1,4 @@
-bridge {
+store App {
 	channels             []Channel
 	selectedChannelIndex int
 	selectedChannelName  string
@@ -30,11 +30,11 @@ Window {
 				mainAxisAlign:  center
 				crossAxisAlign: center
 
-				if bridge.selectedChannelURL != "" {
+				if store.App.selectedChannelURL != "" {
 					Stack {
 						Video {
 							id:       video
-							src:      bridge.selectedChannelURL
+							src:      store.App.selectedChannelURL
 							width:    100%
 							height:   100%
 							autoplay: true
@@ -47,7 +47,7 @@ Window {
 
 							IconButton {
 								icon:    fullscreen
-								onClick: video.fullscreen()
+								onClick: video.fullscreen
 							}
 						}
 					}
@@ -81,15 +81,15 @@ Window {
 				List {
 					flex: 1
 
-					for i, channel := range bridge.channels {
+					for i, channel := range store.App.channels {
 						ListItem {
 							label:      channel.Name
-							onClick:    bridge.onChannelPick(i)
+							onClick:    func() { store.App.onChannelPick(i) }
 							background: conditional {
-								i == bridge.selectedChannelIndex: theme.primary
+								i == store.App.selectedChannelIndex: theme.primary
 							}
 							labelColor: conditional {
-								i == bridge.selectedChannelIndex: theme.onPrimary
+								i == store.App.selectedChannelIndex: theme.onPrimary
 							}
 						}
 					}
@@ -103,7 +103,7 @@ Window {
 
 			IconButton {
 				icon:    menu
-				onClick: bridge.toggleChannelList()
+				onClick: store.App.toggleChannelList
 			}
 		}
 	}

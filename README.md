@@ -89,7 +89,7 @@ and a card page that scrolls down.
 ### popover
 
 The Popover component: three alignments, a panel that flips above the bottom edge
-instead of leaving the window, and one panel kept open through a bridge value.
+instead of leaving the window, and one panel kept open through a store value.
 
 | Light | Dark |
 | --- | --- |
@@ -100,7 +100,7 @@ instead of leaving the window, and one panel kept open through a bridge value.
 One picture, two pages: the card's thumbnail and the detail page's full picture
 are the same `Hero` with a shared `tag`, so opening the page flies the picture
 from one box to the other while the rest of the page swaps. Go only flips a
-bridge bool.
+store bool.
 
 | Light | Dark |
 | --- | --- |
@@ -110,7 +110,7 @@ bridge bool.
 
 ### bridge
 
-The design calls Go handlers through a `bridge` block, and a fragment receives
+The design declares named handlers in a `store` block, and a fragment receives
 one of those values and one of those handlers as props. Every event is appended
 to the log.
 
@@ -121,8 +121,8 @@ to the log.
 ### datalist
 
 A list the design draws from data the app holds: the `.goi` file declares the
-values and handlers, Go fills them with `ui.SetData` and `ui.SetHandler`, and the
-`for … range` loop builds the rows.
+values and handlers, Go fills them with `Store.SetData` and `Store.SetHandler`,
+and the `for … range` loop builds the rows.
 
 | Light | Dark |
 | --- | --- |
@@ -139,7 +139,7 @@ selects it, and Go can sort or select too.
 
 ### format
 
-The `formatf` builtin: every text is interpolated from the bridge, the button
+The `formatf` builtin: every text is interpolated from the store, the button
 writes a new count from Go, and each line follows it on the next frame.
 
 | Light | Dark |
@@ -280,7 +280,7 @@ the same methods a design calls by id.
 
 ### tv
 
-A live television player. The channel list is bridge data filled from Go, and
+A live television player. The channel list is store data filled from Go, and
 picking a row sets the URL the `Video` plays; the list itself slides in and out
 with a tween on its width, driven from a Go handler. The channels are public HLS
 streams, so it needs network access.
@@ -291,7 +291,7 @@ streams, so it needs network access.
 
 ### search
 
-The smallest bridge: a text field and a filled button, both sending the field's
+The smallest store: a text field and a filled button, both sending the field's
 text to a Go handler.
 
 | Light | Dark |
@@ -302,7 +302,7 @@ text to a Go handler.
 
 A whole app: the Turkish Süper Lig table with zone colours, team badges and each
 team's last five results, built from a JSON file and a `for … range` over the
-rows. The switch in the corner changes the scheme through a bridge handler.
+rows. The switch in the corner changes the scheme through a store handler.
 
 | Light | Dark |
 | --- | --- |

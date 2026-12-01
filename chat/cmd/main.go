@@ -66,39 +66,43 @@ func main() {
 				Mine:   true,
 			})
 			input.Text.Set("")
-			ui.SetData(w, "messages", messages)
+			w.Store("App").SetData("messages", messages)
 			// Sending is an explicit jump to the newest line, even when the
 			// reader had scrolled away.
 			chat.AutoScrollSmooth(true, 200*time.Millisecond)
 			atEnd = true
-			ui.SetData(w, "atEnd", true)
+			w.Store("App").SetData("atEnd", true)
 		}
-		ui.SetHandler(w, "onSend", send)
-		ui.SetHandler(w, "onSendCurrent", func() { send(input.Text.Get()) })
-		ui.SetHandler(w, "onScroll", func(x, y, maxY, progress float64, byUser bool) {
+		w.Store("App").SetHandler("onSend", send)
+		w.Store("App").SetHandler("onSendCurrent", func() { send(input.Text.Get()) })
+		w.Store("App").SetHandler("onScroll", func(x, y, maxX, maxY float64, byUser bool) {
 			if !byUser {
 				return
+			}
+			progress := 1.0
+			if maxY > 0 {
+				progress = y / maxY
 			}
 			at := maxY <= 0 || progress >= 1
 			if at != atEnd {
 				atEnd = at
-				ui.SetData(w, "atEnd", at)
+				w.Store("App").SetData("atEnd", at)
 			}
 		})
-		ui.SetHandler(w, "onAtEnd", func() {
+		w.Store("App").SetHandler("onAtEnd", func() {
 			if !atEnd {
 				atEnd = true
-				ui.SetData(w, "atEnd", true)
+				w.Store("App").SetData("atEnd", true)
 			}
 		})
-		ui.SetHandler(w, "onJump", func() {
+		w.Store("App").SetHandler("onJump", func() {
 			chat.AutoScrollSmooth(true, 250*time.Millisecond)
 			atEnd = true
-			ui.SetData(w, "atEnd", true)
+			w.Store("App").SetData("atEnd", true)
 		})
 
-		ui.SetData(w, "messages", messages)
-		ui.SetData(w, "atEnd", atEnd)
+		w.Store("App").SetData("messages", messages)
+		w.Store("App").SetData("atEnd", atEnd)
 		return nil
 	})
 	if err != nil {
@@ -112,7 +116,7 @@ func main() {
 				m := incoming[i%len(incoming)]
 				m.Time = time.Now().Format("15:04")
 				messages = append(messages, m)
-				ui.SetData(win, "messages", messages)
+				win.Store("App").SetData("messages", messages)
 			})
 		}
 	}()

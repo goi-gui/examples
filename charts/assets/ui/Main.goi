@@ -18,7 +18,7 @@
 // A legend entry is a switch: clicking it hides that series and clicking again
 // brings it back, and the value scale follows what is left.
 
-bridge {
+store App {
 	onPick func(name string, index int)
 }
 
@@ -47,7 +47,7 @@ Window {
 				legend:   true
 				points:   true
 				smooth:   true
-				onSelect: bridge.onPick("line", event)
+				onSelect: func(value int) { store.App.onPick("line", value) }
 			}
 
 			AreaChart {
@@ -56,7 +56,7 @@ Window {
 				height:   240
 				stacked:  true
 				legend:   true
-				onSelect: bridge.onPick("area", event)
+				onSelect: func(value int) { store.App.onPick("area", value) }
 			}
 		}
 
@@ -69,7 +69,7 @@ Window {
 				height:   240
 				legend:   true
 				values:   true
-				onSelect: bridge.onPick("bar", event)
+				onSelect: func(value int) { store.App.onPick("bar", value) }
 			}
 
 			PieChart {
@@ -80,7 +80,7 @@ Window {
 				legend:      true
 				values:      true
 				startAngle:  -90
-				onSelect:    bridge.onPick("pie", event)
+				onSelect:    func(value int) { store.App.onPick("pie", value) }
 				categories:  ["Direct", "Search", "Social", "Email"]
 
 				// One colour per slice: a role follows the scheme, the literal
@@ -96,7 +96,7 @@ Window {
 				flex:     1
 				height:   240
 				points:   true
-				onSelect: bridge.onPick("scatter", event)
+				onSelect: func(value int) { store.App.onPick("scatter", value) }
 			}
 		}
 
@@ -110,7 +110,7 @@ Window {
 				legend:   true
 				points:   true
 				values:   false
-				onSelect: bridge.onPick("radar", event)
+				onSelect: func(value int) { store.App.onPick("radar", value) }
 			}
 
 			// A chart can hold its own data: this gauge needs no Go at all.
@@ -119,7 +119,7 @@ Window {
 				width:    320
 				height:   260
 				max:      100
-				onSelect: bridge.onPick("gauge", event)
+				onSelect: func(value int) { store.App.onPick("gauge", value) }
 
 				ChartSeries {
 					label:  "Uptime"

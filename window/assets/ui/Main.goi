@@ -4,7 +4,7 @@
 //
 // Run with: go run -ldflags=-linkmode=internal ./window
 
-bridge {
+store App {
 	SetMin      func()
 	ClearLimits func()
 	Minimize    func()
@@ -137,22 +137,22 @@ Window {
 
 						Button {
 							label:   "Minimize"
-							onClick: bridge.Minimize()
+							onClick: store.App.Minimize
 						}
 
 						Button {
 							label:   "Maximize"
-							onClick: bridge.Maximize()
+							onClick: store.App.Maximize
 						}
 
 						Button {
 							label:   "Set min 600×500"
-							onClick: bridge.SetMin()
+							onClick: store.App.SetMin
 						}
 
 						Button {
 							label:   "Clear limits"
-							onClick: bridge.ClearLimits()
+							onClick: store.App.ClearLimits
 						}
 					}
 				}

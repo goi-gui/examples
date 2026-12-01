@@ -60,16 +60,16 @@ func main() {
 				render(w)
 			})
 		}
-		if err := ui.SetHandler(w, "SetMin", func() { setMin(600, 900) }); err != nil {
+		if err := w.Store("App").SetHandler("SetMin", func() { setMin(600, 900) }); err != nil {
 			return err
 		}
-		if err := ui.SetHandler(w, "ClearLimits", func() { setMin(-1, -1) }); err != nil {
+		if err := w.Store("App").SetHandler("ClearLimits", func() { setMin(-1, -1) }); err != nil {
 			return err
 		}
-		if err := ui.SetHandler(w, "Minimize", func() { w.Minimize() }); err != nil {
+		if err := w.Store("App").SetHandler("Minimize", func() { w.Minimize() }); err != nil {
 			return err
 		}
-		if err := ui.SetHandler(w, "Maximize", func() { w.SetMaximized(!w.Maximized()) }); err != nil {
+		if err := w.Store("App").SetHandler("Maximize", func() { w.SetMaximized(!w.Maximized()) }); err != nil {
 			return err
 		}
 		return nil

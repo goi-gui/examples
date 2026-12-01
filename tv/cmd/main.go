@@ -1,4 +1,4 @@
-// Command tv shows a live television player: the channel list is bridge data
+// Command tv shows a live television player: the channel list is store data
 // filled from Go, and picking a row sets the URL the Video plays.
 //
 // Run with: make tv (or cd tv && goi run)
@@ -29,19 +29,19 @@ func main() {
 	isChannelListOpen := true
 
 	err = win.Bind(func(w *ui.Window) error {
-		ui.SetData(w, "channels", channels)
-		ui.SetData(w, "selectedChannelIndex", -1)
-		ui.SetData(w, "selectedChannelURL", "")
-		ui.SetHandler(w, "onChannelPick", func(index int) {
+		w.Store("App").SetData("channels", channels)
+		w.Store("App").SetData("selectedChannelIndex", -1)
+		w.Store("App").SetData("selectedChannelURL", "")
+		w.Store("App").SetHandler("onChannelPick", func(index int) {
 			selectedChannel := channels[index]
-			ui.SetData(w, "selectedChannelIndex", index)
-			ui.SetData(w, "selectedChannelName", selectedChannel.Name)
-			ui.SetData(w, "selectedChannelURL", selectedChannel.URL)
+			w.Store("App").SetData("selectedChannelIndex", index)
+			w.Store("App").SetData("selectedChannelName", selectedChannel.Name)
+			w.Store("App").SetData("selectedChannelURL", selectedChannel.URL)
 		})
 
 		channelListBG := w.MustByID[*ui.Column]("channelListBG")
 
-		ui.SetHandler(w, "toggleChannelList", func() {
+		w.Store("App").SetHandler("toggleChannelList", func() {
 			if isChannelListOpen {
 				isChannelListOpen = !isChannelListOpen
 				app.Tween(200*time.Millisecond, ui.Standard, func(f float64) {

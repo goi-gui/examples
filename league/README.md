@@ -29,18 +29,18 @@ The data lives in `data/super_lig.json`, one object per team. `main.go` reads it
 and hands the slice to the design in `Bind`:
 
 ```go
-ui.SetData(w, "teams", teams)
+w.Store("App").SetData("teams", teams)
 ```
 
-The design declares that slice as a bridge type and repeats a row for each entry:
+The design declares that slice as a store type and repeats a row for each entry:
 
 ```goi
-bridge {
+store App {
 	teams []Team
 }
 
 Table {
-	for i, team := range bridge.teams {
+	for i, team := range store.App.teams {
 		TableRow {
 			background: conditional {
 				i == 0 || i == 1: "#0000ff66"
@@ -59,7 +59,7 @@ value — `formatf("%d", team.points)`, `team.goalsFor - team.goalsAgainst`, the
 `conditional` that picks a W/D/L dot — is an expression. The Go side only parses
 the JSON and swaps the theme.
 
-`ui.SetData` rebuilds the rows, which is what makes the table follow a new season
+`Store.SetData` rebuilds the rows, which is what makes the table follow a new season
 without touching the design. A hot reload re-runs `Bind`, so the data stays
 correct while the layout is edited.
 
@@ -83,7 +83,7 @@ keeps its row and shows an empty badge box instead of failing.
 
 ## What it demonstrates
 
-- a bridge slice and `ui.SetData` driving `for … range` rows
+- a store slice and `Store.SetData` driving `for … range` rows
 - `conditional { … }` as a value, not a statement
 - `Table` with sorting, striping, a sticky header and a scroll area
 - `app.systemMode` / `app.mode` for a light/dark switch that starts from the

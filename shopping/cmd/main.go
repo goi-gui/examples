@@ -66,45 +66,45 @@ func main() {
 	setTheme(colors[selectedColorIndex])
 
 	err = win.Bind(func(w *ui.Window) error {
-		ui.SetHandler(w, "fetchUser", func() {
+		w.Store("App").SetHandler("fetchUser", func() {
 		})
-		ui.SetData(w, "image1Path", images[selectedColorIndex][0])
-		ui.SetData(w, "image2Path", images[selectedColorIndex][1])
-		ui.SetData(w, "image3Path", images[selectedColorIndex][2])
-		ui.SetData(w, "selectedImageIndex", selectedImageIndex)
-		ui.SetData(w, "isReviewsExpanded", isReviewsExpanded)
-		ui.SetData(w, "selectedSize", selectedSize)
-		ui.SetData(w, "colors", colors)
-		ui.SetData(w, "selectedColorIndex", selectedColorIndex)
-		ui.SetData(w, "isFavourite", isFavourite)
+		w.Store("App").SetData("image1Path", images[selectedColorIndex][0])
+		w.Store("App").SetData("image2Path", images[selectedColorIndex][1])
+		w.Store("App").SetData("image3Path", images[selectedColorIndex][2])
+		w.Store("App").SetData("selectedImageIndex", selectedImageIndex)
+		w.Store("App").SetData("isReviewsExpanded", isReviewsExpanded)
+		w.Store("App").SetData("selectedSize", selectedSize)
+		w.Store("App").SetData("colors", colors)
+		w.Store("App").SetData("selectedColorIndex", selectedColorIndex)
+		w.Store("App").SetData("isFavourite", isFavourite)
 
-		ui.SetHandler(w, "onToggleReviews", func() {
+		w.Store("App").SetHandler("onToggleReviews", func() {
 			isReviewsExpanded = !isReviewsExpanded
-			ui.SetData(w, "isReviewsExpanded", isReviewsExpanded)
+			w.Store("App").SetData("isReviewsExpanded", isReviewsExpanded)
 		})
 
-		ui.SetHandler(w, "onToggleFavourite", func() {
+		w.Store("App").SetHandler("onToggleFavourite", func() {
 			isFavourite = !isFavourite
-			ui.SetData(w, "isFavourite", isFavourite)
+			w.Store("App").SetData("isFavourite", isFavourite)
 		})
 
-		ui.SetHandler(w, "onSelectColor", func(index int) {
+		w.Store("App").SetHandler("onSelectColor", func(index int) {
 			selectedColorIndex = index
 			setTheme(colors[selectedColorIndex])
-			ui.SetData(w, "selectedColorIndex", selectedColorIndex)
-			ui.SetData(w, "image1Path", images[selectedColorIndex][0])
-			ui.SetData(w, "image2Path", images[selectedColorIndex][1])
-			ui.SetData(w, "image3Path", images[selectedColorIndex][2])
+			w.Store("App").SetData("selectedColorIndex", selectedColorIndex)
+			w.Store("App").SetData("image1Path", images[selectedColorIndex][0])
+			w.Store("App").SetData("image2Path", images[selectedColorIndex][1])
+			w.Store("App").SetData("image3Path", images[selectedColorIndex][2])
 		})
 
-		ui.SetHandler(w, "onSelectSize", func(size int) {
+		w.Store("App").SetHandler("onSelectSize", func(size int) {
 			selectedSize = size
-			ui.SetData(w, "selectedSize", selectedSize)
+			w.Store("App").SetData("selectedSize", selectedSize)
 		})
 
-		ui.SetHandler(w, "onSelectImage", func(index int) {
+		w.Store("App").SetHandler("onSelectImage", func(index int) {
 			selectedImageIndex = index
-			ui.SetData(w, "selectedImageIndex", selectedImageIndex)
+			w.Store("App").SetData("selectedImageIndex", selectedImageIndex)
 		})
 		return nil
 	})

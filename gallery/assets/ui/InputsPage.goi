@@ -253,7 +253,7 @@ Column {
 			$trailing {
 				IconButton {
 					icon:    visibility
-					onClick: password.setObscureText(false)
+					onClick: func() { password.setObscureText(false) }
 				}
 			}
 		}

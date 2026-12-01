@@ -1,6 +1,6 @@
 // Command datalist shows a list a design draws from data the app holds.
 //
-// The design declares its values and handlers in a `bridge` block; Go fills the
+// The design declares its values and handlers in a `store` block; Go fills the
 // values with ui.SetData and the handlers with ui.SetHandler.
 // Run with: make datalist (or cd datalist && goi run)
 package main
@@ -42,31 +42,31 @@ func main() {
 	// fetch stands in for an API call. It loads for a moment, then sets the
 	// list; the design rebuilds its rows by itself.
 	fetch := func() {
-		ui.SetData(win, "loading", true)
+		win.Store("App").SetData("loading", true)
 		go func() {
 			time.Sleep(1 * time.Second)
 			// The tree belongs to the UI goroutine, so the result is posted.
 			app.Post(func() {
-				ui.SetData(win, "loading", false)
-				ui.SetData(win, "tickets", tickets)
-				ui.SetData(win, "count", len(tickets))
+				win.Store("App").SetData("loading", false)
+				win.Store("App").SetData("tickets", tickets)
+				win.Store("App").SetData("count", len(tickets))
 			})
 		}()
 	}
 
 	err = win.Bind(func(w *ui.Window) error {
-		if err := ui.SetHandler(w, "onReload", fetch); err != nil {
+		if err := w.Store("App").SetHandler("onReload", fetch); err != nil {
 			return err
 		}
-		if err := ui.SetHandler(w, "onOpen", func(title string) {
+		if err := w.Store("App").SetHandler("onOpen", func(title string) {
 			fmt.Println("open:", title)
 		}); err != nil {
 			return err
 		}
 		// Bind runs again on every reload; re-applying is cheap and idempotent.
-		ui.SetData(w, "loading", false)
-		ui.SetData(w, "tickets", tickets)
-		ui.SetData(w, "count", len(tickets))
+		w.Store("App").SetData("loading", false)
+		w.Store("App").SetData("tickets", tickets)
+		w.Store("App").SetData("count", len(tickets))
 		return nil
 	})
 	if err != nil {

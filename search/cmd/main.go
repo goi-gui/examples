@@ -18,8 +18,15 @@ func main() {
 	}
 
 	win.Bind(func(w *ui.Window) error {
-		ui.SetHandler(w, "onSearch", func(term string) {
+		w.Store("App").SetHandler("onSearch", func(term string) {
 			fmt.Println("searching:", term)
+		})
+		w.Store("App").SetHandler("onSearchCurrent", func() {
+			field, err := w.ByID[*ui.TextField]("searchTF")
+			if err != nil {
+				return
+			}
+			fmt.Println("searching:", field.Text.Get())
 		})
 		return nil
 	})

@@ -1,8 +1,8 @@
 // Seed: one colour, a whole scheme.
 
-bridge {
+store App {
 	onToggleScheme    func(isDark bool)
-	onSetSeedColor    func(c color)
+	onSetSeedColor    func(c string)
 	onOpenSeedPicker  func()
 	pickerOpen        bool
 	pickerText        string
@@ -53,20 +53,20 @@ Window {
 
 			Popover {
 				align: start
-				show:  bridge.pickerOpen
+				show:  store.App.pickerOpen
 
 				Button {
 					label:   "Choose seed colour"
-					onClick: bridge.onOpenSeedPicker()
+					onClick: store.App.onOpenSeedPicker
 				}
 
 				$popover {
 					ColorPicker {
 						id:       seedPicker
 						label:    "Seed colour"
-						text:     bridge.pickerText
-						onOK:     bridge.onSetSeedColor(event)
-						onCancel: bridge.onCloseSeedPicker()
+						text:     store.App.pickerText
+						onOK:     store.App.onSetSeedColor
+						onCancel: store.App.onCloseSeedPicker
 					}
 				}
 			}
@@ -81,7 +81,7 @@ Window {
 					height:     30
 					radius:     15
 					cursor:     pointer
-					onClick:    bridge.onSetSeedColor("#411f89")
+					onClick:    func() { store.App.onSetSeedColor("#411f89") }
 				}
 
 				Rectangle {
@@ -90,7 +90,7 @@ Window {
 					height:     30
 					radius:     15
 					cursor:     pointer
-					onClick:    bridge.onSetSeedColor("#ff0000")
+					onClick:    func() { store.App.onSetSeedColor("#ff0000") }
 				}
 
 				Rectangle {
@@ -99,7 +99,7 @@ Window {
 					height:     30
 					radius:     15
 					cursor:     pointer
-					onClick:    bridge.onSetSeedColor("#00ff00")
+					onClick:    func() { store.App.onSetSeedColor("#00ff00") }
 				}
 
 				Rectangle {
@@ -108,7 +108,7 @@ Window {
 					height:     30
 					radius:     15
 					cursor:     pointer
-					onClick:    bridge.onSetSeedColor("#ffff00")
+					onClick:    func() { store.App.onSetSeedColor("#ffff00") }
 				}
 			}
 
@@ -118,7 +118,7 @@ Window {
 				iconOn:   dark_mode
 				iconOff:  light_mode
 				label:    app.dark ? "Dark" : "Light"
-				onToggle: bridge.onToggleScheme(event)
+				onToggle: store.App.onToggleScheme
 			}
 
 			Card {

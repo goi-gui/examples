@@ -1,4 +1,4 @@
-bridge {
+store Table {
 	people []person
 }
 
@@ -99,7 +99,7 @@ Column {
 			sortable: true
 		}
 
-		for i, p := range bridge.people {
+		for i, p := range store.Table.people {
 			TableRow {
 				TableCell {
 					value: p.name

@@ -36,11 +36,11 @@ func main() {
 	defineTheme(win, seed)
 
 	hidePicker := func(w *ui.Window) {
-		ui.SetData(w, "pickerOpen", false)
+		w.Store("App").SetData("pickerOpen", false)
 	}
 
 	if err := win.Bind(func(w *ui.Window) error {
-		ui.SetHandler(w, "onSetSeedColor", func(hex string) {
+		w.Store("App").SetHandler("onSetSeedColor", func(hex string) {
 			color, ok := parseSeed(hex)
 			if !ok {
 				return
@@ -50,17 +50,17 @@ func main() {
 			hidePicker(w)
 		})
 
-		ui.SetData(w, "pickerOpen", false)
-		ui.SetData(w, "pickerText", fmt.Sprintf("#%06x", seed>>8))
+		w.Store("App").SetData("pickerOpen", false)
+		w.Store("App").SetData("pickerText", fmt.Sprintf("#%06x", seed>>8))
 
-		ui.SetHandler(w, "onOpenSeedPicker", func() {
-			ui.SetData(w, "pickerText", fmt.Sprintf("#%06x", seed>>8))
-			ui.SetData(w, "pickerOpen", true)
+		w.Store("App").SetHandler("onOpenSeedPicker", func() {
+			w.Store("App").SetData("pickerText", fmt.Sprintf("#%06x", seed>>8))
+			w.Store("App").SetData("pickerOpen", true)
 		})
 
-		ui.SetHandler(w, "onCloseSeedPicker", func() { hidePicker(w) })
+		w.Store("App").SetHandler("onCloseSeedPicker", func() { hidePicker(w) })
 
-		ui.SetHandler(w, "onToggleScheme", func(isDark bool) {
+		w.Store("App").SetHandler("onToggleScheme", func(isDark bool) {
 			if isDark {
 				w.Root().Theme.Set("darkFromSeed")
 				return

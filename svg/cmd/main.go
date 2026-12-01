@@ -30,7 +30,7 @@ func main() {
 	if err := win.Bind(func(w *ui.Window) error {
 		icon := w.MustByID[*ui.SVG]("live")
 		label := w.MustByID[*ui.Text]("liveColor")
-		if err := ui.SetHandler(w, "Pick", func(index int) {
+		if err := w.Store("App").SetHandler("Pick", func(index int) {
 			icon.Color.Set(colors[index])
 			label.Text.Set(names[index])
 		}); err != nil {
@@ -52,7 +52,7 @@ func main() {
 			inline.SetDataBytes([]byte(docs[1]))
 		}
 		draw(0)
-		return ui.SetHandler(w, "Draw", draw)
+		return w.Store("App").SetHandler("Draw", draw)
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

@@ -1,3 +1,8 @@
+store Charts {
+	uptime float64
+	direct float64
+}
+
 // Charts: every kind in one page, and every one of them holds its own data in
 // the design. No Go fills these: `categories` names the points, each
 // ChartSeries child is one series, and `colors` gives a pie one colour per
@@ -265,12 +270,12 @@ Column {
 		spacing: 8
 
 		Text {
-			text: "A list item may read a bridge variable"
+			text: "A list item may read a store.Charts variable"
 			role: "labelLarge"
 		}
 
 		Text {
-			text:  "bridge.uptime is set from Go, so the gauge follows it without a SetData call: every list item is an ordinary value, and the chart rebuilds when it changes."
+			text:  "store.Charts.uptime is set from Go, so the gauge follows it without a SetData call: every list item is an ordinary value, and the chart rebuilds when it changes."
 			role:  "bodyMedium"
 			wrap:  true
 			width: 640
@@ -288,7 +293,7 @@ Column {
 
 				ChartSeries {
 					label:  "Uptime"
-					values: [bridge.uptime]
+					values: [store.Charts.uptime]
 				}
 			}
 
@@ -300,7 +305,7 @@ Column {
 				categories:  ["Direct", "Search", "Social"]
 
 				ChartSeries {
-					values: [bridge.direct, 27, 18]
+					values: [store.Charts.direct, 27, 18]
 					colors: [theme.primary, theme.tertiary, customColor.accent]
 				}
 			}

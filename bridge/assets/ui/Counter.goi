@@ -1,6 +1,6 @@
 // Counter: a fragment that owns none of its state. The instance passes the
 // value it shows and the handler its buttons call, so this file never mentions
-// `bridge` at all.
+// `store.App` at all.
 
 props {
 	Label  string
@@ -25,18 +25,18 @@ Card {
 			Button {
 				label:   "-1"
 				variant: tonal
-				onClick: props.OnStep(-1)
+				onClick: func() { props.OnStep(-1) }
 			}
 
 			Button {
 				label:   "+1"
-				onClick: props.OnStep(1)
+				onClick: func() { props.OnStep(1) }
 			}
 
 			Button {
 				label:   "+10"
 				variant: tonal
-				onClick: props.OnStep(10)
+				onClick: func() { props.OnStep(10) }
 			}
 		}
 	}

@@ -1,10 +1,10 @@
 // formatf: build a string with Go's fmt verbs.
 //
-// A bridge variable starts at its type's zero value; this design only reads
-// them, and Go writes the real ones with ui.SetData. `+` adds two numbers but
+// A store.App variable starts at its type's zero value; this design only reads
+// them, and Go writes the real ones with Store.SetData. `+` adds two numbers but
 // joins anything else, so `price * count` is money arithmetic.
 
-bridge {
+store App {
 	price    float64
 	count    int
 	label    string
@@ -22,33 +22,33 @@ Window {
 		spacing: 10
 
 		Text {
-			text:  "formatf reads the bridge on every frame."
+			text:  "formatf reads the store.App on every frame."
 			role:  "bodyMedium"
 			color: theme.onSurfaceVariant
 		}
 
 		Text {
-			text: formatf("%s: %d", bridge.label, bridge.count)
+			text: formatf("%s: %d", store.App.label, store.App.count)
 			role: "titleLarge"
 		}
 
 		Text {
-			text: formatf("Unit price: %0.2f", bridge.price)
+			text: formatf("Unit price: %0.2f", store.App.price)
 			role: "bodyLarge"
 		}
 
 		Text {
-			text: formatf("Total: %0.2f", bridge.price * bridge.count)
+			text: formatf("Total: %0.2f", store.App.price * store.App.count)
 			role: "bodyLarge"
 		}
 
 		Text {
-			text: formatf("%d × %0.2f = %0.2f", bridge.count, bridge.price, bridge.price * bridge.count)
+			text: formatf("%d × %0.2f = %0.2f", store.App.count, store.App.price, store.App.price * store.App.count)
 			role: "bodyMedium"
 		}
 
 		Text {
-			text:  bridge.discount ? "Discount applied" : "No discount"
+			text:  store.App.discount ? "Discount applied" : "No discount"
 			role:  "labelLarge"
 			color: theme.onSurfaceVariant
 		}
@@ -60,7 +60,7 @@ Window {
 		}
 
 		Text {
-			text:  "Go may override any of these with ui.SetData."
+			text:  "Go may override any of these with Store.SetData."
 			role:  "labelSmall"
 			color: theme.onSurfaceVariant
 		}

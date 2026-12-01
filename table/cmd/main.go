@@ -1,6 +1,6 @@
 // Table: a sortable data table the app fills from Go.
 //
-// The `bridge` block declares the rows and the handlers. Go sets the rows with
+// The `store` block declares the rows and the handlers. Go sets the rows with
 // ui.SetData; the `for` loop builds one TableRow per person. Clicking a sortable
 // header sorts, clicking a row selects it, and Go can sort or select too.
 //
@@ -50,8 +50,8 @@ func main() {
 	}
 
 	if err := win.Bind(func(w *ui.Window) error {
-		ui.SetData(w, "people", people)
-		ui.SetData(w, "count", len(people))
+		w.Store("App").SetData("people", people)
+		w.Store("App").SetData("count", len(people))
 
 		table, err := w.ByID[*ui.Table]("people")
 		if err != nil {

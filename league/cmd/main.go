@@ -85,8 +85,8 @@ func main() {
 	}
 
 	win.Bind(func(w *ui.Window) error {
-		ui.SetData(w, "teams", teams)
-		ui.SetHandler(w, "onToggleScheme", func(isDark bool) {
+		w.Store("App").SetData("teams", teams)
+		w.Store("App").SetHandler("onToggleScheme", func(isDark bool) {
 			if isDark {
 				w.Root().Theme.Set("dark")
 				return

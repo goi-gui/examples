@@ -299,7 +299,7 @@ func main() {
 
 		// The data demo: the design's for loop builds one row per item, so
 		// Bind only supplies the slice.
-		ui.SetData(w, "rows", []galleryRow{
+		w.Store("App").SetData("rows", []galleryRow{
 			{Title: "VPN will not connect", Supporting: "Ada"},
 			{Title: "Printer queue is stuck", Supporting: "Grace"},
 		})
@@ -307,11 +307,11 @@ func main() {
 		// The Table page: the same rows, and the Go side of sorting and
 		// selection. SortBy takes the column key the design declared, so no
 		// index is repeated in Go.
-		ui.SetData(w, "people", people)
+		w.Store("App").SetData("people", people)
 		// The Charts page reads these from a list item, which is what lets a
 		// design take one number from Go and keep the rest in the file.
-		ui.SetData(w, "uptime", 99.4)
-		ui.SetData(w, "direct", 42.0)
+		w.Store("App").SetData("uptime", 99.4)
+		w.Store("App").SetData("direct", 42.0)
 		w.SetCustomColor("accent", 0xC62828FF)
 		if table, err := w.ByID[*ui.Table]("tablePeople"); err == nil {
 			showSorted := func(key string, ascending bool, cleared bool) {

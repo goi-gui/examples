@@ -1,4 +1,4 @@
-// Command bridge shows the design calling Go handlers through `bridge`, and a
+// Command bridge shows the design calling Go handlers through a `store`, and a
 // fragment receiving one of those values and one of those handlers as props.
 //
 // The .goi files declare the handlers and which event calls each one; this file
@@ -19,7 +19,7 @@ import (
 var events []string
 
 // step is the value Counter.goi shows. The design never owns it: main.goi passes
-// bridge.Step into the fragment as a prop.
+// store.App.Step into the fragment as a prop.
 var step = 3
 
 func main() {
@@ -43,13 +43,13 @@ func main() {
 			}
 			log.Text.Set(strings.Join(events, "\n"))
 		}
-		// The fragment's prop, fed from the bridge: a value and a handler.
-		ui.SetData(w, "Step", step)
+		// The fragment's prop, fed from the store: a value and a handler.
+		w.Store("App").SetData("Step", step)
 
 		handlers := map[string]any{
 			"onStep": func(delta int) {
 				step += delta
-				ui.SetData(w, "Step", step)
+				w.Store("App").SetData("Step", step)
 				add("onStep: %+d → %d", delta, step)
 			},
 			"onClick":  func(name string) { add("onClick: %s", name) },
@@ -60,7 +60,7 @@ func main() {
 			"onSelect": func(index int) { add("onSelect: %d", index) },
 		}
 		for name, fn := range handlers {
-			if err := ui.SetHandler(w, name, fn); err != nil {
+			if err := w.Store("App").SetHandler(name, fn); err != nil {
 				return err
 			}
 		}

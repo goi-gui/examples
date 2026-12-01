@@ -1,6 +1,6 @@
-// Command format shows the formatf builtin and a bridge starting at zero.
+// Command format shows the formatf builtin and a store starting at zero.
 //
-// The design starts with the values its bridge declares; the button below writes
+// The design starts with the values its store declares; the button below writes
 // a new count from Go, and every interpolated text follows it.
 // Run with: make format (or cd format && goi run)
 package main
@@ -29,13 +29,13 @@ func main() {
 	}
 
 	err = win.Bind(func(w *ui.Window) error {
-		// The bridge starts at zero; the design already draws.
-		ui.SetData(w, "count", count)
+		// The store starts at zero; the design already draws.
+		w.Store("App").SetData("count", count)
 		w.MustByID[*ui.Button]("more").OnClick(func(ui.ClickEvent) {
 			count++
-			ui.SetData(w, "count", count)
-			ui.SetData(w, "discount", count >= 5)
-			ui.SetData(w, "label", "Items")
+			w.Store("App").SetData("count", count)
+			w.Store("App").SetData("discount", count >= 5)
+			w.Store("App").SetData("label", "Items")
 		})
 		return nil
 	})

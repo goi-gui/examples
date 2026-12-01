@@ -1,4 +1,4 @@
-bridge {
+store Layout {
 	rows []galleryRow
 }
 
@@ -833,7 +833,7 @@ Column {
 				md: 420
 			}
 
-			for _, row := range bridge.rows {
+			for _, row := range store.Layout.rows {
 				ListItem {
 					label:       row.title
 					supporting:  row.supporting
@@ -843,7 +843,7 @@ Column {
 		}
 
 		Text {
-			text:  "ui.SetData fills bridge.rows; the loop rebuilds when the list changes."
+			text:  "Store.SetData fills store.Layout.rows; the loop rebuilds when the list changes."
 			role:  "bodySmall"
 			wrap:  true
 			width: responsive {

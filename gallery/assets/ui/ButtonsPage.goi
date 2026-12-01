@@ -273,7 +273,7 @@ Column {
 			leadingIcon:  add
 			width:        200
 			trailingIcon: splitButton.expanded ? arrow_upward : arrow_downward
-			onClick:      splitButton.expand()
+			onClick:      splitButton.expand
 		}
 	}
 

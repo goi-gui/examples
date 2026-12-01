@@ -362,7 +362,7 @@ Column {
 					label:        "Share"
 					leadingIcon:  share
 					trailingIcon: splitPopover.expanded ? arrow_drop_up : arrow_drop_down
-					onClick:      splitPopover.expand()
+					onClick:      splitPopover.expand
 				}
 
 				$popover {

@@ -1,5 +1,5 @@
 // Hero: one picture shared by two pages. The design holds both pages; Go only
-// flips the bridge bool the `if` reads, and the Hero with the matching tag does
+// flips the store bool the `if` reads, and the Hero with the matching tag does
 // the flight.
 //
 // Run with: make hero (or cd hero && goi run)
@@ -24,15 +24,15 @@ func main() {
 	detail := false
 
 	err = win.Bind(func(w *ui.Window) error {
-		ui.SetData(w, "detail", detail)
+		w.Store("App").SetData("detail", detail)
 
-		ui.SetHandler(w, "onOpen", func() {
+		w.Store("App").SetHandler("onOpen", func() {
 			detail = true
-			ui.SetData(w, "detail", detail)
+			w.Store("App").SetData("detail", detail)
 		})
-		ui.SetHandler(w, "onClose", func() {
+		w.Store("App").SetHandler("onClose", func() {
 			detail = false
-			ui.SetData(w, "detail", detail)
+			w.Store("App").SetData("detail", detail)
 		})
 		return nil
 	})

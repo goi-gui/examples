@@ -1,4 +1,4 @@
-bridge {
+store App {
 	teams          []Team
 	onToggleScheme func(isDark bool)
 }
@@ -37,7 +37,7 @@ Window {
 			}
 
 			Switch {
-				onToggle: bridge.onToggleScheme(event)
+				onToggle: store.App.onToggleScheme
 				checked:  app.mode == "dark"
 				iconOff:  light_mode
 				iconOn:   dark_mode
@@ -179,7 +179,7 @@ Window {
 				width: 170
 			}
 
-			for i, team := range bridge.teams {
+			for i, team := range store.App.teams {
 				TableRow {
 					background: conditional {
 						i == 0 || i == 1: "#0000ff66"

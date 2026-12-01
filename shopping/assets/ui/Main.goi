@@ -1,4 +1,4 @@
-bridge {
+store App {
 	colors        []color
 	onSelectColor func(index int)
 }
@@ -56,7 +56,7 @@ setup {
 		imagePath1 = images[selectedColorIndex][0]
 		imagePath2 = images[selectedColorIndex][1]
 		imagePath3 = images[selectedColorIndex][2]
-		bridge.onSelectColor(s)
+		store.App.onSelectColor(s)
 	}
 }
 
@@ -234,7 +234,7 @@ Window {
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         setSelectedImageIndex(0)
+									onClick:         func() { setSelectedImageIndex(0) }
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
@@ -252,7 +252,7 @@ Window {
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         setSelectedImageIndex(1)
+									onClick:         func() { setSelectedImageIndex(1) }
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
@@ -270,7 +270,7 @@ Window {
 									}
 									radius:          20
 									scrollSnapAlign: start
-									onClick:         setSelectedImageIndex(2)
+									onClick:         func() { setSelectedImageIndex(2) }
 									transition:      height 500ms
 									ripple:          true
 									crossfadeSrc:    500ms
@@ -367,7 +367,7 @@ Window {
 													labelColor: conditional {
 														i == selectedSize: theme.onPrimaryContainer
 													}
-													onClick:    setSelectedSize(i)
+													onClick:    func() { setSelectedSize(i) }
 												}
 											}
 										}
@@ -393,7 +393,7 @@ Window {
 											flex:           1
 											crossAxisAlign: center
 
-											for i, c := range bridge.colors {
+											for i, c := range store.App.colors {
 												Rectangle {
 													background:      c
 													width:           48
@@ -401,7 +401,7 @@ Window {
 													radius:          10
 													borderThickness: selectedColorIndex == i ? 2 : 0
 													borderColor:     theme.onSurface
-													onClick:         setSelectedColorIndex(i)
+													onClick:         func() { setSelectedColorIndex(i) }
 													transition:      height 200ms
 												}
 											}
@@ -436,7 +436,7 @@ Window {
 											radius:     10
 											height:     100%
 											width:      50
-											onClick:    toggleFavourite()
+											onClick:    toggleFavourite
 										}
 									}
 
@@ -474,7 +474,7 @@ Window {
 											radiusTop:      5
 											radiusBottom:   areReviewsExpanded ? 0 : 5
 											transition:     radiusBottom 200ms
-											onClick:        toggleReviews()
+											onClick:        toggleReviews
 
 											Text {
 												text: "Ratings and Reviews"

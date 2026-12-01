@@ -3,7 +3,7 @@
 //
 // Run with: go run -ldflags=-linkmode=internal ./examples/svg
 
-bridge {
+store App {
 	Pick func(index int)
 	Draw func(index int)
 }
@@ -109,17 +109,17 @@ Window {
 
 						Button {
 							label:   "Primary"
-							onClick: bridge.Pick(0)
+							onClick: func() { store.App.Pick(0) }
 						}
 
 						Button {
 							label:   "Tertiary"
-							onClick: bridge.Pick(1)
+							onClick: func() { store.App.Pick(1) }
 						}
 
 						Button {
 							label:   "Error"
-							onClick: bridge.Pick(2)
+							onClick: func() { store.App.Pick(2) }
 						}
 					}
 				}
@@ -190,12 +190,12 @@ Window {
 
 						Button {
 							label:   "Star"
-							onClick: bridge.Draw(0)
+							onClick: func() { store.App.Draw(0) }
 						}
 
 						Button {
 							label:   "Bolt"
-							onClick: bridge.Draw(1)
+							onClick: func() { store.App.Draw(1) }
 						}
 					}
 				}

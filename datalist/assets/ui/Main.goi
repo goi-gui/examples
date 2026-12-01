@@ -1,11 +1,11 @@
 // Data: a list the app fills from Go, and handlers the design calls.
 //
-// The `bridge` block declares the values the design reads (`count`, `loading`,
+// The `store.App` block declares the values the design reads (`count`, `loading`,
 // `tickets`) and the handlers Go supplies (`onReload`, `onOpen`). Go sets the
-// values with ui.SetData and the handlers with ui.SetHandler; the `for`
+// values with Store.SetData and the handlers with Store.SetHandler; the `for`
 // loop builds one row per item and rebuilds when the list changes.
 
-bridge {
+store App {
 	count    int
 	loading  bool
 	tickets  []ticket
@@ -42,11 +42,11 @@ Window {
 				id:      reload
 				label:   "Refresh"
 				variant: tonal
-				onClick: bridge.onReload()
+				onClick: store.App.onReload
 			}
 		}
 
-		if bridge.loading {
+		if store.App.loading {
 			Row {
 				mainAxisAlign: center
 
@@ -58,18 +58,18 @@ Window {
 			}
 		} else {
 			Text {
-				text:  formatf("%d tickets", bridge.count)
+				text:  formatf("%d tickets", store.App.count)
 				role:  "labelMedium"
 				color: theme.onSurfaceVariant
 			}
 
-			for _, ticket := range bridge.tickets {
+			for _, ticket := range store.App.tickets {
 				ListItem {
 					label:       ticket.title
 					supporting:  ticket.requester
 					selected:    ticket.unread
 					leadingIcon: mail
-					onClick:     bridge.onOpen(ticket.title)
+					onClick:     func() { store.App.onOpen(ticket.title) }
 				}
 			}
 		}

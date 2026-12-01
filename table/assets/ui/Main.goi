@@ -8,7 +8,7 @@
 // Clicking a sortable header sorts; clicking a row selects it. The buttons call
 // the same operations from Go (SortBy, SetSelectedRow).
 
-bridge {
+store App {
 	people []person
 	count  int
 }
@@ -122,11 +122,11 @@ Window {
 					align:    start
 				}
 
-				for i, p := range bridge.people {
+				for i, p := range store.App.people {
 					TableRow {
 						background: conditional {
 							i == 0: "#00ff0033"
-							i == len(bridge.people) - 1: "#ff000033"
+							i == len(store.App.people) - 1: "#ff000033"
 						}
 
 						TableCell {
@@ -165,7 +165,7 @@ Window {
 			}
 
 			Text {
-				text: formatf("%d people", bridge.count)
+				text: formatf("%d people", store.App.count)
 				role: "labelLarge"
 			}
 

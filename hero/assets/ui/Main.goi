@@ -1,7 +1,7 @@
 // Hero: one picture shared by two pages. The same `tag` on both copies makes
 // the picture fly from the card into the detail page instead of swapping.
 
-bridge {
+store App {
 	detail  bool
 	onOpen  func()
 	onClose func()
@@ -14,7 +14,7 @@ Window {
 	height: 680
 
 	Stack {
-		if bridge.detail {
+		if store.App.detail {
 			Column {
 				spacing: 0
 
@@ -55,7 +55,7 @@ Window {
 
 					Button {
 						label:   "Back to the list"
-						onClick: bridge.onClose()
+						onClick: store.App.onClose
 					}
 				}
 			}
@@ -90,7 +90,7 @@ Window {
 					Card {
 						width:   480
 						variant: filled
-						onClick: bridge.onOpen()
+						onClick: store.App.onOpen
 						ripple:  true
 						cursor:  pointer
 

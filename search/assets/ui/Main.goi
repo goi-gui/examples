@@ -1,5 +1,6 @@
-bridge {
-	onSearch func(term string)
+store App {
+	onSearch        func(term string)
+	onSearchCurrent func()
 }
 
 Window {
@@ -17,7 +18,7 @@ Window {
 			id:       searchTF
 			label:    "Insert search term"
 			width:    300
-			onSubmit: bridge.onSearch(searchTF.text)
+			onSubmit: store.App.onSearch
 		}
 
 		Button {
@@ -25,7 +26,7 @@ Window {
 			label:   "Search"
 			width:   300
 			height:  50
-			onClick: bridge.onSearch(searchTF.text)
+			onClick: store.App.onSearchCurrent
 		}
 	}
 }

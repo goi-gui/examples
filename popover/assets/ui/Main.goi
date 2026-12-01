@@ -1,11 +1,11 @@
 // The popover example: three alignments, and a panel near the bottom edge that
 // flips above its anchor instead of leaving the window.
 //
-// A panel is shown by the Popover's own `show`, so one bridge value names the
+// A panel is shown by the Popover's own `show`, so one store.App value names the
 // open one and every button toggles it from Go. A press anywhere else dismisses
 // it through onClickOutside.
 
-bridge {
+store App {
 	open   string
 	onOpen func(which string)
 }
@@ -38,12 +38,12 @@ Window {
 
 				Popover {
 					align:          start
-					show:           bridge.open == "start"
-					onClickOutside: bridge.onOpen("")
+					show:           store.App.open == "start"
+					onClickOutside: func() { store.App.onOpen("") }
 
 					Button {
 						label:   "Start"
-						onClick: bridge.onOpen("start")
+						onClick: func() { store.App.onOpen("start") }
 					}
 
 					$popover {
@@ -57,12 +57,12 @@ Window {
 
 				Popover {
 					align:          center
-					show:           bridge.open == "center"
-					onClickOutside: bridge.onOpen("")
+					show:           store.App.open == "center"
+					onClickOutside: func() { store.App.onOpen("") }
 
 					Button {
 						label:   "Center"
-						onClick: bridge.onOpen("center")
+						onClick: func() { store.App.onOpen("center") }
 					}
 
 					$popover {
@@ -76,12 +76,12 @@ Window {
 
 				Popover {
 					align:          end
-					show:           bridge.open == "end"
-					onClickOutside: bridge.onOpen("")
+					show:           store.App.open == "end"
+					onClickOutside: func() { store.App.onOpen("") }
 
 					Button {
 						label:   "End"
-						onClick: bridge.onOpen("end")
+						onClick: func() { store.App.onOpen("end") }
 					}
 
 					$popover {
@@ -113,12 +113,12 @@ Window {
 
 			Popover {
 				align:          start
-				show:           bridge.open == "bottom"
-				onClickOutside: bridge.onOpen("")
+				show:           store.App.open == "bottom"
+				onClickOutside: func() { store.App.onOpen("") }
 
 				Button {
 					label:   "Open at the bottom"
-					onClick: bridge.onOpen("bottom")
+					onClick: func() { store.App.onOpen("bottom") }
 				}
 
 				$popover {
@@ -134,13 +134,13 @@ Window {
 							MenuItem {
 								label:       "Duplicate"
 								leadingIcon: content_copy
-								onClick:     bridge.onOpen("")
+								onClick:     func() { store.App.onOpen("") }
 							}
 
 							MenuItem {
 								label:       "Archive"
 								leadingIcon: archive
-								onClick:     bridge.onOpen("")
+								onClick:     func() { store.App.onOpen("") }
 							}
 						}
 					}

@@ -1,6 +1,6 @@
 // Command map searches PiriAPI for a place and draws its boundary on an
 // OpenStreetMap map. It is the manual check for the Map component and a worked
-// example of bridge: the design owns the search field, the result list and the
+// example of store: the design owns the search field, the result list and the
 // handlers, and Go owns the two HTTP calls.
 //
 // Run with: make map (or cd map && goi run)
@@ -89,27 +89,27 @@ func main() {
 	}
 
 	err = win.Bind(func(w *ui.Window) error {
-		ui.SetData(w, "Results", results)
-		ui.SetData(w, "Status", status)
-		ui.SetData(w, "Selected", selected)
-		ui.SetData(w, "Loading", false)
+		w.Store("App").SetData("Results", results)
+		w.Store("App").SetData("Status", status)
+		w.Store("App").SetData("Selected", selected)
+		w.Store("App").SetData("Loading", false)
 		if shown != nil {
 			showPlace(w, *shown)
 		} else {
-			ui.SetData(w, "Geoms", nil)
-			ui.SetData(w, "Marker", nil)
-			ui.SetData(w, "HasPlace", false)
+			w.Store("App").SetData("Geoms", nil)
+			w.Store("App").SetData("Marker", nil)
+			w.Store("App").SetData("HasPlace", false)
 		}
 		if p, err := w.ByID[*ui.Path]("route"); err == nil {
 			p.Coordinates.Set(route)
 		}
 
-		if err := ui.SetHandler(w, "onSearch", func(query string) {
+		if err := w.Store("App").SetHandler("onSearch", func(query string) {
 			search(w, app, strings.TrimSpace(query))
 		}); err != nil {
 			return err
 		}
-		return ui.SetHandler(w, "onPick", func(id string) {
+		return w.Store("App").SetHandler("onPick", func(id string) {
 			pick(w, app, id)
 		})
 	})
@@ -130,13 +130,13 @@ func search(w *ui.Window, app *ui.App, query string) {
 	seq := searchSeq
 	if query == "" {
 		results, selected = nil, ""
-		ui.SetData(w, "Results", nil)
-		ui.SetData(w, "Selected", "")
+		w.Store("App").SetData("Results", nil)
+		w.Store("App").SetData("Selected", "")
 		setStatus(w, "Insert a location name and press Enter.")
 		world(w)
 		return
 	}
-	ui.SetData(w, "Loading", true)
+	w.Store("App").SetData("Loading", true)
 	setStatus(w, "Searching…")
 	go func() {
 		var out searchResponse
@@ -145,15 +145,15 @@ func search(w *ui.Window, app *ui.App, query string) {
 			if seq != searchSeq {
 				return // a newer search owns the screen
 			}
-			ui.SetData(w, "Loading", false)
+			w.Store("App").SetData("Loading", false)
 			if err != nil {
 				results = nil
-				ui.SetData(w, "Results", nil)
+				w.Store("App").SetData("Results", nil)
 				setStatus(w, "Searching failed: "+err.Error())
 				return
 			}
 			results = rows(out.List)
-			ui.SetData(w, "Results", results)
+			w.Store("App").SetData("Results", results)
 			route = routeOf(out.List)
 			if p, err := w.ByID[*ui.Path]("route"); err == nil {
 				p.Coordinates.Set(route)
@@ -175,7 +175,7 @@ func pick(w *ui.Window, app *ui.App, id string) {
 	pickSeq++
 	seq := pickSeq
 	selected = id
-	ui.SetData(w, "Selected", id)
+	w.Store("App").SetData("Selected", id)
 	setStatus(w, "Fetching boundaries…")
 	go func() {
 		var p place
@@ -195,14 +195,14 @@ func pick(w *ui.Window, app *ui.App, id string) {
 }
 
 // showPlace points the map at a place: its bbox frames it, one Geom draws each
-// polygon and a Point marks its centre. All of it goes through the bridge, so
+// polygon and a Point marks its centre. All of it goes through the store, so
 // the design builds the children the same way it would from a file.
 func showPlace(w *ui.Window, p place) {
 	shown = &p
 	m := w.MustByID[*ui.Map]("map")
-	ui.SetData(w, "Geoms", geoms(p.Geom))
-	ui.SetData(w, "Marker", p.Center)
-	ui.SetData(w, "HasPlace", len(p.Center) == 2)
+	w.Store("App").SetData("Geoms", geoms(p.Geom))
+	w.Store("App").SetData("Marker", p.Center)
+	w.Store("App").SetData("HasPlace", len(p.Center) == 2)
 	if len(p.BBox) == 4 {
 		m.BBox.Set(p.BBox)
 	} else if len(p.Center) == 2 {
@@ -248,9 +248,9 @@ func routeOf(ps []place) []ui.Coord {
 func world(w *ui.Window) {
 	shown, route = nil, nil
 	m := w.MustByID[*ui.Map]("map")
-	ui.SetData(w, "Geoms", nil)
-	ui.SetData(w, "Marker", nil)
-	ui.SetData(w, "HasPlace", false)
+	w.Store("App").SetData("Geoms", nil)
+	w.Store("App").SetData("Marker", nil)
+	w.Store("App").SetData("HasPlace", false)
 	if p, err := w.ByID[*ui.Path]("route"); err == nil {
 		p.Coordinates.Set(nil)
 	}
@@ -260,7 +260,7 @@ func world(w *ui.Window) {
 
 func setStatus(w *ui.Window, s string) {
 	status = s
-	ui.SetData(w, "Status", s)
+	w.Store("App").SetData("Status", s)
 }
 
 // rows turns the API hits into the rows the design walks.

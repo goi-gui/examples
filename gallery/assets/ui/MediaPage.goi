@@ -193,37 +193,37 @@ Column {
 			Button {
 				label:   "Play"
 				variant: tonal
-				onClick: gifImage.play()
+				onClick: gifImage.play
 			}
 
 			Button {
 				label:   "Pause"
 				variant: tonal
-				onClick: gifImage.pause()
+				onClick: gifImage.pause
 			}
 
 			Button {
 				label:   "Stop"
 				variant: tonal
-				onClick: gifImage.stop()
+				onClick: gifImage.stop
 			}
 
 			Button {
 				label:   "Play SVG"
 				variant: text
-				onClick: spinSVG.play()
+				onClick: spinSVG.play
 			}
 
 			Button {
 				label:   "Pause SVG"
 				variant: text
-				onClick: spinSVG.pause()
+				onClick: spinSVG.pause
 			}
 
 			Button {
 				label:   "Stop SVG"
 				variant: text
-				onClick: spinSVG.stop()
+				onClick: spinSVG.stop
 			}
 		}
 

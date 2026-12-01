@@ -1,13 +1,13 @@
 // A place search: the left pane owns the field, the status and the result list;
-// the right pane is the map. The bridge block is the whole connection — Go
+// the right pane is the map. The store.App block is the whole connection — Go
 // supplies the values and the two HTTP calls, and the design never knows about
 // them.
 //
 // Every polygon the place API returns becomes one Geom child, built by the loop
-// from the bridge's list; the marker is a Point with an icon, and the route is a
+// from the store.App's list; the marker is a Point with an icon, and the route is a
 // Path the app fills from the search hits.
 
-bridge {
+store App {
 	Status   string
 	Loading  bool
 	Selected string
@@ -57,11 +57,11 @@ Window {
 			TextField {
 				id:       search
 				label:    "Location Name"
-				onSubmit: bridge.onSearch(event)
+				onSubmit: store.App.onSearch
 				width:    100%
 			}
 
-			if bridge.Loading {
+			if store.App.Loading {
 				Row {
 					mainAxisAlign: center
 
@@ -70,7 +70,7 @@ Window {
 			}
 
 			Text {
-				text:  bridge.Status
+				text:  store.App.Status
 				role:  "labelMedium"
 				color: theme.onSurfaceVariant
 			}
@@ -79,13 +79,13 @@ Window {
 				width: 100%
 				flex:  1
 
-				for _, r := range bridge.Results {
+				for _, r := range store.App.Results {
 					ListItem {
 						label:        r.Label
 						supporting:   r.Detail
 						trailingIcon: chevron_right
-						selected:     r.ID == bridge.Selected
-						onClick:      bridge.onPick(r.ID)
+						selected:     r.ID == store.App.Selected
+						onClick:      func() { store.App.onPick(r.ID) }
 					}
 				}
 			}
@@ -110,7 +110,7 @@ Window {
 				attribution: "© OpenStreetMap contributors · PiriAPI"
 
 				// One Geom per polygon of the selected place.
-				for _, g := range bridge.Geoms {
+				for _, g := range store.App.Geoms {
 					Geom {
 						data:      g.Data
 						lineColor: red
@@ -120,8 +120,8 @@ Window {
 
 				// A pin at the selected place's centre, hidden until there is one.
 				Point {
-					visible:    bridge.HasPlace
-					coordinate: bridge.Marker
+					visible:    store.App.HasPlace
+					coordinate: store.App.Marker
 
 					IconButton {
 						icon:    location_on

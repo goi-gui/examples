@@ -34,7 +34,7 @@ Window {
 
 			Button {
 				label:    "-"
-				onClick:  dec()
+				onClick:  dec
 				disabled: count == 0
 			}
 
@@ -45,13 +45,13 @@ Window {
 
 			Button {
 				label:   "+"
-				onClick: inc()
+				onClick: inc
 			}
 		}
 
 		IconButton {
 			icon:     refresh
-			onClick:  reset()
+			onClick:  reset
 			disabled: count == 0
 		}
 	}

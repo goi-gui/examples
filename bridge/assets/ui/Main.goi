@@ -1,16 +1,16 @@
 // Bridge: every event property calls a Go handler.
 //
-// The `bridge` block declares the handlers; Go supplies the bodies with
-// ui.SetHandler. A handler call's arguments are evaluated when the event fires,
+// The `store.App` block declares the handlers; Go supplies the bodies with
+// Store.SetHandler. A handler call's arguments are evaluated when the event fires,
 // and `event` is the event's own payload.
 //
-// Counter.goi is a fragment with no bridge of its own: the instance below hands
-// it one value (`bridge.Step`) and one handler (`bridge.onStep`), and the
+// Counter.goi is a fragment with no store.App of its own: the instance below hands
+// it one value (`store.App.Step`) and one handler (`store.App.onStep`), and the
 // fragment reads them as `props.Count` and `props.OnStep`.
 
 import Counter "./Counter.goi"
 
-bridge {
+store App {
 	Step     int
 	onStep   func(delta int)
 	onClick  func(name string)
@@ -32,16 +32,16 @@ Window {
 		spacing: 12
 
 		Text {
-			text:  "Every control below calls a handler declared in `bridge`."
+			text:  "Every control below calls a handler declared in `store.App`."
 			role:  "bodyMedium"
 			color: theme.onSurfaceVariant
 		}
 
-		// One value and one handler leave the bridge here and arrive as props.
+		// One value and one handler leave the store.App here and arrive as props.
 		Counter {
 			Label:  "Clicks"
-			Count:  bridge.Step
-			OnStep: bridge.onStep
+			Count:  store.App.Step
+			OnStep: store.App.onStep
 		}
 
 		Row {
@@ -50,18 +50,18 @@ Window {
 			Button {
 				label:       "Click"
 				leadingIcon: touch_app
-				onClick:     bridge.onClick("button")
+				onClick:     func() { store.App.onClick("button") }
 			}
 
 			IconButton {
 				icon:    favorite
-				onClick: bridge.onClick("icon")
+				onClick: func() { store.App.onClick("icon") }
 			}
 		}
 
 		Switch {
 			label:    "Toggle me"
-			onToggle: bridge.onToggle(event)
+			onToggle: store.App.onToggle
 		}
 
 		Column {
@@ -74,14 +74,14 @@ Window {
 
 			Slider {
 				value:    0.4
-				onChange: bridge.onVolume(event)
+				onChange: store.App.onVolume
 			}
 		}
 
 		TextField {
 			label:    "Type, then press Enter"
-			onEdit:   bridge.onEdit(event)
-			onSubmit: bridge.onSubmit(event)
+			onEdit:   store.App.onEdit
+			onSubmit: store.App.onSubmit
 		}
 
 		Column {
@@ -93,7 +93,7 @@ Window {
 			}
 
 			Tabs {
-				onSelect: bridge.onSelect(event)
+				onSelect: store.App.onSelect
 
 				Tab {
 					label:    "One"
@@ -112,8 +112,8 @@ Window {
 
 		// A switch picks one arm by value, with comma-separated cases and an
 		// optional default. The subject is an ordinary expression, so this
-		// follows bridge.Step as the counter changes.
-		switch bridge.Step > 9 ? "many" : "few" {
+		// follows store.App.Step as the counter changes.
+		switch store.App.Step > 9 ? "many" : "few" {
 		case "many":
 			Text {
 				text:  "That is a lot of steps."

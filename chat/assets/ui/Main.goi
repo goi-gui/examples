@@ -1,9 +1,9 @@
-bridge {
+store App {
 	messages      []Message
 	atEnd         bool
 	onSend        func(text string)
 	onSendCurrent func()
-	onScroll      func(x float64, y float64, maxY float64, progress float64, byUser bool)
+	onScroll      func(x float64, y float64, maxX float64, maxY float64, byUser bool)
 	onAtEnd       func()
 	onJump        func()
 }
@@ -56,10 +56,10 @@ Window {
 			spacing:       10
 			padding:       16
 			autoScroll:    true
-			onScroll:      bridge.onScroll(event.x, event.y, event.maxY, event.progress, event.byUser)
-			onScrollToEnd: bridge.onAtEnd()
+			onScroll:      store.App.onScroll
+			onScrollToEnd: store.App.onAtEnd
 
-			for _, m := range bridge.messages {
+			for _, m := range store.App.messages {
 				Row {
 					width:         100%
 					mainAxisAlign: conditional {
@@ -104,12 +104,12 @@ Window {
 			height:         56
 			mainAxisAlign:  center
 			crossAxisAlign: center
-			visible:        !bridge.atEnd
+			visible:        !store.App.atEnd
 
 			Button {
 				label:   "Jump to latest"
 				variant: tonal
-				onClick: bridge.onJump()
+				onClick: store.App.onJump
 			}
 		}
 
@@ -125,7 +125,7 @@ Window {
 				id:       input
 				flex:     1
 				label:    "Message"
-				onSubmit: bridge.onSend(event)
+				onSubmit: store.App.onSend
 			}
 
 			IconButton {
@@ -133,7 +133,7 @@ Window {
 				radius:  10
 				size:    56
 				icon:    send
-				onClick: bridge.onSendCurrent()
+				onClick: store.App.onSendCurrent
 			}
 		}
 	}

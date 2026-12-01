@@ -49,42 +49,42 @@ Window {
 			Button {
 				label:       "Play"
 				leadingIcon: play_arrow
-				onClick:     video.play()
+				onClick:     video.play
 			}
 
 			Button {
 				variant:     outlined
 				label:       "Pause"
 				leadingIcon: pause
-				onClick:     video.pause()
+				onClick:     video.pause
 			}
 
 			Button {
 				variant:     text
 				label:       "Restart"
 				leadingIcon: replay
-				onClick:     video.seek(0)
+				onClick:     func() { video.seek(0) }
 			}
 
 			Button {
 				variant:     text
 				label:       "Mute"
 				leadingIcon: volume_off
-				onClick:     video.volume(0)
+				onClick:     func() { video.volume(0) }
 			}
 
 			Button {
 				variant:     text
 				label:       "Full volume"
 				leadingIcon: volume_up
-				onClick:     video.volume(1)
+				onClick:     func() { video.volume(1) }
 			}
 
 			Button {
 				variant:     text
 				label:       "Fullscreen"
 				leadingIcon: fullscreen
-				onClick:     video.toggleFullscreen()
+				onClick:     video.toggleFullscreen
 			}
 		}
 
@@ -119,14 +119,14 @@ Window {
 				variant:     outlined
 				label:       "Toggle"
 				leadingIcon: play_pause
-				onClick:     audio.toggle()
+				onClick:     audio.toggle
 			}
 
 			Button {
 				variant:     text
 				label:       "Skip 5s"
 				leadingIcon: forward_5
-				onClick:     audio.seek(5)
+				onClick:     func() { audio.seek(5) }
 			}
 		}
 
