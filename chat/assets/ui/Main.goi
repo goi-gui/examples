@@ -8,7 +8,7 @@ bridge {
 	onJump        func()
 }
 
-type Message {
+type Message struct {
 	author string
 	text   string
 	time   string

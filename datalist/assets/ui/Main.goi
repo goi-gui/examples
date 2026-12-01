@@ -13,7 +13,7 @@ bridge {
 	onOpen   func(title string)
 }
 
-type ticket {
+type ticket struct {
 	title     string
 	requester string
 	unread    bool

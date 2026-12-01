@@ -2,7 +2,7 @@ bridge {
 	rows []galleryRow
 }
 
-type galleryRow {
+type galleryRow struct {
 	title      string
 	supporting string
 }

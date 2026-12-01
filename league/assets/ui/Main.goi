@@ -3,7 +3,7 @@ bridge {
 	onToggleScheme func(isDark bool)
 }
 
-type Team {
+type Team struct {
 	name            string
 	position        int
 	played          int

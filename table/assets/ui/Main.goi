@@ -13,7 +13,7 @@ bridge {
 	count  int
 }
 
-type person {
+type person struct {
 	name string
 	role string
 	team string

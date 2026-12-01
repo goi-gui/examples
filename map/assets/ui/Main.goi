@@ -19,14 +19,14 @@ bridge {
 	onPick   func(id string)
 }
 
-type Result {
+type Result struct {
 	ID     string
 	Label  string
 	Detail string
 }
 
 // GeomData is one polygon: a list of [lon, lat] pairs.
-type GeomData {
+type GeomData struct {
 	Data [][]float64
 }
 

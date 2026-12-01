@@ -7,7 +7,7 @@ bridge {
 	toggleChannelList    func()
 }
 
-type Channel {
+type Channel struct {
 	Name string
 	URL  string
 }
