@@ -67,36 +67,36 @@ Column {
 		selectable: multiple
 
 		TableColumn {
-			key:      "name"
-			label:    "Name"
-			icon:     person
-			width:    25%
-			sortable: true
+			columnKey: "name"
+			label:     "Name"
+			icon:      person
+			width:     25%
+			sortable:  true
 		}
 
 		TableColumn {
-			key:      "role"
-			label:    "Role"
-			icon:     type_specimen
-			width:    25%
-			sortable: true
+			columnKey: "role"
+			label:     "Role"
+			icon:      type_specimen
+			width:     25%
+			sortable:  true
 		}
 
 		TableColumn {
-			key:      "team"
-			label:    "Team"
-			icon:     group
-			width:    25%
-			sortable: true
+			columnKey: "team"
+			label:     "Team"
+			icon:      group
+			width:     25%
+			sortable:  true
 		}
 
 		TableColumn {
-			key:      "age"
-			label:    "Age"
-			icon:     cake
-			width:    25%
-			numeric:  true
-			sortable: true
+			columnKey: "age"
+			label:     "Age"
+			icon:      cake
+			width:     25%
+			numeric:   true
+			sortable:  true
 		}
 
 		for i, p := range store.Table.people {

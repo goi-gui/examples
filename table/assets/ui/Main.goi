@@ -89,37 +89,37 @@ Window {
 				selectable: multiple
 
 				TableColumn {
-					key:      "name"
-					label:    "Name"
-					icon:     "person"
-					width:    25%
-					sortable: true
+					columnKey: "name"
+					label:     "Name"
+					icon:      "person"
+					width:     25%
+					sortable:  true
 				}
 
 				TableColumn {
-					key:      "role"
-					label:    "Role"
-					sortable: true
-					width:    25%
-					icon:     type_specimen
+					columnKey: "role"
+					label:     "Role"
+					sortable:  true
+					width:     25%
+					icon:      type_specimen
 				}
 
 				TableColumn {
-					key:      "team"
-					label:    "Team"
-					width:    25%
-					sortable: true
-					icon:     group
+					columnKey: "team"
+					label:     "Team"
+					width:     25%
+					sortable:  true
+					icon:      group
 				}
 
 				TableColumn {
-					key:      "age"
-					label:    "Age"
-					icon:     "cake"
-					width:    25%
-					numeric:  true
-					sortable: true
-					align:    start
+					columnKey: "age"
+					label:     "Age"
+					icon:      "cake"
+					width:     25%
+					numeric:   true
+					sortable:  true
+					align:     start
 				}
 
 				for i, p := range store.App.people {

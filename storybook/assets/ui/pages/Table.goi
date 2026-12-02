@@ -40,25 +40,25 @@ Column {
 			selectable: single
 
 			TableColumn {
-				key:      "name"
-				label:    "Name"
-				width:    200
-				sortable: true
+				columnKey: "name"
+				label:     "Name"
+				width:     200
+				sortable:  true
 			}
 
 			TableColumn {
-				key:      "role"
-				label:    "Role"
-				sortable: true
+				columnKey: "role"
+				label:     "Role"
+				sortable:  true
 			}
 
 			TableColumn {
-				key:      "age"
-				label:    "Age"
-				width:    80
-				align:    end
-				numeric:  true
-				sortable: true
+				columnKey: "age"
+				label:     "Age"
+				width:     80
+				align:     end
+				numeric:   true
+				sortable:  true
 			}
 
 			TableRow {
@@ -122,20 +122,20 @@ Column {
 			            	selectable: single
 
 			            	TableColumn {
-			            		key:      "name"
+			            		columnKey:      "name"
 			            		label:    "Name"
 			            		width:    200
 			            		sortable: true
 			            	}
 
 			            	TableColumn {
-			            		key:      "role"
+			            		columnKey:      "role"
 			            		label:    "Role"
 			            		sortable: true
 			            	}
 
 			            	TableColumn {
-			            		key:      "age"
+			            		columnKey:      "age"
 			            		label:    "Age"
 			            		width:    80
 			            		align:    end
@@ -314,13 +314,13 @@ Column {
 			width:   100%
 
 			TableColumn {
-				key:   "name"
-				label: "Name"
+				columnKey: "name"
+				label:     "Name"
 			}
 
 			TableColumn {
-				key:   "role"
-				label: "Role"
+				columnKey: "role"
+				label:     "Role"
 			}
 
 			TableRow {
@@ -365,13 +365,13 @@ Column {
 			width:   100%
 
 			TableColumn {
-				key:   "name"
-				label: "Name"
+				columnKey: "name"
+				label:     "Name"
 			}
 
 			TableColumn {
-				key:   "role"
-				label: "Role"
+				columnKey: "role"
+				label:     "Role"
 			}
 
 			TableRow {
@@ -411,12 +411,12 @@ Column {
 		            		width:    100%
 
 		            		TableColumn {
-		            			key:   "name"
+		            			columnKey:   "name"
 		            			label: "Name"
 		            		}
 
 		            		TableColumn {
-		            			key:   "role"
+		            			columnKey:   "role"
 		            			label: "Role"
 		            		}
 
@@ -462,12 +462,12 @@ Column {
 		            		width:   100%
 
 		            		TableColumn {
-		            			key:   "name"
+		            			columnKey:   "name"
 		            			label: "Name"
 		            		}
 
 		            		TableColumn {
-		            			key:   "role"
+		            			columnKey:   "role"
 		            			label: "Role"
 		            		}
 
