@@ -29,32 +29,73 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	PieChart {
-		width:       260
-		height:      240
-		innerRadius: 0.55
-		legend:      true
-		values:      true
-		startAngle:  -90
-		categories:  ["Direct", "Search", "Social", "Email"]
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		ChartSeries {
-			values: [42, 27, 18, 13]
+		PieChart {
+			width:       260
+			height:      240
+			innerRadius: 0.55
+			legend:      true
+			values:      true
+			startAngle:  -90
+			categories:  ["Direct", "Search", "Social", "Email"]
+
+			ChartSeries {
+				values: [42, 27, 18, 13]
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"PieChart {
+			            	width:       260
+			            	height:      240
+			            	innerRadius: 0.55
+			            	legend:      true
+			            	values:      true
+			            	startAngle:  -90
+			            	categories:  ["Direct", "Search", "Social", "Email"]
+
+			            	ChartSeries {
+			            		values: [42, 27, 18, 13]
+			            	}
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "Slices"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	PieChart {
-		categories: ["Direct", "Search", "Social", "Email"]
+		Text {
+			text:  "Slices"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
 
-		ChartSeries {
-			values: [42, 27, 18, 13]
-			colors: [theme.primary, theme.tertiary, theme.secondary, #c62828]
+		PieChart {
+			categories: ["Direct", "Search", "Social", "Email"]
+
+			ChartSeries {
+				values: [42, 27, 18, 13]
+				colors: [theme.primary, theme.tertiary, theme.secondary, #c62828]
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"PieChart {
+			            	categories: ["Direct", "Search", "Social", "Email"]
+
+			            	ChartSeries {
+			            		values: [42, 27, 18, 13]
+			            		colors: [theme.primary, theme.tertiary, theme.secondary, #c62828]
+			            	}
+			            }"!
 		}
 	}
 }

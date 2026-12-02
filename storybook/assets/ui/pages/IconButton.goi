@@ -29,23 +29,143 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	IconButton {
-		icon: favorite
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		IconButton {
+			icon: favorite
+		}
+
+		IconButton {
+			icon:     favorite
+			variant:  filled
+			selected: true
+		}
+
+		IconButton {
+			icon:    favorite
+			variant: tonal
+		}
+
+		IconButton {
+			icon:    favorite
+			variant: outlined
+		}
+
+		Code {
+			language: goi
+			text:     !"IconButton {
+			            	icon: favorite
+			            }
+
+			            IconButton {
+			            	icon:     favorite
+			            	variant:  filled
+			            	selected: true
+			            }
+
+			            IconButton {
+			            	icon:    favorite
+			            	variant: tonal
+			            }
+
+			            IconButton {
+			            	icon:    favorite
+			            	variant: outlined
+			            }"!
+		}
 	}
 
-	IconButton {
-		icon:     favorite
-		variant:  filled
-		selected: true
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Every variant"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        12
+			crossAxisAlign: center
+
+			IconButton {
+				icon: favorite
+			}
+
+			IconButton {
+				icon:    favorite
+				variant: text
+			}
+
+			IconButton {
+				icon:    favorite
+				variant: filled
+			}
+
+			IconButton {
+				icon:    favorite
+				variant: tonal
+			}
+
+			IconButton {
+				icon:    favorite
+				variant: outlined
+			}
+
+			IconButton {
+				icon:     favorite
+				disabled: true
+			}
+		}
 	}
 
-	IconButton {
-		icon:    favorite
-		variant: tonal
-	}
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
 
-	IconButton {
-		icon:    favorite
-		variant: outlined
+		            	Text {
+		            		text:  "Every variant"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing:        12
+		            		crossAxisAlign: center
+
+		            		IconButton {
+		            			icon: favorite
+		            		}
+
+		            		IconButton {
+		            			icon:    favorite
+		            			variant: text
+		            		}
+
+		            		IconButton {
+		            			icon:    favorite
+		            			variant: filled
+		            		}
+
+		            		IconButton {
+		            			icon:    favorite
+		            			variant: tonal
+		            		}
+
+		            		IconButton {
+		            			icon:    favorite
+		            			variant: outlined
+		            		}
+
+		            		IconButton {
+		            			icon:     favorite
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

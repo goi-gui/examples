@@ -29,17 +29,39 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	RadioButton {
-		label:   "Small"
-		checked: true
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	RadioButton {
-		label: "Medium"
-	}
+		RadioButton {
+			label:   "Small"
+			checked: true
+		}
 
-	RadioButton {
-		label: "Large"
+		RadioButton {
+			label: "Medium"
+		}
+
+		RadioButton {
+			label: "Large"
+		}
+
+		Code {
+			language: goi
+			text:     !"RadioButton {
+			            	label:   "Small"
+			            	checked: true
+			            }
+
+			            RadioButton {
+			            	label: "Medium"
+			            }
+
+			            RadioButton {
+			            	label: "Large"
+			            }"!
+		}
 	}
 
 	Column {
@@ -69,5 +91,37 @@ Column {
 				disabled: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "States"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+		            		crossAxisAlign: center
+
+		            		RadioButton {
+		            			label: "Unchecked"
+		            		}
+
+		            		RadioButton {
+		            			label:   "Checked"
+		            			checked: true
+		            		}
+
+		            		RadioButton {
+		            			label:    "Disabled"
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

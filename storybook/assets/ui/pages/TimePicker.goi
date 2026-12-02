@@ -29,13 +29,40 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	TimePicker {
-		text: "07:00"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		TimePicker {
+			text: "07:00"
+		}
+
+		Code {
+			language: goi
+			text:     !"TimePicker {
+			            	text: "07:00"
+			            }"!
+		}
 	}
 
-	TimePicker {
-		variant: input
-		text:    "19:30"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		TimePicker {
+			variant: input
+			text:    "19:30"
+		}
+
+		Code {
+			language: goi
+			text:     !"TimePicker {
+			            	variant: input
+			            	text:    "19:30"
+			            }"!
+		}
 	}
 
 	Column {
@@ -61,5 +88,33 @@ Column {
 				readOnly: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "24-hour"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+
+		            		TimePicker {
+		            			text:       "19:30"
+		            			hourFormat: 24
+		            		}
+
+		            		TimePicker {
+		            			variant:  input
+		            			text:     "07:15"
+		            			readOnly: true
+		            		}
+		            	}
+		            }"!
 	}
 }

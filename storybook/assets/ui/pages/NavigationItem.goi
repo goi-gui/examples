@@ -29,20 +29,46 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	NavigationItem {
-		label:       "Home"
-		leadingIcon: home
-		selected:    true
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	NavigationItem {
-		label:       "Search"
-		leadingIcon: search
-	}
+		NavigationItem {
+			label:       "Home"
+			leadingIcon: home
+			selected:    true
+		}
 
-	NavigationItem {
-		label:       "Locked"
-		leadingIcon: lock
-		disabled:    true
+		NavigationItem {
+			label:       "Search"
+			leadingIcon: search
+		}
+
+		NavigationItem {
+			label:       "Locked"
+			leadingIcon: lock
+			disabled:    true
+		}
+
+		Code {
+			language: goi
+			text:     !"NavigationItem {
+			            	label:    "Home"
+			            	leadingIcon:     home
+			            	selected: true
+			            }
+
+			            NavigationItem {
+			            	label: "Search"
+			            	leadingIcon:  search
+			            }
+
+			            NavigationItem {
+			            	label:    "Locked"
+			            	leadingIcon:     lock
+			            	disabled: true
+			            }"!
+		}
 	}
 }

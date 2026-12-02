@@ -29,21 +29,66 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	WebView {
-		src:    "https://example.com"
-		width:  720
-		height: 420
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		WebView {
+			src:    "https://example.com"
+			width:  720
+			height: 420
+		}
+
+		Code {
+			language: goi
+			text:     !"WebView {
+			            	src:    "https://example.com"
+			            	width:  720
+			            	height: 420
+			            }"!
+		}
 	}
 
-	WebView {
-		src:    "goi://images/sample2.jpg"
-		width:  720
-		height: 420
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		WebView {
+			src:    "goi://images/sample2.jpg"
+			width:  720
+			height: 420
+		}
+
+		Code {
+			language: goi
+			text:     !"WebView {
+			            	src:    "goi://images/sample2.jpg"
+			            	width:  720
+			            	height: 420
+			            }"!
+		}
 	}
 
-	WebView {
-		width:  520
-		height: 320
-		html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		WebView {
+			width:  520
+			height: 320
+			html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+		}
+
+		Code {
+			language: goi
+			text:     !"WebView {
+			            	width:  520
+			            	height: 320
+			            	html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+			            }"!
+		}
 	}
 }

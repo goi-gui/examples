@@ -29,15 +29,35 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	MenuItem {
-		label:       "Cut"
-		leadingIcon: content_cut
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	MenuItem {
-		label:       "Delete"
-		leadingIcon: delete
-		disabled:    true
+		MenuItem {
+			label:       "Cut"
+			leadingIcon: content_cut
+		}
+
+		MenuItem {
+			label:       "Delete"
+			leadingIcon: delete
+			disabled:    true
+		}
+
+		Code {
+			language: goi
+			text:     !"MenuItem {
+			            	label: "Cut"
+			            	leadingIcon:  content_cut
+			            }
+
+			            MenuItem {
+			            	label:    "Delete"
+			            	leadingIcon:     delete
+			            	disabled: true
+			            }"!
+		}
 	}
 
 	Column {
@@ -72,5 +92,42 @@ Column {
 				disabled: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "In a menu"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Menu {
+		            		width: 220
+
+		            		MenuItem {
+		            			label:       "Cut"
+		            			leadingIcon: content_cut
+		            		}
+
+		            		MenuItem {
+		            			label:       "Copy"
+		            			leadingIcon: content_copy
+		            		}
+
+		            		MenuItem {
+		            			label:    "Paste"
+		            			selected: true
+		            		}
+
+		            		MenuItem {
+		            			label:    "Delete"
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

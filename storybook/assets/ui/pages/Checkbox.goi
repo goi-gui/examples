@@ -29,9 +29,23 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Checkbox {
-		label:   "Remember me"
-		checked: true
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Checkbox {
+			label:   "Remember me"
+			checked: true
+		}
+
+		Code {
+			language: goi
+			text:     !"Checkbox {
+			            	label:   "Remember me"
+			            	checked: true
+			            }"!
+		}
 	}
 
 	Column {
@@ -67,5 +81,43 @@ Column {
 				disabled: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "States"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+		            		crossAxisAlign: center
+
+		            		Checkbox {
+		            			label: "Unchecked"
+		            		}
+
+		            		Checkbox {
+		            			label:   "Checked"
+		            			checked: true
+		            		}
+
+		            		Checkbox {
+		            			label:    "Disabled"
+		            			disabled: true
+		            		}
+
+		            		Checkbox {
+		            			label:    "Disabled, checked"
+		            			checked:  true
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

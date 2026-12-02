@@ -29,21 +29,47 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Switch {
-		label:   "Dark mode"
-		checked: true
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Switch {
-		label:   "Notifications"
-		iconOn:  check
-		iconOff: close
-	}
+		Switch {
+			label:   "Dark mode"
+			checked: true
+		}
 
-	Switch {
-		label:   "Theme"
-		iconOn:  dark_mode
-		iconOff: light_mode
+		Switch {
+			label:   "Notifications"
+			iconOn:  check
+			iconOff: close
+		}
+
+		Switch {
+			label:   "Theme"
+			iconOn:  dark_mode
+			iconOff: light_mode
+		}
+
+		Code {
+			language: goi
+			text:     !"Switch {
+			            	label:   "Dark mode"
+			            	checked: true
+			            }
+
+			            Switch {
+			            	label:   "Notifications"
+			            	iconOn:  check
+			            	iconOff: close
+			            }
+
+			            Switch {
+			            	label:   "Theme"
+			            	iconOn:  dark_mode
+			            	iconOff: light_mode
+			            }"!
+		}
 	}
 
 	Column {
@@ -73,5 +99,37 @@ Column {
 				disabled: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "States"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+		            		crossAxisAlign: center
+
+		            		Switch {
+		            			label: "Off"
+		            		}
+
+		            		Switch {
+		            			label:   "On"
+		            			checked: true
+		            		}
+
+		            		Switch {
+		            			label:    "Disabled"
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

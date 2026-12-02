@@ -29,17 +29,39 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Card {
-		label:      "Elevated"
-		supporting: "Surface container low"
-		variant:    elevated
-		width:      240
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Card {
-		variant: filled
-		width:   240
-		height:  88
+		Card {
+			label:      "Elevated"
+			supporting: "Surface container low"
+			variant:    elevated
+			width:      240
+		}
+
+		Card {
+			variant: filled
+			width:   240
+			height:  88
+		}
+
+		Code {
+			language: goi
+			text:     !"Card {
+			            	label:      "Elevated"
+			            	supporting: "Surface container low"
+			            	variant:    elevated
+			            	width:      240
+			            }
+
+			            Card {
+			            	variant: filled
+			            	width:   240
+			            	height:  88
+			            }"!
+		}
 	}
 
 	Card {
@@ -47,5 +69,15 @@ Column {
 		supporting: "A 1dp border"
 		variant:    outlined
 		width:      240
+	}
+
+	Code {
+		language: goi
+		text:     !"	Card {
+		            	label:      "Outlined"
+		            	supporting: "A 1dp border"
+		            	variant:    outlined
+		            	width:      240
+		            }"!
 	}
 }

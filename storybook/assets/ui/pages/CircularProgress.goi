@@ -29,52 +29,122 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	CircularProgress {
-		value:  0.3
-		width:  64
-		height: 64
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	CircularProgress {
-		value:  70
-		min:    0
-		max:    100
-		width:  48
-		height: 48
-	}
+		CircularProgress {
+			value:  0.3
+			width:  64
+			height: 64
+		}
 
-	CircularProgress {
-		variant: wavy
-		value:   0.65
-	}
+		CircularProgress {
+			value:  70
+			min:    0
+			max:    100
+			width:  48
+			height: 48
+		}
 
-	Text {
-		text:  "A label or an icon inside"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+		Code {
+			language: goi
+			text:     !"CircularProgress {
+			            	value:  0.3
+			            	width:  64
+			            	height: 64
+			            }
 
-	CircularProgress {
-		value:  0.72
-		width:  96
-		height: 96
-
-		Text {
-			text: "72%"
-			role: labelLarge
+			            CircularProgress {
+			            	value:  70
+			            	min:    0
+			            	max:    100
+			            	width:  48
+			            	height: 48
+			            }"!
 		}
 	}
 
-	CircularProgress {
-		value:  0.4
-		width:  56
-		height: 56
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		SVG {
-			src:    "goi://images/spinner.svg"
-			width:  20
-			height: 20
-			color:  theme.primary
+		CircularProgress {
+			variant: wavy
+			value:   0.65
+		}
+
+		Code {
+			language: goi
+			text:     !"CircularProgress {
+			            	variant: wavy
+			            	value:   0.65
+			            }"!
+		}
+	}
+
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "A label or an icon inside"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		CircularProgress {
+			value:  0.72
+			width:  96
+			height: 96
+
+			Text {
+				text: "72%"
+				role: labelLarge
+			}
+		}
+
+		CircularProgress {
+			value:  0.4
+			width:  56
+			height: 56
+
+			SVG {
+				src:    "goi://images/spinner.svg"
+				width:  20
+				height: 20
+				color:  theme.primary
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"CircularProgress {
+			            	value:  0.72
+			            	width:  96
+			            	height: 96
+
+			            	Text {
+			            		text: "72%"
+			            		role: labelLarge
+			            	}
+			            }
+
+			            CircularProgress {
+			            	value:  0.4
+			            	width:  56
+			            	height: 56
+
+			            	SVG {
+			            		src:    "goi://images/spinner.svg"
+			            		width:  20
+			            		height: 20
+			            		color:  theme.primary
+			            	}
+			            }"!
 		}
 	}
 }

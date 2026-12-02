@@ -29,43 +29,46 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Popover {
-		align: start // start | center | end, against the anchor's own box
-		show:  true // opens the panel; false by default
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Button {
-			label: "Share"
-		}
+		Popover {
+			align: start // start | center | end, against the anchor's own box
+			show:  true // opens the panel; false by default
 
-		$popover {
-			Card {
-				label:      "Anyone with the link"
-				supporting: "Link sharing is on"
-				width:      240
-				height:     96
+			Button {
+				label: "Share"
+			}
+
+			$popover {
+				Card {
+					label:      "Anyone with the link"
+					supporting: "Link sharing is on"
+					width:      240
+					height:     96
+				}
 			}
 		}
-	}
 
-	Text {
-		text:  "Showing and hiding"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+		Code {
+			language: goi
+			text:     !"Popover {
+			            	align: start // start | center | end, against the anchor's own box
+			            	show:  true  // opens the panel; false by default
 
-	Popover {
-		Button {
-			label: "Menu"
+			            	Button { label: "Share" }
+
+			            	$popover {
+			            		Card {
+			            			label:      "Anyone with the link"
+			            			supporting: "Link sharing is on"
+			            			width:      240
+			            			height:     96
+			            		}
+			            	}
+			            }"!
 		}
-
-		$popover {
-			Card {
-				label: "Panel"
-			}
-		}
-	}
-
-	Button {
-		label: "Close menu"
 	}
 }

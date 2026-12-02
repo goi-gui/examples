@@ -29,14 +29,34 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	GaugeChart {
-		width:  320
-		height: 260
-		max:    100
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		ChartSeries {
-			label:  "Uptime"
-			values: [99.4]
+		GaugeChart {
+			width:  320
+			height: 260
+			max:    100
+
+			ChartSeries {
+				label:  "Uptime"
+				values: [99.4]
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"GaugeChart {
+			            	width:  320
+			            	height: 260
+			            	max:    100
+
+			            	ChartSeries {
+			            		label:  "Uptime"
+			            		values: [99.4]
+			            	}
+			            }"!
 		}
 	}
 }

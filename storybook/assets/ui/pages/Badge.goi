@@ -29,13 +29,32 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Badge {}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Badge {
-		label: "12"
-	}
+		Badge {}
 
-	Badge {
-		label: "99+"
+		Badge {
+			label: "12"
+		}
+
+		Badge {
+			label: "99+"
+		}
+
+		Code {
+			language: goi
+			text:     !"Badge {}
+
+			            Badge {
+			            	label: "12"
+			            }
+
+			            Badge {
+			            	label: "99+"
+			            }"!
+		}
 	}
 }

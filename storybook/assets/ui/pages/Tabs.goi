@@ -29,38 +29,82 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Tabs {
-		variant: primary // icons stack over the labels, secondary is the default
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Tab {
-			label:       "Flights"
-			leadingIcon: flight
-			selected:    true
+		Tabs {
+			variant: primary // icons stack over the labels, secondary is the default
+
+			Tab {
+				label:       "Flights"
+				leadingIcon: flight
+				selected:    true
+			}
+
+			Tab {
+				label:       "Trips"
+				leadingIcon: luggage
+			}
+
+			Tab {
+				label:       "Explore"
+				leadingIcon: explore
+			}
 		}
 
-		Tab {
-			label:       "Trips"
-			leadingIcon: luggage
+		Tabs {
+			Tab {
+				label:    "Overview"
+				selected: true
+			}
+
+			Tab {
+				label: "Specs"
+			}
+
+			Tab {
+				label: "Details"
+			}
 		}
 
-		Tab {
-			label:       "Explore"
-			leadingIcon: explore
-		}
-	}
+		Code {
+			language: goi
+			text:     !"Tabs {
+			            	variant: primary // icons stack over the labels, secondary is the default
 
-	Tabs {
-		Tab {
-			label:    "Overview"
-			selected: true
-		}
+			            	Tab {
+			            		label:       "Flights"
+			            		leadingIcon: flight
+			            		selected:    true
+			            	}
 
-		Tab {
-			label: "Specs"
-		}
+			            	Tab {
+			            		label:       "Trips"
+			            		leadingIcon: luggage
+			            	}
 
-		Tab {
-			label: "Details"
+			            	Tab {
+			            		label:       "Explore"
+			            		leadingIcon: explore
+			            	}
+			            }
+
+			            Tabs {
+			            	Tab {
+			            		label:    "Overview"
+			            		selected: true
+			            	}
+
+			            	Tab {
+			            		label: "Specs"
+			            	}
+
+			            	Tab {
+			            		label: "Details"
+			            	}
+			            }"!
 		}
 	}
 }

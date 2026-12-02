@@ -29,52 +29,98 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Grid {
-		columns: 3
-		spacing: 12
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Card {
-			label: "One"
+		Grid {
+			columns: 3
+			spacing: 12
+
+			Card {
+				label: "One"
+			}
+
+			Card {
+				label: "Two"
+			}
+
+			Card {
+				label: "Three"
+			}
 		}
 
-		Card {
-			label: "Two"
-		}
+		Code {
+			language: goi
+			text:     !"Grid {
+			            	columns: 3
+			            	spacing: 12
 
-		Card {
-			label: "Three"
+			            	Card {
+			            		label: "One"
+			            	}
+
+			            	Card {
+			            		label: "Two"
+			            	}
+
+			            	Card {
+			            		label: "Three"
+			            	}
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "Masonry"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Grid {
-		columns: 3
-		spacing: 12
-		variant: masonry
-
-		Card {
-			label:  "Short"
-			height: 88
+		Text {
+			text:  "Masonry"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
 		}
 
-		Card {
-			label:  "Tall"
-			height: 160
+		Grid {
+			columns: 3
+			spacing: 12
+			variant: masonry
+
+			Card {
+				label:  "Short"
+				height: 88
+			}
+
+			Card {
+				label:  "Tall"
+				height: 160
+			}
+
+			Card {
+				label:  "Medium"
+				height: 120
+			}
+
+			Card {
+				label:  "Fits under Short"
+				height: 96
+			}
 		}
 
-		Card {
-			label:  "Medium"
-			height: 120
-		}
+		Code {
+			language: goi
+			text:     !"Grid {
+			            	columns: 3
+			            	spacing: 12
+			            	variant: masonry
 
-		Card {
-			label:  "Fits under Short"
-			height: 96
+			            	Card { label: "Short" height: 88 }
+			            	Card { label: "Tall" height: 160 }
+			            	Card { label: "Medium" height: 120 }
+			            	Card { label: "Fits under Short" height: 96 }
+			            }"!
 		}
 	}
 }

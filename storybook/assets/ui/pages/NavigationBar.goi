@@ -29,37 +29,156 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	NavigationBar {
-		visible: responsive {
-			base: true
-			sm: false
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		NavigationBar {
+			visible: responsive {
+				base: true
+				sm: false
+			}
+
+			NavigationItem {
+				label:       "Home"
+				leadingIcon: home
+				selected:    true
+			}
+
+			NavigationItem {
+				label:       "Search"
+				leadingIcon: search
+			}
+
+			NavigationItem {
+				label:       "Profile"
+				leadingIcon: person
+			}
 		}
 
-		NavigationItem {
-			label:       "Home"
-			leadingIcon: home
-			selected:    true
-		}
+		Code {
+			language: goi
+			text:     !"NavigationBar {
+			            	visible: responsive {
+			            		base: true
+			            		sm: false
+			            	}
 
-		NavigationItem {
-			label:       "Search"
-			leadingIcon: search
-		}
+			            	NavigationItem {
+			            		label:    "Home"
+			            		leadingIcon:     home
+			            		selected: true
+			            	}
 
-		NavigationItem {
-			label:       "Profile"
-			leadingIcon: person
+			            	NavigationItem {
+			            		label: "Search"
+			            		leadingIcon:  search
+			            	}
+
+			            	NavigationItem {
+			            		label: "Profile"
+			            		leadingIcon:  person
+			            	}
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "Compact and medium"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Compact and medium"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		NavigationBar {
+			variant: medium
+			// …
+		}
+
+		Code {
+			language: goi
+			text:     !"NavigationBar {
+			            	variant: medium
+			            	// …
+			            }"!
+		}
 	}
 
-	NavigationBar {
-		variant: medium
-		// …
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Medium, with four destinations"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		NavigationBar {
+			variant: medium
+
+			NavigationItem {
+				label:       "Home"
+				leadingIcon: home
+				selected:    true
+			}
+
+			NavigationItem {
+				label:       "Library"
+				leadingIcon: library_music
+			}
+
+			NavigationItem {
+				label:       "Search"
+				leadingIcon: search
+			}
+
+			NavigationItem {
+				label:       "Profile"
+				leadingIcon: person
+			}
+		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Medium, with four destinations"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	NavigationBar {
+		            		variant: medium
+
+		            		NavigationItem {
+		            			label:       "Home"
+		            			leadingIcon: home
+		            			selected:    true
+		            		}
+
+		            		NavigationItem {
+		            			label:       "Library"
+		            			leadingIcon: library_music
+		            		}
+
+		            		NavigationItem {
+		            			label:       "Search"
+		            			leadingIcon: search
+		            		}
+
+		            		NavigationItem {
+		            			label:       "Profile"
+		            			leadingIcon: person
+		            		}
+		            	}
+		            }"!
 	}
 }

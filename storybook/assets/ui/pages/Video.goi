@@ -29,86 +29,145 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Video {
-		width:    100%
-		height:   320
-		fit:      contain
-		controls: true
-		loop:     true
-		volume:   0.8
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Video {
+			width:    100%
+			height:   320
+			fit:      contain
+			controls: true
+			loop:     true
+			volume:   0.8
+		}
+
+		Code {
+			language: goi
+			text:     !"Video {
+			            	width:     100%
+			            	height:    320
+			            	fit:       contain
+			            	controls:  true
+			            	loop:      true
+			            	volume:    0.8
+			            }"!
+		}
 	}
 
-	Text {
-		text:  "Interaction"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Control bar colours"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Video {
+			src:                "goi://images/clip.mp4"
+			controlsIconColor:  theme.primary
+			controlsTextColor:  theme.onSurfaceVariant
+			controlsTrackColor: theme.secondary
+		}
+
+		Code {
+			language: goi
+			text:     !"Video {
+			            	src:                "goi://images/clip.mp4"
+			            	controlsIconColor:  theme.primary
+			            	controlsTextColor:  theme.onSurfaceVariant
+			            	controlsTrackColor: theme.secondary
+			            }"!
+		}
 	}
 
-	Video {
-		controls: false
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Subtitles"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Video {}
+
+		Code {
+			language: goi
+			text:     !"Video {
+			            }"!
+		}
 	}
 
-	Button {
-		label:       "Play"
-		leadingIcon: play_arrow
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Styling the captions"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Video {
+			src:                "goi://images/clip.mp4"
+			subtitles:          "goi://images/clip.srt"
+			subtitleFontSize:   26
+			subtitleColor:      #fff59d
+			subtitleFontWeight: bold
+			subtitleShadow:     0 2 4 #000000cc
+			subtitleBackground: #00000080
+		}
+
+		Code {
+			language: goi
+			text:     !"Video {
+			            	src:                "goi://images/clip.mp4"
+			            	subtitles:          "goi://images/clip.srt"
+			            	subtitleFontSize:   26
+			            	subtitleColor:      #fff59d
+			            	subtitleFontWeight: bold
+			            	subtitleShadow:     0 2 4 #000000cc
+			            	subtitleBackground: #00000080
+			            }"!
+		}
 	}
 
-	Text {
-		text:  "Methods"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Button {
-		onClick: func() {}
-	}
+		Text {
+			text:  "Live streams"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
 
-	Text {
-		text:  "Control bar colours"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+		Video {
+			src:      "rtsp://192.168.1.20/stream"
+			fit:      contain
+			autoplay: true
+			muted:    true
+			buffer:   0.5
+		}
 
-	Video {
-		src:                "goi://images/clip.mp4"
-		controlsIconColor:  theme.primary
-		controlsTextColor:  theme.onSurfaceVariant
-		controlsTrackColor: theme.secondary
-	}
-
-	Text {
-		text:  "Subtitles"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	Text {
-		text:  "Styling the captions"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	Video {
-		src:                "goi://images/clip.mp4"
-		subtitles:          "goi://images/clip.srt"
-		subtitleFontSize:   26
-		subtitleColor:      #fff59d
-		subtitleFontWeight: bold
-		subtitleShadow:     0 2 4 #000000cc
-		subtitleBackground: #00000080
-	}
-
-	Text {
-		text:  "Live streams"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	Video {
-		src:      "rtsp://192.168.1.20/stream"
-		fit:      contain
-		autoplay: true
-		muted:    true
-		buffer:   0.5
+		Code {
+			language: goi
+			text:     !"Video {
+			            	src:      "rtsp://192.168.1.20/stream"
+			            	fit:      contain
+			            	autoplay: true
+			            	muted:    true
+			            	buffer:   0.5
+			            }"!
+		}
 	}
 }

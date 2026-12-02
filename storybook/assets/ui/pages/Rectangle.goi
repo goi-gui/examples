@@ -29,17 +29,40 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Rectangle {
-		background: theme.primary
-		radius:     8
-		height:     4
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Rectangle {
-		width:      200
-		height:     100
-		background: theme.surfaceContainerHigh
-		radius:     16
-		shadow:     0 8 24 4 #00000033
+		Rectangle {
+			background: theme.primary
+			radius:     8
+			height:     4
+		}
+
+		Rectangle {
+			width:      200
+			height:     100
+			background: theme.surfaceContainerHigh
+			radius:     16
+			shadow:     0 8 24 4 #00000033
+		}
+
+		Code {
+			language: goi
+			text:     !"Rectangle {
+			            	background: theme.primary
+			            	radius:     8
+			            	height:     4
+			            }
+
+			            Rectangle {
+			            	width:      200
+			            	height:     100
+			            	background: theme.surfaceContainerHigh
+			            	radius:     16
+			            	shadow:     0 8 24 4 #00000033
+			            }"!
+		}
 	}
 }

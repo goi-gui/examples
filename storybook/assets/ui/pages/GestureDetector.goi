@@ -29,11 +29,28 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	GestureDetector {
-		cursor: grab
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Card {
-			label: "Drag me"
+		GestureDetector {
+			cursor: grab
+
+			Card {
+				label: "Drag me"
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"GestureDetector {
+			            	cursor: grab
+
+			            	Card {
+			            		label: "Drag me"
+			            	}
+			            }"!
 		}
 	}
 }

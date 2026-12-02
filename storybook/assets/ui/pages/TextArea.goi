@@ -29,19 +29,43 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	TextArea {
-		label:       "Notes"
-		placeholder: "Enter starts a new line"
-		text:        !"first line
-		               second line"!
-		width:       360
-		height:      140
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	TextArea {
-		label:   "Outlined notes"
-		variant: outlined
-		width:   360
-		height:  140
+		TextArea {
+			label:       "Notes"
+			placeholder: "Enter starts a new line"
+			text:        !"first line
+			               second line"!
+			width:       360
+			height:      140
+		}
+
+		TextArea {
+			label:   "Outlined notes"
+			variant: outlined
+			width:   360
+			height:  140
+		}
+
+		Code {
+			language: goi
+			text:     !"TextArea {
+			            	label:       "Notes"
+			            	placeholder: "Enter starts a new line"
+			            	text:        "first line\nsecond line"
+			            	width:       360
+			            	height:      140
+			            }
+
+			            TextArea {
+			            	label:   "Outlined notes"
+			            	variant: outlined
+			            	width:   360
+			            	height:  140
+			            }"!
+		}
 	}
 }

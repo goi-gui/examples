@@ -29,46 +29,101 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	NavigationRail {
-		visible:       responsive {
-			base: false
-			sm: true
-		}
-		paddingBottom: 16
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		NavigationItem {
-			label:       "Home"
-			leadingIcon: home
-			selected:    true
+		NavigationRail {
+			visible:       responsive {
+				base: false
+				sm: true
+			}
+			paddingBottom: 16
+
+			NavigationItem {
+				label:       "Home"
+				leadingIcon: home
+				selected:    true
+			}
+
+			NavigationItem {
+				label:       "Search"
+				leadingIcon: search
+			}
+
+			// A rail's own actions sit at the bottom, under the destinations.
+			Rectangle {
+				flex: 1
+			}
+
+			Switch {
+				width:     52
+				alignSelf: center
+				iconOn:    dark_mode
+				iconOff:   light_mode
+			}
 		}
 
-		NavigationItem {
-			label:       "Search"
-			leadingIcon: search
-		}
+		Code {
+			language: goi
+			text:     !"NavigationRail {
+			            	visible:       responsive {
+			            		base: false
+			            		sm: true
+			            	}
+			            	paddingBottom: 16
 
-		// A rail's own actions sit at the bottom, under the destinations.
-		Rectangle {
-			flex: 1
-		}
+			            	NavigationItem {
+			            		label:    "Home"
+			            		leadingIcon:     home
+			            		selected: true
+			            	}
 
-		Switch {
-			width:     52
-			alignSelf: center
-			iconOn:    dark_mode
-			iconOff:   light_mode
+			            	NavigationItem {
+			            		label: "Search"
+			            		leadingIcon:  search
+			            	}
+
+			            	// A rail's own actions sit at the bottom, under the destinations.
+			            	Rectangle {
+			            		flex: 1
+			            	}
+
+			            	Switch {
+			            		width:     52
+			            		alignSelf: center
+			            		iconOn:    dark_mode
+			            		iconOff:   light_mode
+			            	}
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "Properties"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	NavigationRail {
-		borderRightThickness: 1
-		borderRightColor:     theme.outlineVariant
-		// …
+		Text {
+			text:  "Properties"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		NavigationRail {
+			borderRightThickness: 1
+			borderRightColor:     theme.outlineVariant
+			// …
+		}
+
+		Code {
+			language: goi
+			text:     !"NavigationRail {
+			            	borderRightThickness: 1
+			            	borderRightColor:     theme.outlineVariant
+			            	// …
+			            }"!
+		}
 	}
 }

@@ -29,129 +29,466 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Table {
-		width:      100%
-		striped:    true
-		selectable: single
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		TableColumn {
-			key:      "name"
-			label:    "Name"
-			width:    200
-			sortable: true
-		}
+		Table {
+			width:      100%
+			striped:    true
+			selectable: single
 
-		TableColumn {
-			key:      "role"
-			label:    "Role"
-			sortable: true
-		}
+			TableColumn {
+				key:      "name"
+				label:    "Name"
+				width:    200
+				sortable: true
+			}
 
-		TableColumn {
-			key:      "age"
-			label:    "Age"
-			width:    80
-			align:    end
-			numeric:  true
-			sortable: true
-		}
+			TableColumn {
+				key:      "role"
+				label:    "Role"
+				sortable: true
+			}
 
-		TableRow {
-			TableCell {
-				value: "Kaan"
+			TableColumn {
+				key:      "age"
+				label:    "Age"
+				width:    80
+				align:    end
+				numeric:  true
+				sortable: true
+			}
 
-				Text {
-					text: "Kaan"
+			TableRow {
+				TableCell {
+					value: "Kaan"
+
+					Text {
+						text: "Kaan"
+					}
+				}
+
+				TableCell {
+					value: "Engineer"
+
+					Text {
+						text: "Engineer"
+					}
+				}
+
+				TableCell {
+					value: "31"
+
+					Text {
+						text: "31"
+					}
 				}
 			}
 
-			TableCell {
-				value: "Engineer"
+			TableRow {
+				TableCell {
+					value: "Ada"
 
-				Text {
-					text: "Engineer"
+					Text {
+						text: "Ada"
+					}
 				}
-			}
 
-			TableCell {
-				value: "31"
+				TableCell {
+					value: "Mathematician"
 
-				Text {
-					text: "31"
+					Text {
+						text: "Mathematician"
+					}
 				}
-			}
-		}
 
-		TableRow {
-			TableCell {
-				value: "Ada"
+				TableCell {
+					value: "36"
 
-				Text {
-					text: "Ada"
-				}
-			}
-
-			TableCell {
-				value: "Mathematician"
-
-				Text {
-					text: "Mathematician"
-				}
-			}
-
-			TableCell {
-				value: "36"
-
-				Text {
-					text: "36"
+					Text {
+						text: "36"
+					}
 				}
 			}
 		}
-	}
 
-	Text {
-		text:  "Scrolling"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+		Code {
+			language: goi
+			text:     !"Table {
+			            	width:      100%
+			            	striped:    true
+			            	selectable: single
 
-	Table {
-		width:        100%
-		height:       window.height / 2
-		scroll:       true
-		stickyHeader: true
-		striped:      true
-	}
+			            	TableColumn {
+			            		key:      "name"
+			            		label:    "Name"
+			            		width:    200
+			            		sortable: true
+			            	}
 
-	Text {
-		text:  "TableRow"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+			            	TableColumn {
+			            		key:      "role"
+			            		label:    "Role"
+			            		sortable: true
+			            	}
 
-	TableRow {
-		background: theme.secondaryContainer
+			            	TableColumn {
+			            		key:      "age"
+			            		label:    "Age"
+			            		width:    80
+			            		align:    end
+			            		numeric:  true
+			            		sortable: true
+			            	}
 
-		TableCell {
-			value: "Build passed"
+			            	TableRow {
+			            		TableCell {
+			            			value: "Kaan"
 
-			Text {
-				text: "Build passed"
-			}
+			            			Text {
+			            				text: "Kaan"
+			            			}
+			            		}
+
+			            		TableCell {
+			            			value: "Engineer"
+
+			            			Text {
+			            				text: "Engineer"
+			            			}
+			            		}
+
+			            		TableCell {
+			            			value: "31"
+
+			            			Text {
+			            				text: "31"
+			            			}
+			            		}
+			            	}
+
+			            	TableRow {
+			            		TableCell {
+			            			value: "Ada"
+
+			            			Text {
+			            				text: "Ada"
+			            			}
+			            		}
+
+			            		TableCell {
+			            			value: "Mathematician"
+
+			            			Text {
+			            				text: "Mathematician"
+			            			}
+			            		}
+
+			            		TableCell {
+			            			value: "36"
+
+			            			Text {
+			            				text: "36"
+			            			}
+			            		}
+			            	}
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "TableCell"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	TableCell {
-		value: "2026-11-08"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
 		Text {
-			text: "8 Nov 2026"
+			text:  "Scrolling"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
 		}
+
+		Table {
+			width:        100%
+			height:       window.height / 2
+			scroll:       true
+			stickyHeader: true
+			striped:      true
+		}
+
+		Code {
+			language: goi
+			text:     !"Table {
+			            	width:        100%
+			            	height:       window.height / 2
+			            	scroll:       true
+			            	stickyHeader: true
+			            	striped:      true
+			            }"!
+		}
+	}
+
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "TableRow"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		TableRow {
+			background: theme.secondaryContainer
+
+			TableCell {
+				value: "Build passed"
+
+				Text {
+					text: "Build passed"
+				}
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"TableRow {
+			            	background: theme.secondaryContainer
+
+			            	TableCell {
+			            		value: "Build passed"
+
+			            		Text {
+			            			text: "Build passed"
+			            		}
+			            	}
+			            }"!
+		}
+	}
+
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "TableCell"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		TableCell {
+			value: "2026-11-08"
+
+			Text {
+				text: "8 Nov 2026"
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"TableCell {
+			            	value: "2026-11-08"
+
+			            	Text {
+			            		text: "8 Nov 2026"
+			            	}
+			            }"!
+		}
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Filled and plain"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Table {
+			variant: filled
+			striped: true
+			width:   100%
+
+			TableColumn {
+				key:   "name"
+				label: "Name"
+			}
+
+			TableColumn {
+				key:   "role"
+				label: "Role"
+			}
+
+			TableRow {
+				TableCell {
+					value: "Ada"
+
+					Text {
+						text: "Ada"
+					}
+				}
+
+				TableCell {
+					value: "Engineer"
+
+					Text {
+						text: "Engineer"
+					}
+				}
+			}
+
+			TableRow {
+				TableCell {
+					value: "Grace"
+
+					Text {
+						text: "Grace"
+					}
+				}
+
+				TableCell {
+					value: "Compiler"
+
+					Text {
+						text: "Compiler"
+					}
+				}
+			}
+		}
+
+		Table {
+			variant: plain
+			width:   100%
+
+			TableColumn {
+				key:   "name"
+				label: "Name"
+			}
+
+			TableColumn {
+				key:   "role"
+				label: "Role"
+			}
+
+			TableRow {
+				TableCell {
+					value: "Ada"
+
+					Text {
+						text: "Ada"
+					}
+				}
+
+				TableCell {
+					value: "Engineer"
+
+					Text {
+						text: "Engineer"
+					}
+				}
+			}
+		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Filled and plain"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Table {
+		            		variant:  filled
+		            		striped:  true
+		            		width:    100%
+
+		            		TableColumn {
+		            			key:   "name"
+		            			label: "Name"
+		            		}
+
+		            		TableColumn {
+		            			key:   "role"
+		            			label: "Role"
+		            		}
+
+		            		TableRow {
+		            			TableCell {
+		            				value: "Ada"
+
+		            				Text {
+		            					text: "Ada"
+		            				}
+		            			}
+
+		            			TableCell {
+		            				value: "Engineer"
+
+		            				Text {
+		            					text: "Engineer"
+		            				}
+		            			}
+		            		}
+
+		            		TableRow {
+		            			TableCell {
+		            				value: "Grace"
+
+		            				Text {
+		            					text: "Grace"
+		            				}
+		            			}
+
+		            			TableCell {
+		            				value: "Compiler"
+
+		            				Text {
+		            					text: "Compiler"
+		            				}
+		            			}
+		            		}
+		            	}
+
+		            	Table {
+		            		variant: plain
+		            		width:   100%
+
+		            		TableColumn {
+		            			key:   "name"
+		            			label: "Name"
+		            		}
+
+		            		TableColumn {
+		            			key:   "role"
+		            			label: "Role"
+		            		}
+
+		            		TableRow {
+		            			TableCell {
+		            				value: "Ada"
+
+		            				Text {
+		            					text: "Ada"
+		            				}
+		            			}
+
+		            			TableCell {
+		            				value: "Engineer"
+
+		            				Text {
+		            					text: "Engineer"
+		            				}
+		            			}
+		            		}
+		            	}
+		            }"!
 	}
 }

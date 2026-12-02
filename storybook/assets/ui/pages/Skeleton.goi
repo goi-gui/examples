@@ -29,25 +29,56 @@ Column {
 		background: theme.outlineVariant
 	}
 
+	// ---- story: the preview, then the source it was built from
 	Column {
-		spacing: 8
+		width: 100%
+		gap:   12
 
-		Skeleton {
-			width:  320
-			height: 16
+		Column {
+			spacing: 8
+
+			Skeleton {
+				width:  320
+				height: 16
+			}
+
+			Skeleton {
+				width:  240
+				height: 16
+			}
+
+			// A card: the radius is the common box property, and the sweep can stop.
+			Skeleton {
+				width:    320
+				height:   120
+				radius:   16
+				animated: false
+			}
 		}
 
-		Skeleton {
-			width:  240
-			height: 16
-		}
+		Code {
+			language: goi
+			text:     !"Column {
+			            	spacing: 8
 
-		// A card: the radius is the common box property, and the sweep can stop.
-		Skeleton {
-			width:    320
-			height:   120
-			radius:   16
-			animated: false
+			            	Skeleton {
+			            		width:  320
+			            		height: 16
+			            	}
+
+			            	Skeleton {
+			            		width:  240
+			            		height: 16
+			            	}
+
+			            	// A card: the radius is the common box property, and the sweep can stop.
+			            	Skeleton {
+			            		width:    320
+			            		height:   120
+			            		radius:   16
+			            		animated: false
+			            	}
+			            }"!
 		}
 	}
 }

@@ -29,17 +29,40 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Row {
-		spacing:        8
-		crossAxisAlign: center
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Button {
-			label: "Save"
+		Row {
+			spacing:        8
+			crossAxisAlign: center
+
+			Button {
+				label: "Save"
+			}
+
+			Button {
+				label:   "Cancel"
+				variant: text
+			}
 		}
 
-		Button {
-			label:   "Cancel"
-			variant: text
+		Code {
+			language: goi
+			text:     !"Row {
+			            	spacing:        8
+			            	crossAxisAlign: center
+
+			            	Button {
+			            		label: "Save"
+			            	}
+
+			            	Button {
+			            		label:   "Cancel"
+			            		variant: text
+			            	}
+			            }"!
 		}
 	}
 }

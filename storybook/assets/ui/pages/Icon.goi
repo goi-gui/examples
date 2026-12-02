@@ -29,14 +29,33 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Icon {
-		icon: home
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Icon {
-		icon:  favorite
-		size:  32
-		color: theme.primary
+		Icon {
+			icon: home
+		}
+
+		Icon {
+			icon:  favorite
+			size:  32
+			color: theme.primary
+		}
+
+		Code {
+			language: goi
+			text:     !"Icon {
+			            	icon: home
+			            }
+
+			            Icon {
+			            	icon:  favorite
+			            	size:  32
+			            	color: theme.primary
+			            }"!
+		}
 	}
 
 	Column {
@@ -80,5 +99,51 @@ Column {
 				color: theme.tertiary
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Sizes, filled and colour"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing:        24
+		            		crossAxisAlign: center
+
+		            		Icon {
+		            			icon: home
+		            			size: 16
+		            		}
+
+		            		Icon {
+		            			icon: home
+		            			size: 24
+		            		}
+
+		            		Icon {
+		            			icon: home
+		            			size: 40
+		            		}
+
+		            		Icon {
+		            			icon:        favorite
+		            			size:        32
+		            			filledIcon:  true
+		            			color:       theme.error
+		            		}
+
+		            		Icon {
+		            			icon:  star
+		            			size:  32
+		            			color: theme.tertiary
+		            		}
+		            	}
+		            }"!
 	}
 }

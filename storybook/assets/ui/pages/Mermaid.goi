@@ -29,11 +29,22 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Mermaid {
-		width: 520
-		data:  !"flowchart LR
-		         A[Start] --> B{Ready?}
-		         B -->|yes| C([Ship])
-		         B -->|no| D[Wait]"!
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Mermaid {
+			width: 520
+			data:  !"flowchart LR
+			         A[Start] --> B{Ready?}
+			         B -->|yes| C([Ship])
+			         B -->|no| D[Wait]"!
+		}
+
+		Code {
+			language: goi
+			text:     "Mermaid {\n\twidth: 520\n\tdata:  !\"flowchart LR\n\t         A[Start] --> B{Ready?}\n\t         B -->|yes| C([Ship])\n\t         B -->|no| D[Wait]\"!\n}"
+		}
 	}
 }

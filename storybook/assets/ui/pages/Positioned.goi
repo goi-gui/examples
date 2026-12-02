@@ -29,26 +29,58 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Stack {
-		height: 200
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Positioned {
-			left: 16
-			top:  16
+		Stack {
+			height: 200
 
-			Card {
-				label: "Top left"
-				width: 160
+			Positioned {
+				left: 16
+				top:  16
+
+				Card {
+					label: "Top left"
+					width: 160
+				}
+			}
+
+			Positioned {
+				right:  16
+				bottom: 16
+
+				Chip {
+					label: "Bottom right"
+				}
 			}
 		}
 
-		Positioned {
-			right:  16
-			bottom: 16
+		Code {
+			language: goi
+			text:     !"Stack {
+			            	height: 200
 
-			Chip {
-				label: "Bottom right"
-			}
+			            	Positioned {
+			            		left: 16
+			            		top:  16
+
+			            		Card {
+			            			label: "Top left"
+			            			width: 160
+			            		}
+			            	}
+
+			            	Positioned {
+			            		right:  16
+			            		bottom: 16
+
+			            		Chip {
+			            			label: "Bottom right"
+			            		}
+			            	}
+			            }"!
 		}
 	}
 }

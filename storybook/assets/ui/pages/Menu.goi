@@ -29,20 +29,46 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Menu {
-		MenuItem {
-			label:       "Cut"
-			leadingIcon: content_cut
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Menu {
+			MenuItem {
+				label:       "Cut"
+				leadingIcon: content_cut
+			}
+
+			MenuItem {
+				label:       "Copy"
+				leadingIcon: content_copy
+			}
+
+			MenuItem {
+				label:       "Paste"
+				leadingIcon: content_paste
+			}
 		}
 
-		MenuItem {
-			label:       "Copy"
-			leadingIcon: content_copy
-		}
+		Code {
+			language: goi
+			text:     !"Menu {
+			            	MenuItem {
+			            		label: "Cut"
+			            		leadingIcon:  content_cut
+			            	}
 
-		MenuItem {
-			label:       "Paste"
-			leadingIcon: content_paste
+			            	MenuItem {
+			            		label: "Copy"
+			            		leadingIcon:  content_copy
+			            	}
+
+			            	MenuItem {
+			            		label: "Paste"
+			            		leadingIcon:  content_paste
+			            	}
+			            }"!
 		}
 	}
 }

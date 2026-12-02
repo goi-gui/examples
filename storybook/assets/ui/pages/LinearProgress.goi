@@ -29,19 +29,53 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	LinearProgress {
-		value: 0.65
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		LinearProgress {
+			value: 0.65
+		}
+
+		LinearProgress {
+			value: 30
+			min:   0
+			max:   100
+		}
+
+		Code {
+			language: goi
+			text:     !"LinearProgress {
+			            	value: 0.65
+			            }
+
+			            LinearProgress {
+			            	value: 30
+			            	min:   0
+			            	max:   100
+			            }"!
+		}
 	}
 
-	LinearProgress {
-		value: 30
-		min:   0
-		max:   100
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	LinearProgress {
-		variant: wavy
-		value:   0.65
-		width:   320
+		LinearProgress {
+			variant: wavy
+			value:   0.65
+			width:   320
+		}
+
+		Code {
+			language: goi
+			text:     !"LinearProgress {
+			            	variant: wavy
+			            	value:   0.65
+			            	width:   320
+			            }"!
+		}
 	}
 }

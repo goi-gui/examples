@@ -29,14 +29,34 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Terminal {
-		width:      720
-		height:     400
-		fontSize:   14
-		scrollback: 5000
-		padding:    10
-		radius:     12
-		background: #111318
-		foreground: #e8e8e8
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Terminal {
+			width:      720
+			height:     400
+			fontSize:   14
+			scrollback: 5000
+			padding:    10
+			radius:     12
+			background: #111318
+			foreground: #e8e8e8
+		}
+
+		Code {
+			language: goi
+			text:     !"Terminal {
+			            	width:      720
+			            	height:     400
+			            	fontSize:   14
+			            	scrollback: 5000
+			            	padding:    10
+			            	radius:     12
+			            	background: #111318
+			            	foreground: #e8e8e8
+			            }"!
+		}
 	}
 }

@@ -29,29 +29,64 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Chip {
-		label:       "Assist"
-		leadingIcon: event
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Chip {
-		label:    "Filter"
-		variant:  filter
-		selected: true
-	}
+		Chip {
+			label:       "Assist"
+			leadingIcon: event
+		}
 
-	Chip {
-		label:   "Input"
-		variant: input
-	}
+		Chip {
+			label:    "Filter"
+			variant:  filter
+			selected: true
+		}
 
-	Chip {
-		label:   "Suggestion"
-		variant: suggestion
-	}
+		Chip {
+			label:   "Input"
+			variant: input
+		}
 
-	Chip {
-		label:        "Tag"
-		trailingIcon: close
+		Chip {
+			label:   "Suggestion"
+			variant: suggestion
+		}
+
+		Chip {
+			label:        "Tag"
+			trailingIcon: close
+		}
+
+		Code {
+			language: goi
+			text:     !"Chip {
+			            	label: "Assist"
+			            	leadingIcon:  event
+			            }
+
+			            Chip {
+			            	label:    "Filter"
+			            	variant:  filter
+			            	selected: true
+			            }
+
+			            Chip {
+			            	label:   "Input"
+			            	variant: input
+			            }
+
+			            Chip {
+			            	label:   "Suggestion"
+			            	variant: suggestion
+			            }
+
+			            Chip {
+			            	label:        "Tag"
+			            	trailingIcon: close
+			            }"!
+		}
 	}
 }

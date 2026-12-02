@@ -29,18 +29,42 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	NavigationDrawer {
-		label: "Categories"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		NavigationItem {
-			label:       "Home"
-			leadingIcon: home
-			selected:    true
+		NavigationDrawer {
+			label: "Categories"
+
+			NavigationItem {
+				label:       "Home"
+				leadingIcon: home
+				selected:    true
+			}
+
+			NavigationItem {
+				label:       "Search"
+				leadingIcon: search
+			}
 		}
 
-		NavigationItem {
-			label:       "Search"
-			leadingIcon: search
+		Code {
+			language: goi
+			text:     !"NavigationDrawer {
+			            	label: "Categories"
+
+			            	NavigationItem {
+			            		label:    "Home"
+			            		leadingIcon:     home
+			            		selected: true
+			            	}
+
+			            	NavigationItem {
+			            		label: "Search"
+			            		leadingIcon:  search
+			            	}
+			            }"!
 		}
 	}
 }

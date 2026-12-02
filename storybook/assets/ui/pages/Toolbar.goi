@@ -29,21 +29,49 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Toolbar {
-		spacing: 4
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		IconButton {
-			icon: format_bold
+		Toolbar {
+			spacing: 4
+
+			IconButton {
+				icon: format_bold
+			}
+
+			IconButton {
+				icon: format_italic
+			}
+
+			Divider {}
+
+			IconButton {
+				icon: format_underlined
+			}
 		}
 
-		IconButton {
-			icon: format_italic
-		}
+		Code {
+			language: goi
+			text:     !"Toolbar {
+			            	spacing: 4
 
-		Divider {}
+			            	IconButton {
+			            		icon: format_bold
+			            	}
 
-		IconButton {
-			icon: format_underlined
+			            	IconButton {
+			            		icon: format_italic
+			            	}
+
+			            	Divider {
+			            	}
+
+			            	IconButton {
+			            		icon: format_underlined
+			            	}
+			            }"!
 		}
 	}
 }

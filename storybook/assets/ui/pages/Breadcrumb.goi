@@ -29,38 +29,83 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Breadcrumb {
-		Text {
-			text:  "Featured"
-			color: theme.onSurfaceVariant
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Breadcrumb {
+			Text {
+				text:  "Featured"
+				color: theme.onSurfaceVariant
+			}
+
+			Text {
+				text:  "Shirts"
+				color: theme.onSurfaceVariant
+			}
+
+			Text {
+				text:  "Tops"
+				color: theme.onSurface
+			}
 		}
 
-		Text {
-			text:  "Shirts"
-			color: theme.onSurfaceVariant
-		}
+		Code {
+			language: goi
+			text:     !"Breadcrumb {
+			            	Text {
+			            		text:  "Featured"
+			            		color: theme.onSurfaceVariant
+			            	}
 
-		Text {
-			text:  "Tops"
-			color: theme.onSurface
+			            	Text {
+			            		text:  "Shirts"
+			            		color: theme.onSurfaceVariant
+			            	}
+
+			            	Text {
+			            		text:  "Tops"
+			            		color: theme.onSurface
+			            	}
+			            }"!
 		}
 	}
 
-	Breadcrumb {
-		separator:      chevron_right
-		separatorColor: theme.onSurfaceVariant
-		separatorSize:  18
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Text {
-			text: "Home"
+		Breadcrumb {
+			separator:      chevron_right
+			separatorColor: theme.onSurfaceVariant
+			separatorSize:  18
+
+			Text {
+				text: "Home"
+			}
+
+			Icon {
+				icon: folder
+			}
+
+			Text {
+				text: "Documents"
+			}
 		}
 
-		Icon {
-			icon: folder
-		}
+		Code {
+			language: goi
+			text:     !"Breadcrumb {
+			            	separator:      chevron_right
+			            	separatorColor: theme.onSurfaceVariant
+			            	separatorSize:  18
 
-		Text {
-			text: "Documents"
+			            	Text { text: "Home" }
+			            	Icon { icon: folder }
+			            	Text { text: "Documents" }
+			            }"!
 		}
 	}
 }

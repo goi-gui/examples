@@ -29,26 +29,54 @@ Column {
 		background: theme.outlineVariant
 	}
 
+	// ---- story: the preview, then the source it was built from
 	Column {
-		width: 320
+		width: 100%
+		gap:   12
 
-		AspectRatio {
-			aspectRatio: 1.7777 // 16:9
-			radius:      12
-			background:  theme.surfaceContainerHigh
-		}
-	}
+		Column {
+			width: 320
 
-	Row {
-		height: 200
-
-		AspectRatio {
-			aspectRatio: 2
-
-			Image {
-				src: "goi://images/sample2.jpg"
-				fit: cover
+			AspectRatio {
+				aspectRatio: 1.7777 // 16:9
+				radius:      12
+				background:  theme.surfaceContainerHigh
 			}
+		}
+
+		Row {
+			height: 200
+
+			AspectRatio {
+				aspectRatio: 2
+
+				Image {
+					src: "goi://images/sample2.jpg"
+					fit: cover
+				}
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"Column {
+			            	width: 320
+
+			            	AspectRatio {
+			            		aspectRatio: 1.7777 // 16:9
+			            		radius:      12
+			            		background: theme.surfaceContainerHigh
+			            	}
+			            }
+
+			            Row {
+			            	height: 200
+
+			            	AspectRatio {
+			            		aspectRatio: 2
+			            		Image { src: "goi://images/sample2.jpg" fit: cover }
+			            	}
+			            }"!
 		}
 	}
 }

@@ -29,9 +29,23 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	ColorPicker {
-		label: "Accent"
-		text:  "#6750a4"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		ColorPicker {
+			label: "Accent"
+			text:  "#6750a4"
+		}
+
+		Code {
+			language: goi
+			text:     !"ColorPicker {
+			            	label: "Accent"
+			            	text:  "#6750a4"
+			            }"!
+		}
 	}
 
 	Column {
@@ -57,5 +71,33 @@ Column {
 				readOnly: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Translucent and read-only"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+
+		            		ColorPicker {
+		            			label: "Translucent"
+		            			text:  "#6750a480"
+		            		}
+
+		            		ColorPicker {
+		            			label:    "Read only"
+		            			text:     "#00696d"
+		            			readOnly: true
+		            		}
+		            	}
+		            }"!
 	}
 }

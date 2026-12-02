@@ -29,21 +29,48 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Stack {
-		flex: 1
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Rectangle {
-			background: theme.surfaceContainer
-			radius:     16
+		Stack {
+			flex: 1
+
+			Rectangle {
+				background: theme.surfaceContainer
+				radius:     16
+			}
+
+			Positioned {
+				right:  12
+				bottom: 12
+
+				FAB {
+					icon: edit
+				}
+			}
 		}
 
-		Positioned {
-			right:  12
-			bottom: 12
+		Code {
+			language: goi
+			text:     !"Stack {
+			            	flex: 1
 
-			FAB {
-				icon: edit
-			}
+			            	Rectangle {
+			            		background: theme.surfaceContainer
+			            		radius:     16
+			            	}
+
+			            	Positioned {
+			            		right:  12
+			            		bottom: 12
+
+			            		FAB {
+			            			icon: edit
+			            		}
+			            	}
+			            }"!
 		}
 	}
 }

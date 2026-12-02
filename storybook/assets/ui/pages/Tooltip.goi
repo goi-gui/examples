@@ -29,20 +29,46 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Tooltip {
-		text: "Saves to your library"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Button {
-			label:       "Save"
-			leadingIcon: save
+		Tooltip {
+			text: "Saves to your library"
+
+			Button {
+				label:       "Save"
+				leadingIcon: save
+			}
 		}
-	}
 
-	Tooltip {
-		text: "Ctrl+K opens search"
+		Tooltip {
+			text: "Ctrl+K opens search"
 
-		Text {
-			text: "Search"
+			Text {
+				text: "Search"
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"Tooltip {
+			            	text: "Saves to your library"
+
+			            	Button {
+			            		label: "Save"
+			            		leadingIcon:  save
+			            	}
+			            }
+
+			            Tooltip {
+			            	text: "Ctrl+K opens search"
+
+			            	Text {
+			            		text: "Search"
+			            	}
+			            }"!
 		}
 	}
 }

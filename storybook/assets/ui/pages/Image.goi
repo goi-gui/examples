@@ -29,40 +29,66 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	// A file inside the design's container: the assets directory in development,
-	// embedded automatically by goi build.
-	Image {
-		src:    "goi://images/sample2.jpg"
-		fit:    cover
-		width:  240
-		height: 135
-		radius: 12
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	// A file on this machine, relative to the working directory or absolute.
-	Image {
-		src:    "goi://images/sample.jpg"
-		fit:    contain
-		width:  240
-		height: 135
-	}
+		// A file inside the design's container: the assets directory in development,
+		// embedded automatically by goi build.
+		Image {
+			src:    "goi://images/sample2.jpg"
+			fit:    cover
+			width:  240
+			height: 135
+			radius: 12
+		}
 
-	Image {
-		src:        "https://picsum.photos/600/400"
-		fit:        cover
-		width:      240
-		height:     135
-		radius:     12
-		background: theme.surfaceContainerHighest
-	}
+		// A file on this machine, relative to the working directory or absolute.
+		Image {
+			src:    "goi://images/sample.jpg"
+			fit:    contain
+			width:  240
+			height: 135
+		}
 
-	Text {
-		text:  "Transport"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+		Image {
+			src:        "https://picsum.photos/600/400"
+			fit:        cover
+			width:      240
+			height:     135
+			radius:     12
+			background: theme.surfaceContainerHighest
+		}
 
-	Image {
-		src: "goi://images/pulse.gif"
+		Code {
+			language: goi
+			text:     !"// A file inside the design's container: the assets directory in development,
+			            // embedded automatically by goi build.
+			            Image {
+			            	src:    "goi://images/sample2.jpg"
+			            	fit:    cover
+			            	width:  240
+			            	height: 135
+			            	radius: 12
+			            }
+
+			            // A file on this machine, relative to the working directory or absolute.
+			            Image {
+			            	src:    "goi://images/sample.jpg"
+			            	fit:    contain
+			            	width:  240
+			            	height: 135
+			            }
+
+			            Image {
+			            	src:        "https://picsum.photos/600/400"
+			            	fit:        cover
+			            	width:      240
+			            	height:     135
+			            	radius:     12
+			            	background: theme.surfaceContainerHighest
+			            }"!
+		}
 	}
 }

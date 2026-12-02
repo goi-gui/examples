@@ -29,17 +29,40 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	List {
-		spacing: 4
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		ListItem {
-			label:       "Inbox"
-			leadingIcon: inbox
+		List {
+			spacing: 4
+
+			ListItem {
+				label:       "Inbox"
+				leadingIcon: inbox
+			}
+
+			ListItem {
+				label:       "Drafts"
+				leadingIcon: draft
+			}
 		}
 
-		ListItem {
-			label:       "Drafts"
-			leadingIcon: draft
+		Code {
+			language: goi
+			text:     !"List {
+			            	spacing: 4
+
+			            	ListItem {
+			            		label: "Inbox"
+			            		leadingIcon:  inbox
+			            	}
+
+			            	ListItem {
+			            		label: "Drafts"
+			            		leadingIcon:  draft
+			            	}
+			            }"!
 		}
 	}
 }

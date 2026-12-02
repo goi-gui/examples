@@ -29,42 +29,89 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Map {
-		width:       100%
-		height:      360
-		radius:      16
-		bbox:        [28.5, 40.8, 29.5, 41.4]
-		attribution: "© OpenStreetMap contributors"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Geom {
-			data:      [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
-			lineColor: theme.primary
-			fillColor: #6750a433
-		}
+		Map {
+			width:       100%
+			height:      360
+			radius:      16
+			bbox:        [28.5, 40.8, 29.5, 41.4]
+			attribution: "© OpenStreetMap contributors"
 
-		Path {
-			coordinates: [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
-			lineColor:   theme.tertiary
-		}
+			Geom {
+				data:      [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
+				lineColor: theme.primary
+				fillColor: #6750a433
+			}
 
-		Point {
-			coordinate: [28.97, 41.01]
+			Path {
+				coordinates: [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
+				lineColor:   theme.tertiary
+			}
 
-			IconButton {
-				icon:    location_on
-				variant: filled
+			Point {
+				coordinate: [28.97, 41.01]
+
+				IconButton {
+					icon:    location_on
+					variant: filled
+				}
 			}
 		}
+
+		Code {
+			language: goi
+			text:     !"Map {
+			            	width:       100%
+			            	height:      360
+			            	radius:      16
+			            	bbox:        [28.5, 40.8, 29.5, 41.4]
+			            	attribution: "© OpenStreetMap contributors"
+
+			            	Geom {
+			            		data:      [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
+			            		lineColor: theme.primary
+			            		fillColor: #6750a433
+			            	}
+
+			            	Path {
+			            		coordinates: [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
+			            		lineColor:   theme.tertiary
+			            	}
+
+			            	Point {
+			            		coordinate: [28.97, 41.01]
+			            		IconButton { icon: location_on variant: filled }
+			            	}
+			            }"!
+		}
 	}
 
-	Text {
-		text:  "Tiles and attribution"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Map {
-		tiles:       "https://tiles.example.com/{z}/{x}/{y}.png"
-		attribution: "© Example Maps"
+		Text {
+			text:  "Tiles and attribution"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Map {
+			tiles:       "https://tiles.example.com/{z}/{x}/{y}.png"
+			attribution: "© Example Maps"
+		}
+
+		Code {
+			language: goi
+			text:     !"Map {
+			            	tiles:       "https://tiles.example.com/{z}/{x}/{y}.png"
+			            	attribution: "© Example Maps"
+			            }"!
+		}
 	}
 }

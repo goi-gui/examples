@@ -29,9 +29,23 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	DatePicker {
-		label: "Select date"
-		text:  "2026-11-02"
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		DatePicker {
+			label: "Select date"
+			text:  "2026-11-02"
+		}
+
+		Code {
+			language: goi
+			text:     !"DatePicker {
+			            	label: "Select date"
+			            	text:  "2026-11-02"
+			            }"!
+		}
 	}
 
 	Column {
@@ -48,5 +62,24 @@ Column {
 			text:     "2027-01-15"
 			readOnly: true
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Read-only"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	DatePicker {
+		            		label:    "Another date"
+		            		text:     "2027-01-15"
+		            		readOnly: true
+		            	}
+		            }"!
 	}
 }

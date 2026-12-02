@@ -29,73 +29,146 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Button {
-		label: "Filled"
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Button {
-		label:   "Tonal"
-		variant: tonal
-	}
+		Button {
+			label: "Filled"
+		}
 
-	Button {
-		label:   "Outlined"
-		variant: outlined
-	}
+		Button {
+			label:   "Tonal"
+			variant: tonal
+		}
 
-	Button {
-		label:   "Text"
-		variant: text
-	}
+		Button {
+			label:   "Outlined"
+			variant: outlined
+		}
 
-	Button {
-		label:   "Elevated"
-		variant: elevated
-	}
+		Button {
+			label:   "Text"
+			variant: text
+		}
 
-	Button {
-		label:             "Save"
-		leadingIcon:       check
-		trailingIcon:      arrow_forward
-		leadingIconSize:   24
-		trailingIconSize:  20
-		leadingIconColor:  theme.tertiary
-		trailingIconColor: theme.error
-		variant:           filled
-	}
+		Button {
+			label:   "Elevated"
+			variant: elevated
+		}
 
-	Button {
-		role:            titleSmall
-		fontSize:        18
-		weight:          700
-		fontStyle:       italic
-		decoration:      underline
-		decorationStyle: wavy
-		label:           "Styled label"
-	}
+		Button {
+			label:             "Save"
+			leadingIcon:       check
+			trailingIcon:      arrow_forward
+			leadingIconSize:   24
+			trailingIconSize:  20
+			leadingIconColor:  theme.tertiary
+			trailingIconColor: theme.error
+			variant:           filled
+		}
 
-	Button {
-		width:  320
-		height: 48
+		Button {
+			role:            titleSmall
+			fontSize:        18
+			weight:          700
+			fontStyle:       italic
+			decoration:      underline
+			decorationStyle: wavy
+			label:           "Styled label"
+		}
 
-		$leading {
-			Icon {
-				icon:  star
+		Button {
+			width:  320
+			height: 48
+
+			$leading {
+				Icon {
+					icon:  star
+					color: theme.onPrimary
+				}
+			}
+
+			$trailing {
+				Icon {
+					icon:  favorite
+					color: theme.onPrimary
+				}
+			}
+
+			Text {
+				text:  "Children replace the label"
+				role:  labelLarge
 				color: theme.onPrimary
 			}
 		}
 
-		$trailing {
-			Icon {
-				icon:  favorite
-				color: theme.onPrimary
-			}
-		}
+		Code {
+			language: goi
+			text:     !"Button {
+			            	label: "Filled"
+			            }
 
-		Text {
-			text:  "Children replace the label"
-			role:  labelLarge
-			color: theme.onPrimary
+			            Button {
+			            	label:   "Tonal"
+			            	variant: tonal
+			            }
+
+			            Button {
+			            	label:   "Outlined"
+			            	variant: outlined
+			            }
+
+			            Button {
+			            	label:   "Text"
+			            	variant: text
+			            }
+
+			            Button {
+			            	label:   "Elevated"
+			            	variant: elevated
+			            }
+
+			            Button {
+			            	label:   "Save"
+			            	leadingIcon:    check
+			            	trailingIcon:   arrow_forward
+			            	leadingIconSize:  24
+			            	trailingIconSize: 20
+			            	leadingIconColor:  theme.tertiary
+			            	trailingIconColor: theme.error
+			            	variant: filled
+			            }
+
+			            Button {
+			            	role:       titleSmall
+			            	fontSize:   18
+			            	weight:     700
+			            	fontStyle:  italic
+			            	decoration: underline
+			            	decorationStyle: wavy
+			            	label:      "Styled label"
+			            }
+
+			            Button {
+			            	width:  320
+			            	height: 48
+
+			            	$leading {
+			            		Icon { icon: star color: theme.onPrimary }
+			            	}
+
+			            	$trailing {
+			            		Icon { icon: favorite color: theme.onPrimary }
+			            	}
+
+			            	Text {
+			            		text:  "Children replace the label"
+			            		role:  labelLarge
+			            		color: theme.onPrimary
+			            	}
+			            }"!
 		}
 	}
 }

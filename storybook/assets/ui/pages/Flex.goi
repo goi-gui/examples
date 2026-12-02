@@ -29,54 +29,96 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Flex {
-		direction: row
-		spacing:   12
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Rectangle {
-			width:      40
-			height:     40
-			radius:     8
-			background: theme.primary
+		Flex {
+			direction: row
+			spacing:   12
+
+			Rectangle {
+				width:      40
+				height:     40
+				radius:     8
+				background: theme.primary
+			}
+
+			Rectangle {
+				width:      40
+				height:     40
+				radius:     8
+				background: theme.secondary
+			}
+
+			Rectangle {
+				width:      40
+				height:     40
+				radius:     8
+				background: theme.tertiary
+			}
 		}
 
-		Rectangle {
-			width:      40
-			height:     40
-			radius:     8
-			background: theme.secondary
+		Flex {
+			direction: column
+			spacing:   12
+
+			Rectangle {
+				width:      160
+				height:     24
+				radius:     8
+				background: theme.primary
+			}
+
+			Rectangle {
+				width:      160
+				height:     24
+				radius:     8
+				background: theme.secondary
+			}
 		}
 
-		Rectangle {
-			width:      40
-			height:     40
-			radius:     8
-			background: theme.tertiary
+		Code {
+			language: goi
+			text:     !"Flex {
+			            	direction: row
+			            	spacing:   12
+
+			            	Rectangle { width: 40 height: 40 radius: 8 background: theme.primary }
+			            	Rectangle { width: 40 height: 40 radius: 8 background: theme.secondary }
+			            	Rectangle { width: 40 height: 40 radius: 8 background: theme.tertiary }
+			            }
+
+			            Flex {
+			            	direction: column
+			            	spacing:   12
+
+			            	Rectangle { width: 160 height: 24 radius: 8 background: theme.primary }
+			            	Rectangle { width: 160 height: 24 radius: 8 background: theme.secondary }
+			            }"!
 		}
 	}
 
-	Flex {
-		direction: column
-		spacing:   12
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Rectangle {
-			width:      160
-			height:     24
-			radius:     8
-			background: theme.primary
+		Flex {
+			direction: window.width < 700 ? "column" : "row"
+			spacing:   12
+			// …
 		}
 
-		Rectangle {
-			width:      160
-			height:     24
-			radius:     8
-			background: theme.secondary
-		}
-	}
+		Code {
+			language: goi
+			text:     !"Flex {
+			            	direction: window.width < 700 ? "column" : "row"
+			            	spacing:   12
 
-	Flex {
-		direction: window.width < 700 ? "column" : "row"
-		spacing:   12
-		// …
+			            	// …
+			            }"!
+		}
 	}
 }

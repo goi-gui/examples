@@ -29,52 +29,113 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	ListItem {
-		label:       "Inbox"
-		leadingIcon: inbox
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		ListItem {
+			label:       "Inbox"
+			leadingIcon: inbox
+		}
+
+		ListItem {
+			label:       "Two lines"
+			supporting:  "Supporting text"
+			leadingIcon: photo
+		}
+
+		ListItem {
+			label:       "Selected"
+			leadingIcon: star
+			selected:    true
+		}
+
+		ListItem {
+			label:            "Tinted"
+			labelColor:       theme.primary
+			leadingIconColor: theme.tertiary
+		}
+
+		Code {
+			language: goi
+			text:     !"ListItem {
+			            	label:       "Inbox"
+			            	leadingIcon: inbox
+			            }
+
+			            ListItem {
+			            	label:      "Two lines"
+			            	supporting: "Supporting text"
+			            	leadingIcon: photo
+			            }
+
+			            ListItem {
+			            	label:    "Selected"
+			            	leadingIcon: star
+			            	selected: true
+			            }
+
+			            ListItem {
+			            	label:      "Tinted"
+			            	labelColor: theme.primary
+			            	leadingIconColor: theme.tertiary
+			            }"!
+		}
 	}
 
-	ListItem {
-		label:       "Two lines"
-		supporting:  "Supporting text"
-		leadingIcon: photo
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	ListItem {
-		label:       "Selected"
-		leadingIcon: star
-		selected:    true
-	}
+		Text {
+			text:  "Leading and trailing bodies"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
 
-	ListItem {
-		label:            "Tinted"
-		labelColor:       theme.primary
-		leadingIconColor: theme.tertiary
-	}
+		ListItem {
+			label:      "Notifications"
+			supporting: "On"
 
-	Text {
-		text:  "Leading and trailing bodies"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+			$leading {
+				Rectangle {
+					width:      32
+					height:     32
+					radius:     16
+					background: theme.tertiaryContainer
+				}
+			}
 
-	ListItem {
-		label:      "Notifications"
-		supporting: "On"
-
-		$leading {
-			Rectangle {
-				width:      32
-				height:     32
-				radius:     16
-				background: theme.tertiaryContainer
+			$trailing {
+				Switch {
+					checked: true
+				}
 			}
 		}
 
-		$trailing {
-			Switch {
-				checked: true
-			}
+		Code {
+			language: goi
+			text:     !"ListItem {
+			            	label:      "Notifications"
+			            	supporting: "On"
+
+			            	$leading {
+			            		Rectangle {
+			            			width:  32
+			            			height: 32
+			            			radius: 16
+			            			background: theme.tertiaryContainer
+			            		}
+			            	}
+
+			            	$trailing {
+			            		Switch {
+			            			checked: true
+			            		}
+			            	}
+			            }"!
 		}
 	}
 }

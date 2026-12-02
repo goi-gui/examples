@@ -29,18 +29,121 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	FABMenu {
-		icon:     add
-		expanded: false
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		FAB {
-			icon:    edit
-			variant: small
+		FABMenu {
+			icon:     add
+			expanded: false
+
+			FAB {
+				icon:    edit
+				variant: small
+			}
+
+			FAB {
+				icon:    photo
+				variant: small
+			}
 		}
 
-		FAB {
-			icon:    photo
-			variant: small
+		Code {
+			language: goi
+			text:     !"FABMenu {
+			            	icon:     add
+			            	expanded: false
+
+			            	FAB {
+			            		icon:    edit
+			            		variant: small
+			            	}
+
+			            	FAB {
+			            		icon:    photo
+			            		variant: small
+			            	}
+			            }"!
 		}
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Menu variants"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing: 24
+
+			FABMenu {
+				icon: add
+
+				FAB {
+					icon:    edit
+					variant: small
+				}
+
+				FAB {
+					icon:    photo
+					variant: small
+				}
+			}
+
+			FABMenu {
+				icon:    add
+				variant: secondary
+			}
+
+			FABMenu {
+				icon:    add
+				variant: tertiary
+			}
+		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Menu variants"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 24
+
+		            		FABMenu {
+		            			icon: add
+
+		            			FAB {
+		            				icon:    edit
+		            				variant: small
+		            			}
+
+		            			FAB {
+		            				icon:    photo
+		            				variant: small
+		            			}
+		            		}
+
+		            		FABMenu {
+		            			icon:    add
+		            			variant: secondary
+		            		}
+
+		            		FABMenu {
+		            			icon:    add
+		            			variant: tertiary
+		            		}
+		            	}
+		            }"!
 	}
 }

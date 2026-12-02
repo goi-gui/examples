@@ -29,15 +29,36 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Hero {
-		tag:      "cover"
-		duration: 300ms
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Image {
-			src:    "goi://images/sample.jpg"
-			width:  160
-			height: 100
-			radius: 12
+		Hero {
+			tag:      "cover"
+			duration: 300ms
+
+			Image {
+				src:    "goi://images/sample.jpg"
+				width:  160
+				height: 100
+				radius: 12
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"Hero {
+			            	tag:      "cover"
+			            	duration: 300ms
+
+			            	Image {
+			            		src:    "goi://images/sample.jpg"
+			            		width:  160
+			            		height: 100
+			            		radius: 12
+			            	}
+			            }"!
 		}
 	}
 }

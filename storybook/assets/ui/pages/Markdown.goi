@@ -29,12 +29,23 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Markdown {
-		text: !"# Title
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		        A paragraph with **bold** words.
+		Markdown {
+			text: !"# Title
 
-		        - one
-		        - two"!
+			        A paragraph with **bold** words.
+
+			        - one
+			        - two"!
+		}
+
+		Code {
+			language: goi
+			text:     "Markdown {\n\ttext: !\"# Title\n\n\t\tA paragraph with **bold** words.\n\n\t\t- one\n\t\t- two\"!\n}"
+		}
 	}
 }

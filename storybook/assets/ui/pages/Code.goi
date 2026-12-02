@@ -29,10 +29,24 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Code {
-		language: go
-		text:     !"fmt.Println("hello")
-		            return nil"!
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Code {
+			language: go
+			text:     !"fmt.Println("hello")
+			            return nil"!
+		}
+
+		Code {
+			language: goi
+			text:     !"Code {
+			            	language: go
+			            	text:     "fmt.Println(\"hello\")\nreturn nil"
+			            }"!
+		}
 	}
 
 	Column {
@@ -57,5 +71,32 @@ Column {
 			            assets: assets
 			            runFlags: [all]"!
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            		gap: 10
+
+		            		Text {
+		            			text:  "Filled, another language"
+		            			role:  titleSmall
+		            			color: theme.onSurfaceVariant
+		            		}
+
+		            		Code {
+		            			variant:  filled
+		            			language: sh
+		            			text:     "go run ./cmd/goicheck -layout assets/ui/*.goi"
+		            		}
+
+		            		Code {
+		            			language: yaml
+		            			showCopy: false
+		            			text:     "name: storybook
+		            assets: assets
+		            runFlags: [all]"
+		            		}
+		            	}"!
 	}
 }

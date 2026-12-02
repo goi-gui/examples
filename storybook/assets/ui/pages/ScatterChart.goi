@@ -29,21 +29,48 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	ScatterChart {
-		width:      100%
-		height:     240
-		points:     true
-		categories: ["1", "2", "3", "4", "5"]
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		ChartSeries {
-			label:  "A"
-			values: [8, 15, 11, 24, 19]
+		ScatterChart {
+			width:      100%
+			height:     240
+			points:     true
+			categories: ["1", "2", "3", "4", "5"]
+
+			ChartSeries {
+				label:  "A"
+				values: [8, 15, 11, 24, 19]
+			}
+
+			ChartSeries {
+				label:  "B"
+				values: [14, 9, 18, 12, 26]
+				color:  theme.tertiary
+			}
 		}
 
-		ChartSeries {
-			label:  "B"
-			values: [14, 9, 18, 12, 26]
-			color:  theme.tertiary
+		Code {
+			language: goi
+			text:     !"ScatterChart {
+			            	width:      100%
+			            	height:     240
+			            	points:     true
+			            	categories: ["1", "2", "3", "4", "5"]
+
+			            	ChartSeries {
+			            		label:  "A"
+			            		values: [8, 15, 11, 24, 19]
+			            	}
+
+			            	ChartSeries {
+			            		label:  "B"
+			            		values: [14, 9, 18, 12, 26]
+			            		color:  theme.tertiary
+			            	}
+			            }"!
 		}
 	}
 }

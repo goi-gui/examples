@@ -29,67 +29,149 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Text {
-		text:  "Body copy"
-		role:  "bodyMedium"
-		wrap:  true
-		width: 320
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Body copy"
+			role:  "bodyMedium"
+			wrap:  true
+			width: 320
+		}
+
+		Text {
+			text:   "Headline"
+			role:   "displaySmall"
+			shadow: 0 2 6 theme.onSurfaceVariant
+		}
+
+		Text {
+			text:            "Underlined link"
+			fontStyle:       italic
+			decoration:      underline
+			decorationStyle: wavy
+			decorationColor: theme.primary
+		}
+
+		Code {
+			language: goi
+			text:     !"Text {
+			            	text:  "Body copy"
+			            	role:  "bodyMedium"
+			            	wrap:  true
+			            	width: 320
+			            }
+
+			            Text {
+			            	text:   "Headline"
+			            	role:   "displaySmall"
+			            	shadow: 0 2 6 theme.onSurfaceVariant
+			            }
+
+			            Text {
+			            	text:            "Underlined link"
+			            	fontStyle:       italic
+			            	decoration:      underline
+			            	decorationStyle: wavy
+			            	decorationColor: theme.primary
+			            }"!
+		}
 	}
 
-	Text {
-		text:   "Headline"
-		role:   "displaySmall"
-		shadow: 0 2 6 theme.onSurfaceVariant
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Emoji"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Text {
+			text: "Deployed 🚀 in 2 minutes 🎉"
+		}
+
+		Text {
+			text: "Family 👨‍👩‍👧‍👦 · flag 🇯🇵 · thumb 👍🏽"
+		}
+
+		Code {
+			language: goi
+			text:     !"Text {
+			            	text: "Deployed 🚀 in 2 minutes 🎉"
+			            }
+
+			            Text {
+			            	text: "Family 👨‍👩‍👧‍👦 · flag 🇯🇵 · thumb 👍🏽"
+			            }"!
+		}
 	}
 
-	Text {
-		text:            "Underlined link"
-		fontStyle:       italic
-		decoration:      underline
-		decorationStyle: wavy
-		decorationColor: theme.primary
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "Properties"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Text {
+			text:     "A title that is too long for one line"
+			width:    180
+			truncate: true
+		}
+
+		Text {
+			text:     "A paragraph that may run long, clamped to two lines"
+			width:    240
+			maxLines: 2
+		}
+
+		Code {
+			language: goi
+			text:     !"Text {
+			            	text: "A title that is too long for one line"
+			            	width: 180
+			            	truncate: true
+			            }
+
+			            Text {
+			            	text: "A paragraph that may run long, clamped to two lines"
+			            	width: 240
+			            	maxLines: 2
+			            }"!
+		}
 	}
 
-	Text {
-		text:  "Emoji"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Text {
-		text: "Deployed 🚀 in 2 minutes 🎉"
-	}
+		Text {
+			text:  "A custom font"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
 
-	Text {
-		text: "Family 👨‍👩‍👧‍👦 · flag 🇯🇵 · thumb 👍🏽"
-	}
+		Text {
+			text:       "Example"
+			fontFamily: "Inter"
+		}
 
-	Text {
-		text:  "Properties"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	Text {
-		text:     "A title that is too long for one line"
-		width:    180
-		truncate: true
-	}
-
-	Text {
-		text:     "A paragraph that may run long, clamped to two lines"
-		width:    240
-		maxLines: 2
-	}
-
-	Text {
-		text:  "A custom font"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	Text {
-		text:       "Example"
-		fontFamily: "Inter"
+		Code {
+			language: goi
+			text:     !"Text {
+			            	text:       "Example"
+			            	fontFamily: "Inter"
+			            }"!
+		}
 	}
 }

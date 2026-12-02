@@ -29,46 +29,69 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	SearchBar {
-		label:       "Search"
-		placeholder: "Search components"
-		width:       360
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Text {
-		text:  "Leading and trailing bodies"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
-
-	SearchBar {
-		label:       "Search"
-		placeholder: "Search components"
-
-		$leading {
-			IconButton {
-				icon: tune
-			}
+		SearchBar {
+			label:       "Search"
+			placeholder: "Search components"
+			width:       360
 		}
 
-		$trailing {
-			IconButton {
-				icon: close
-			}
+		Code {
+			language: goi
+			text:     !"SearchBar {
+			            	label:       "Search"
+			            	placeholder: "Search components"
+			            	width:       360
+			            }"!
 		}
 	}
 
-	Text {
-		text:  "Leading and trailing bodies"
-		role:  titleSmall
-		color: theme.onSurfaceVariant
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	SearchBar {
-		$trailing {
-			IconButton {
-				icon: close
+		Text {
+			text:  "Leading and trailing bodies"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		SearchBar {
+			label:       "Search"
+			placeholder: "Search components"
+
+			$leading {
+				IconButton {
+					icon: tune
+				}
 			}
+
+			$trailing {
+				IconButton {
+					icon: close
+				}
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"SearchBar {
+			            	label:       "Search"
+			            	placeholder: "Search components"
+
+			            	$leading {
+			            		IconButton { icon: tune }
+			            	}
+
+			            	$trailing {
+			            		IconButton { icon: close }
+			            	}
+			            }"!
 		}
 	}
 }

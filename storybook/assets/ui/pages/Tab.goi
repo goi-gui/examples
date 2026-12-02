@@ -29,14 +29,33 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Tab {
-		label:    "Overview"
-		selected: true
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Tab {
-		label:       "Specs"
-		leadingIcon: tune
+		Tab {
+			label:    "Overview"
+			selected: true
+		}
+
+		Tab {
+			label:       "Specs"
+			leadingIcon: tune
+		}
+
+		Code {
+			language: goi
+			text:     !"Tab {
+			            	label:    "Overview"
+			            	selected: true
+			            }
+
+			            Tab {
+			            	label: "Specs"
+			            	leadingIcon:  tune
+			            }"!
+		}
 	}
 
 	Column {
@@ -83,5 +102,54 @@ Column {
 				disabled: true
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "In a Tabs bar"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Tabs {
+		            		variant: primary
+
+		            		Tab {
+		            			label:       "Flights"
+		            			leadingIcon: flight
+		            			selected:    true
+		            		}
+
+		            		Tab {
+		            			label:       "Trips"
+		            			leadingIcon: luggage
+		            		}
+
+		            		Tab {
+		            			label:       "Explore"
+		            			leadingIcon: explore
+		            		}
+		            	}
+
+		            	Tabs {
+		            		Tab {
+		            			label: "Overview"
+		            			selected: true
+		            		}
+
+		            		Tab {
+		            			label: "Specs"
+		            		}
+
+		            		Tab {
+		            			label:    "Archived"
+		            			disabled: true
+		            		}
+		            	}
+		            }"!
 	}
 }

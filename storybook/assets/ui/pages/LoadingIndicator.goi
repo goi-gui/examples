@@ -29,13 +29,31 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	LoadingIndicator {
-		size: 48
-	}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	LoadingIndicator {
-		size:  96
-		color: theme.tertiary
+		LoadingIndicator {
+			size: 48
+		}
+
+		LoadingIndicator {
+			size:  96
+			color: theme.tertiary
+		}
+
+		Code {
+			language: goi
+			text:     !"LoadingIndicator {
+			            	size: 48
+			            }
+
+			            LoadingIndicator {
+			            	size:  96
+			            	color: theme.tertiary
+			            }"!
+		}
 	}
 
 	Column {
@@ -64,5 +82,36 @@ Column {
 				height: 48
 			}
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Sizes and a non-square box"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing:        24
+		            		crossAxisAlign: center
+
+		            		LoadingIndicator {
+		            			size: 24
+		            		}
+
+		            		LoadingIndicator {
+		            			size: 48
+		            		}
+
+		            		LoadingIndicator {
+		            			width:  96
+		            			height: 48
+		            		}
+		            	}
+		            }"!
 	}
 }

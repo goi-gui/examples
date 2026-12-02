@@ -29,38 +29,70 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Carousel {
-		height: 200
-		gap:    12
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		CarouselItem {
-			width: 180
-			label: "Recent highlights"
+		Carousel {
+			height: 200
+			gap:    12
 
-			Image {
-				src: "goi://images/sample2.jpg"
-				fit: cover
+			CarouselItem {
+				width: 180
+				label: "Recent highlights"
+
+				Image {
+					src: "goi://images/sample2.jpg"
+					fit: cover
+				}
+			}
+
+			CarouselItem {
+				width: 180
+				label: "La Familia"
+
+				Image {
+					src: "goi://images/sample3.jpg"
+					fit: cover
+				}
+			}
+
+			CarouselItem {
+				width: 180
+				label: "Festivals"
+
+				Image {
+					src: "goi://images/sample.jpg"
+					fit: cover
+				}
 			}
 		}
 
-		CarouselItem {
-			width: 180
-			label: "La Familia"
+		Code {
+			language: goi
+			text:     !"Carousel {
+			            	height: 200
+			            	gap:    12
 
-			Image {
-				src: "goi://images/sample3.jpg"
-				fit: cover
-			}
-		}
+			            	CarouselItem {
+			            		width: 180
+			            		label: "Recent highlights"
+			            		Image { src: "goi://images/sample2.jpg" fit: cover }
+			            	}
 
-		CarouselItem {
-			width: 180
-			label: "Festivals"
+			            	CarouselItem {
+			            		width: 180
+			            		label: "La Familia"
+			            		Image { src: "goi://images/sample3.jpg" fit: cover }
+			            	}
 
-			Image {
-				src: "goi://images/sample.jpg"
-				fit: cover
-			}
+			            	CarouselItem {
+			            		width: 180
+			            		label: "Festivals"
+			            		Image { src: "goi://images/sample.jpg" fit: cover }
+			            	}
+			            }"!
 		}
 	}
 }

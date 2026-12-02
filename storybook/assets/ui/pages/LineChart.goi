@@ -29,23 +29,52 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	LineChart {
-		width:      100%
-		height:     240
-		legend:     true
-		points:     true
-		smooth:     true
-		categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		ChartSeries {
-			label:  "2025"
-			values: [12, 18, 15, 24, 21, 29]
+		LineChart {
+			width:      100%
+			height:     240
+			legend:     true
+			points:     true
+			smooth:     true
+			categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+
+			ChartSeries {
+				label:  "2025"
+				values: [12, 18, 15, 24, 21, 29]
+			}
+
+			ChartSeries {
+				label:  "2026"
+				values: [16, 22, 19, 28, 26, 34]
+				color:  theme.tertiary
+			}
 		}
 
-		ChartSeries {
-			label:  "2026"
-			values: [16, 22, 19, 28, 26, 34]
-			color:  theme.tertiary
+		Code {
+			language: goi
+			text:     !"LineChart {
+			            	width:      100%
+			            	height:     240
+			            	legend:     true
+			            	points:     true
+			            	smooth:     true
+			            	categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+
+			            	ChartSeries {
+			            		label:  "2025"
+			            		values: [12, 18, 15, 24, 21, 29]
+			            	}
+
+			            	ChartSeries {
+			            		label:  "2026"
+			            		values: [16, 22, 19, 28, 26, 34]
+			            		color: theme.tertiary
+			            	}
+			            }"!
 		}
 	}
 }

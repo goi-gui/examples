@@ -29,22 +29,121 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	SegmentedButton {
-		label:   "Day"
-		width:   84
-		variant: single
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
+
+		SegmentedButton {
+			label:   "Day"
+			width:   84
+			variant: single
+		}
+
+		SegmentedButton {
+			label:    "Week"
+			width:    84
+			variant:  single
+			selected: true
+		}
+
+		SegmentedButton {
+			label:   "Month"
+			width:   96
+			variant: single
+		}
+
+		Code {
+			language: goi
+			text:     !"SegmentedButton {
+			            	label:   "Day"
+			            	width:   84
+			            	variant: single
+			            }
+
+			            SegmentedButton {
+			            	label:    "Week"
+			            	width:    84
+			            	variant:  single
+			            	selected: true
+			            }
+
+			            SegmentedButton {
+			            	label:   "Month"
+			            	width:   96
+			            	variant: single
+			            }"!
+		}
 	}
 
-	SegmentedButton {
-		label:    "Week"
-		width:    84
-		variant:  single
-		selected: true
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Multi-select"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing: 8
+
+			SegmentedButton {
+				label:    "Bold"
+				width:    84
+				variant:  multi
+				selected: true
+			}
+
+			SegmentedButton {
+				label:    "Italic"
+				width:    84
+				variant:  multi
+				selected: true
+			}
+
+			SegmentedButton {
+				label:   "Underline"
+				width:   100
+				variant: multi
+			}
+		}
 	}
 
-	SegmentedButton {
-		label:   "Month"
-		width:   96
-		variant: single
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Multi-select"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing: 8
+
+		            		SegmentedButton {
+		            			label:   "Bold"
+		            			width:   84
+		            			variant: multi
+		            			selected: true
+		            		}
+
+		            		SegmentedButton {
+		            			label:   "Italic"
+		            			width:   84
+		            			variant: multi
+		            			selected: true
+		            		}
+
+		            		SegmentedButton {
+		            			label:   "Underline"
+		            			width:   100
+		            			variant: multi
+		            		}
+		            	}
+		            }"!
 	}
 }

@@ -29,19 +29,44 @@ Column {
 		background: theme.outlineVariant
 	}
 
+	// ---- story: the preview, then the source it was built from
 	Column {
-		spacing:        12
-		padding:        16
-		crossAxisAlign: stretch
+		width: 100%
+		gap:   12
 
-		Text {
-			text: "Title"
-			role: "titleMedium"
+		Column {
+			spacing:        12
+			padding:        16
+			crossAxisAlign: stretch
+
+			Text {
+				text: "Title"
+				role: "titleMedium"
+			}
+
+			Text {
+				text: "Body"
+				role: "bodyMedium"
+			}
 		}
 
-		Text {
-			text: "Body"
-			role: "bodyMedium"
+		Code {
+			language: goi
+			text:     !"Column {
+			            	spacing:        12
+			            	padding:        16
+			            	crossAxisAlign: stretch
+
+			            	Text {
+			            		text: "Title"
+			            		role: "titleMedium"
+			            	}
+
+			            	Text {
+			            		text: "Body"
+			            		role: "bodyMedium"
+			            	}
+			            }"!
 		}
 	}
 }

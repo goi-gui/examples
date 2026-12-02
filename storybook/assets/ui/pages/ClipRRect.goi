@@ -29,14 +29,34 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	ClipRRect {
-		radius: 24
-		width:  96
-		height: 96
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Image {
-			src: "goi://images/sample.jpg"
-			fit: cover
+		ClipRRect {
+			radius: 24
+			width:  96
+			height: 96
+
+			Image {
+				src: "goi://images/sample.jpg"
+				fit: cover
+			}
+		}
+
+		Code {
+			language: goi
+			text:     !"ClipRRect {
+			            	radius: 24
+			            	width:  96
+			            	height: 96
+
+			            	Image {
+			            		src: "goi://images/sample.jpg"
+			            		fit: cover
+			            	}
+			            }"!
 		}
 	}
 }

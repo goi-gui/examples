@@ -29,15 +29,36 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	ButtonGroup {
-		spacing: 8
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Button {
-			label: "Day"
+		ButtonGroup {
+			spacing: 8
+
+			Button {
+				label: "Day"
+			}
+
+			Button {
+				label: "Week"
+			}
 		}
 
-		Button {
-			label: "Week"
+		Code {
+			language: goi
+			text:     !"ButtonGroup {
+			            	spacing: 8
+
+			            	Button {
+			            		label:   "Day"
+			            	}
+
+			            	Button {
+			            		label:   "Week"
+			            	}
+			            }"!
 		}
 	}
 }

@@ -29,10 +29,25 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Divider {}
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-	Divider {
-		variant: vertical
+		Divider {}
+
+		Divider {
+			variant: vertical
+		}
+
+		Code {
+			language: goi
+			text:     !"Divider {}
+
+			            Divider {
+			            	variant: vertical
+			            }"!
+		}
 	}
 
 	Column {
@@ -67,5 +82,42 @@ Column {
 		Divider {
 			background: theme.tertiary
 		}
+	}
+
+	Code {
+		language: goi
+		text:     !"	Column {
+		            	gap: 10
+
+		            	Text {
+		            		text:  "Vertical, and a tinted rule"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
+
+		            	Row {
+		            		spacing:        16
+		            		crossAxisAlign: center
+
+		            		Text {
+		            			text: "Above"
+		            			role: bodyMedium
+		            		}
+
+		            		Divider {
+		            			variant: vertical
+		            			height:  24
+		            		}
+
+		            		Text {
+		            			text: "Below"
+		            			role: bodyMedium
+		            		}
+		            	}
+
+		            	Divider {
+		            		background: theme.tertiary
+		            	}
+		            }"!
 	}
 }

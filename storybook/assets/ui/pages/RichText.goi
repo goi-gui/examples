@@ -29,41 +29,64 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	RichText {
-		role:  bodyLarge
-		wrap:  true
+	// ---- story: the preview, then the source it was built from
+	Column {
 		width: 100%
+		gap:   12
 
-		Text {
-			text: "Install with "
+		RichText {
+			role:  bodyLarge
+			wrap:  true
+			width: 100%
+
+			Text {
+				text: "Install with "
+			}
+
+			Text {
+				text:  "go install"
+				color: theme.tertiary
+			}
+
+			Text {
+				text: ", then read the "
+			}
+
+			Text {
+				text: "guide"
+				link: "https://goi.dev/guide"
+			}
+
+			Text {
+				text: " — it is "
+			}
+
+			Text {
+				text:       "short"
+				fontWeight: bold
+				fontStyle:  italic
+			}
+
+			Text {
+				text: "."
+			}
 		}
 
-		Text {
-			text:  "go install"
-			color: theme.tertiary
-		}
+		Code {
+			language: goi
+			text:     !"RichText {
+			            	role:  bodyLarge
+			            	wrap:  true
+			            	width: 100%
 
-		Text {
-			text: ", then read the "
-		}
-
-		Text {
-			text: "guide"
-			link: "https://goi.dev/guide"
-		}
-
-		Text {
-			text: " — it is "
-		}
-
-		Text {
-			text:       "short"
-			fontWeight: bold
-			fontStyle:  italic
-		}
-
-		Text {
-			text: "."
+			            	Text { text: "Install with " }
+			            	Text { text: "go install" color: theme.tertiary }
+			            	Text { text: ", then read the " }
+			            	Text { text: "guide" link: "https://goi.dev/guide" }
+			            	Text { text: " — it is " }
+			            	Text { text: "short" fontWeight: bold fontStyle: italic }
+			            	Text { text: "." }
+			            }"!
 		}
 	}
 }

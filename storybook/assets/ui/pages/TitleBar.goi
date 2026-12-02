@@ -30,13 +30,8 @@ Column {
 	}
 
 	Column {
-		gap: 8
-
-		Text {
-			text:  "A custom title bar"
-			role:  titleSmall
-			color: theme.onSurfaceVariant
-		}
+		width: 100%
+		gap:   12
 
 		TitleBar {
 			height:     44
@@ -48,6 +43,32 @@ Column {
 				text: "Drag here to move the window"
 				role: bodyMedium
 			}
+		}
+
+		Code {
+			language: goi
+			text:     !"TitleBar {
+			              height:     44
+			              radius:     12
+			              padding:    12
+			              background: theme.surfaceContainerHigh
+
+			              Text {
+			              	text: "Drag here to move the window"
+			              	role: bodyMedium
+			              }
+			            }"!
+		}
+	}
+
+	Column {
+		width: 100%
+		gap:   12
+
+		Text {
+			text:  "A title bar with window actions"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
 		}
 
 		TitleBar {
@@ -73,6 +94,34 @@ Column {
 					icon: close
 				}
 			}
+		}
+
+		Code {
+			language: goi
+			text:     !"TitleBar {
+			              height:     44
+			              radius:     12
+			              padding:    12
+			              background: theme.surfaceContainerLow
+
+			              Row {
+			              	spacing: 8
+
+			              	Text {
+			              		text: "TitleBar is a Row"
+			              		role: bodyMedium
+			              		flex: 1
+			              	}
+
+			              	IconButton {
+			              		icon: minimize
+			              	}
+
+			              	IconButton {
+			              		icon: close
+			              	}
+			              }
+			            }"!
 		}
 	}
 }

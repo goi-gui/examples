@@ -29,19 +29,44 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	Wrap {
-		spacing: 8
+	// ---- story: the preview, then the source it was built from
+	Column {
+		width: 100%
+		gap:   12
 
-		Chip {
-			label: "One"
+		Wrap {
+			spacing: 8
+
+			Chip {
+				label: "One"
+			}
+
+			Chip {
+				label: "Two"
+			}
+
+			Chip {
+				label: "Three"
+			}
 		}
 
-		Chip {
-			label: "Two"
-		}
+		Code {
+			language: goi
+			text:     !"Wrap {
+			            	spacing: 8
 
-		Chip {
-			label: "Three"
+			            	Chip {
+			            		label: "One"
+			            	}
+
+			            	Chip {
+			            		label: "Two"
+			            	}
+
+			            	Chip {
+			            		label: "Three"
+			            	}
+			            }"!
 		}
 	}
 }
