@@ -75,28 +75,26 @@ Column {
 
 	Code {
 		language: goi
-		text:     !"	Column {
-		            		gap: 10
+		text:     !"Column {
+		            	gap: 10
 
-		            		Text {
-		            			text:  "Filled, another language"
-		            			role:  titleSmall
-		            			color: theme.onSurfaceVariant
-		            		}
+		            	Text {
+		            		text:  "Filled, another language"
+		            		role:  titleSmall
+		            		color: theme.onSurfaceVariant
+		            	}
 
-		            		Code {
-		            			variant:  filled
-		            			language: sh
-		            			text:     "go run ./cmd/goicheck -layout assets/ui/*.goi"
-		            		}
+		            	Code {
+		            		variant:  filled
+		            		language: sh
+		            		text:     "go run ./cmd/goicheck -layout assets/ui/*.goi"
+		            	}
 
-		            		Code {
-		            			language: yaml
-		            			showCopy: false
-		            			text:     "name: storybook
-		            assets: assets
-		            runFlags: [all]"
-		            		}
-		            	}"!
+		            	Code {
+		            		language: yaml
+		            		showCopy: false
+		            		text:     "name: storybook\nassets: assets\nrunFlags: [all]"
+		            	}
+		            }"!
 	}
 }
