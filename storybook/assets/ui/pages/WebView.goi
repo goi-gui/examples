@@ -15,7 +15,7 @@ Column {
 		}
 
 		Text {
-			text:  "A native system web view embedded in the window: **WebKitGTK** on Linux, **WebView2** on Windows and **WKWebView** on macOS. The engine draws the page and handles pointer and keyboard input itself, and Go can load URLs, run JavaScript and receive messages from the page."
+			text:  "A native system web view embedded in the window: WebKitGTK on Linux, WebView2 on Windows and WKWebView on macOS. The page is drawn by the engine, not by goi, so this story shows the placeholder and the source instead of starting a native view; the rest of the page is the same design a live window would load."
 			role:  bodyMedium
 			color: theme.onSurfaceVariant
 			wrap:  true
@@ -29,65 +29,87 @@ Column {
 		background: theme.outlineVariant
 	}
 
-	// ---- story: the preview, then the source it was built from
 	Column {
 		width: 100%
 		gap:   12
 
-		WebView {
-			src:    "https://example.com"
-			width:  720
-			height: 420
+		Card {
+			variant: filled
+			width:   100%
+			height:  320
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+				gap:            8
+
+				Icon {
+					icon:  language
+					size:  32
+					color: theme.onSurfaceVariant
+				}
+
+				Text {
+					text: "Native web view"
+					role: titleMedium
+				}
+
+				Text {
+					text:  "WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS"
+					role:  bodySmall
+					color: theme.onSurfaceVariant
+				}
+			}
 		}
 
 		Code {
 			language: goi
 			text:     !"WebView {
-			            	src:    "https://example.com"
-			            	width:  720
-			            	height: 420
+			              src:    "https://example.com"
+			              width:  720
+			              height: 420
 			            }"!
 		}
 	}
 
-	// ---- story: the preview, then the source it was built from
 	Column {
 		width: 100%
 		gap:   12
 
-		WebView {
-			src:    "goi://images/sample2.jpg"
-			width:  720
-			height: 420
+		Text {
+			text:  "A page from the design's own assets"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
 		}
 
 		Code {
 			language: goi
 			text:     !"WebView {
-			            	src:    "goi://images/sample2.jpg"
-			            	width:  720
-			            	height: 420
+			              src:    "goi://ui/docs/index.html"
+			              width:  720
+			              height: 420
 			            }"!
 		}
 	}
 
-	// ---- story: the preview, then the source it was built from
 	Column {
 		width: 100%
 		gap:   12
 
-		WebView {
-			width:  520
-			height: 320
-			html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+		Text {
+			text:  "HTML written in the design"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
 		}
 
 		Code {
 			language: goi
 			text:     !"WebView {
-			            	width:  520
-			            	height: 320
-			            	html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+			              width:  520
+			              height: 320
+			              html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
 			            }"!
 		}
 	}
