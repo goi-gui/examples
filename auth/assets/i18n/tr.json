@@ -1,0 +1,24 @@
+{
+	"login": {
+		"dont_have_an_account": "Hesabınız yok mu?",
+		"register": "Kayıt ol",
+		"login_to_your_account": "Hesabınıza giriş yapın",
+		"enter_your_details_to_login": "Giriş yapmak için bilgilerinizi girin",
+		"continue_with_google": "Google ile devam et",
+		"or": "VEYA",
+		"email_address": "E-posta Adresi",
+		"password": "Şifre",
+		"keep_me_logged_in": "Oturumumu açık tut",
+		"forgot_password": "Şifrenizi mi unuttunuz?",
+		"login": "Giriş yap"
+	},
+	"register": {
+		"already_have_an_account": "Hesabınız var mı?",
+		"login": "Giriş yap",
+		"register": "Kayıt ol",
+		"enter_your_details_to_register": "Kayıt olmak için bilgilerinizi girin",
+		"full_name": "Ad Soyad",
+		"email_address": "E-posta Adresi",
+		"password": "Şifre"
+	}
+}

@@ -1,0 +1,161 @@
+import "goi://ui/LangSelector.goi"
+
+props {
+	toggleIsLoginActive func()
+	isLoginActive       bool
+}
+
+setup {
+	var showLoginPassword = false
+
+	func toggleShowLoginPassword() {
+		showLoginPassword = !showLoginPassword
+	}
+}
+
+Column {
+	padding:       20
+	flex:          1
+	mainAxisAlign: spaceBetween
+	opacity:       props.isLoginActive ? 0 : 1
+	transition:    opacity 500ms
+
+	// Register Header
+	Row {
+		crossAxisAlign: center
+		mainAxisAlign:  spaceBetween
+
+		Rectangle {
+			size:       50
+			radius:     25
+			background: theme.primary
+		}
+
+		Row {
+			crossAxisAlign: center
+			gap:            10
+
+			Text {
+				text: t("register.already_have_an_account")
+			}
+
+			Button {
+				variant: outlined
+				label:   t("register.login")
+				onClick: props.toggleIsLoginActive
+			}
+		}
+	}
+
+	// Register Wrapper
+	Column {
+		crossAxisAlign: center
+		mainAxisAlign:  center
+
+		Column {
+			maxWidth:       500
+			width:          100%
+			crossAxisAlign: center
+
+			// Profile Icon
+			Column {
+				padding:    15
+				size:       100
+				radius:     50
+				background: linear-gradient(180deg, theme.surfaceContainerHigh 0%, theme.surface 100%)
+
+				Column {
+					background:      theme.surface
+					width:           100%
+					height:          100%
+					radius:          45
+					crossAxisAlign:  center
+					mainAxisAlign:   center
+					borderThickness: 1
+					borderColor:     theme.onSecondary
+
+					Icon {
+						icon:  person
+						size:  40
+						color: theme.primary
+					}
+				}
+			}
+
+			Text {
+				text:      t("register.register")
+				role:      headlineLarge
+				marginTop: 20
+			}
+
+			Text {
+				text:      t("register.enter_your_details_to_register")
+				role:      titleLarge
+				marginTop: 5
+				opacity:   0.6
+			}
+
+			// Full Name Input
+			TextField {
+				variant:     outlined
+				label:       t("register.full_name")
+				width:       100%
+				marginTop:   20
+				leadingIcon: person
+				radius:      10
+				borderColor: theme.onSurface / 20
+			}
+
+			// Email Input
+			TextField {
+				variant:     outlined
+				label:       t("register.email_address")
+				width:       100%
+				marginTop:   20
+				leadingIcon: mail
+				radius:      10
+				borderColor: theme.onSurface / 20
+			}
+
+			// Password Input
+			TextField {
+				variant:     outlined
+				label:       t("register.password")
+				width:       100%
+				marginTop:   20
+				leadingIcon: lock
+				radius:      10
+				obscureText: !showLoginPassword
+				borderColor: theme.onSurface / 20
+
+				$trailing {
+					IconButton {
+						icon:      showLoginPassword ? visibility_off : visibility
+						onClick:   toggleShowLoginPassword
+						iconColor: theme.onSurface
+					}
+				}
+			}
+
+			Button {
+				label:     t("register.register")
+				width:     100%
+				radius:    10
+				marginTop: 20
+				height:    50
+			}
+		}
+	}
+
+	// Login Footer
+	Row {
+		crossAxisAlign: center
+		mainAxisAlign:  spaceBetween
+
+		Text {
+			text: "© 2026 Ticketapp"
+		}
+
+		LangSelector {}
+	}
+}

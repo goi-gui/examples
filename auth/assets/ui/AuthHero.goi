@@ -1,0 +1,125 @@
+Column {
+	height:        100%
+	width:         100%
+	background:    theme.primary
+	radius:        10
+	padding:       40
+	mainAxisAlign: spaceBetween
+
+	// header
+	Column {
+		gap: 20
+
+		Rectangle {
+			radius:     10
+			background: theme.surface
+			size:       60
+		}
+
+		Text {
+			text:       "TICKETAPP"
+			role:       headlineLarge
+			fontWeight: bold
+			color:      theme.onPrimary
+		}
+
+		RichText {
+			role: titleLarge
+
+			Text {
+				text:  "Selling tickets "
+				color: theme.onPrimary
+			}
+
+			Text {
+				text:       "has never been"
+				color:      theme.onPrimary
+				fontStyle:  italic
+				fontWeight: bold
+			}
+
+			Text {
+				text:  " easier."
+				color: theme.onPrimary
+			}
+		}
+	}
+
+	Row {
+		gap: 20
+
+		// Footer Left
+		Column {
+			flex: 1
+			gap:  10
+
+			Text {
+				text:  "Get Access"
+				role:  titleLarge
+				color: theme.onPrimary
+			}
+
+			RichText {
+				color: theme.onPrimary / 80
+				role:  titleMedium
+				wrap:  true
+
+				Text {
+					text: "Sign up at "
+				}
+
+				Text {
+					text:       "ticketapp.nl"
+					decoration: underline
+					color:      theme.onPrimary
+				}
+
+				Text {
+					text: " to start using the app."
+				}
+			}
+		}
+
+		Divider {
+			variant: vertical
+			height:  70
+		}
+
+		// Footer Right
+		Column {
+			flex: 1
+			gap:  10
+
+			Text {
+				text:  "Questions?"
+				role:  titleLarge
+				color: theme.onPrimary
+			}
+
+			RichText {
+				color: theme.onPrimary / 80
+				role:  titleMedium
+				wrap:  true
+
+				Text {
+					text: "Reach us at "
+				}
+
+				Text {
+					text:       "info@ticketapp.nl"
+					decoration: underline
+					color:      theme.onPrimary
+				}
+
+				Text {
+					text: " or call "
+				}
+
+				Text {
+					text:  "+31 85 0600 404"
+					color: theme.onPrimary
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,73 @@
+import "goi://ui/Login.goi"
+import "goi://ui/Register.goi"
+import "goi://ui/AuthHero.goi"
+
+setup {
+	var isLoginActive = true
+
+	func toggleIsLoginActive() {
+		isLoginActive = !isLoginActive
+	}
+}
+
+Window {
+	title:  "Example Auth"
+	width:  640
+	height: 400
+	theme:  light
+
+	Stack {
+		Positioned {
+			left:       responsive {
+				base: isLoginActive ? 0 : -window.width
+				lg: isLoginActive ? 0 : -(window.width / 2)
+			}
+			top:        0
+			width:      responsive {
+				base: window.width
+				lg: window.width / 2
+			}
+			height:     window.height
+			transition: left 500ms
+
+			Login {
+				toggleIsLoginActive: toggleIsLoginActive
+				isLoginActive:       isLoginActive
+			}
+		}
+
+		Positioned {
+			right:      responsive {
+				base: isLoginActive ? -window.width : 0
+				lg: isLoginActive ? -(window.width / 2) : 0
+			}
+			top:        0
+			width:      responsive {
+				base: window.width
+				lg: window.width / 2
+			}
+			height:     window.height
+			transition: right 500ms
+
+			Register {
+				toggleIsLoginActive: toggleIsLoginActive
+				isLoginActive:       isLoginActive
+			}
+		}
+
+		Positioned {
+			visible:    responsive {
+				base: false
+				lg: true
+			}
+			right:      isLoginActive ? 0 : window.width / 2
+			top:        0
+			width:      50%
+			height:     100%
+			padding:    20
+			transition: right 500ms
+
+			AuthHero {}
+		}
+	}
+}

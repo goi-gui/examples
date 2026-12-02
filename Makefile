@@ -25,6 +25,9 @@ popover:
 hero:
 	cd hero && $(GOI) run
 
+auth:
+	cd auth && $(GOI) run
+
 gallery:
 	cd gallery && $(GOI) run
 
@@ -106,4 +109,4 @@ fmt:
 fmt-list:
 	$(FMT) -l .
 
-.PHONY: search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero
+.PHONY: auth search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero

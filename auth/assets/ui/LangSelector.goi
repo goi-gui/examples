@@ -1,0 +1,79 @@
+store Lang {
+	selectedLang string
+	selectLang   func(lang string)
+}
+
+setup {
+	var showPopover = false
+	var langTitle = "ENG"
+
+	type Lang struct {
+		Title string
+		Code  string
+	}
+
+	var languages = []Lang{
+		{
+			Title: "ENG",
+			Code:  "en",
+		},
+		{
+			Title: "TUR",
+			Code:  "tr",
+		},
+		{
+			Title: "DEU",
+			Code:  "de",
+		},
+	}
+
+	func selectLang(lang string) {
+		for _, l := range languages {
+			if l.Code == lang {
+				langTitle = l.Title
+				break
+			}
+		}
+		store.Lang.selectLang(lang)
+	}
+}
+
+Popover {
+	show:           showPopover
+	align:          start
+	onClickOutside: func() {
+		showPopover = false
+	}
+
+	$popover {
+		Column {
+			background:      theme.surfaceContainer
+			borderThickness: 1
+			borderColor:     theme.primary
+			padding:         10
+			radius:          10
+
+			for _, lang := range languages {
+				Button {
+					variant: text
+					label:   lang.Title
+					onClick: func() {
+						fmt.Println(lang.Code)
+						selectLang(lang.Code)
+						showPopover = false
+					}
+				}
+			}
+		}
+	}
+
+	Button {
+		variant:      text
+		leadingIcon:  translate
+		trailingIcon: arrow_drop_down
+		label:        langTitle
+		onClick:      func() {
+			showPopover = !showPopover
+		}
+	}
+}

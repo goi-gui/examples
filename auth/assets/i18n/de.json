@@ -1,0 +1,24 @@
+{
+	"login": {
+		"dont_have_an_account": "Sie haben noch kein Konto?",
+		"register": "Registrieren",
+		"login_to_your_account": "Melden Sie sich an",
+		"enter_your_details_to_login": "Geben Sie Ihre Daten ein, um sich anzumelden",
+		"continue_with_google": "Mit Google fortfahren",
+		"or": "ODER",
+		"email_address": "E-Mail-Adresse",
+		"password": "Passwort",
+		"keep_me_logged_in": "Angemeldet bleiben",
+		"forgot_password": "Passwort vergessen?",
+		"login": "Anmelden"
+	},
+	"register": {
+		"already_have_an_account": "Sie haben bereits ein Konto?",
+		"login": "Anmelden",
+		"register": "Registrieren",
+		"enter_your_details_to_register": "Geben Sie Ihre Daten ein, um sich zu registrieren",
+		"full_name": "Vollständiger Name",
+		"email_address": "E-Mail-Adresse",
+		"password": "Passwort"
+	}
+}
