@@ -21,6 +21,8 @@ func main() {
 		os.Exit(1)
 	}
 
+	window.DefineTheme(ui.NewThemeFromSeed(0x014896FF, false))
+
 	err = window.Bind(func(w *ui.Window) error {
 		langStore := w.Store("Lang")
 
