@@ -58,7 +58,7 @@ func main() {
 			w.Store("App").SetData("pickerOpen", true)
 		})
 
-		w.Store("App").SetHandler("onCloseSeedPicker", func() { hidePicker(w) })
+		w.Store("App").SetHandler("onCloseSeedPicker", func(string) { hidePicker(w) })
 
 		w.Store("App").SetHandler("onToggleScheme", func(isDark bool) {
 			if isDark {

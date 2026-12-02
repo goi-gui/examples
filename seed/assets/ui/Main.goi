@@ -6,7 +6,7 @@ store App {
 	onOpenSeedPicker  func()
 	pickerOpen        bool
 	pickerText        string
-	onCloseSeedPicker func()
+	onCloseSeedPicker func(value string)
 }
 
 Window {
