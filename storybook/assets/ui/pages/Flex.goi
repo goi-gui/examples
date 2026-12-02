@@ -1,0 +1,82 @@
+Column {
+	id:             pageFlex
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Flex"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A container whose axis is a property: direction: row lays its children out the way a Row does, direction: column the way a Column does."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Flex {
+		direction: row
+		spacing:   12
+
+		Rectangle {
+			width:      40
+			height:     40
+			radius:     8
+			background: theme.primary
+		}
+
+		Rectangle {
+			width:      40
+			height:     40
+			radius:     8
+			background: theme.secondary
+		}
+
+		Rectangle {
+			width:      40
+			height:     40
+			radius:     8
+			background: theme.tertiary
+		}
+	}
+
+	Flex {
+		direction: column
+		spacing:   12
+
+		Rectangle {
+			width:      160
+			height:     24
+			radius:     8
+			background: theme.primary
+		}
+
+		Rectangle {
+			width:      160
+			height:     24
+			radius:     8
+			background: theme.secondary
+		}
+	}
+
+	Flex {
+		direction: window.width < 700 ? "column" : "row"
+		spacing:   12
+		// …
+	}
+}

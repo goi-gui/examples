@@ -1,0 +1,63 @@
+Column {
+	id:             pageSVG
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "SVG"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Draws an SVG document. currentColor in it is replaced by color, so one icon can follow the theme instead of shipping a coloured copy per state. The document comes from src or, from Go, from SetDataString/SetDataBytes."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	SVG {
+		src:    "goi://images/star.svg"
+		width:  48
+		height: 48
+	}
+
+	SVG {
+		src:    "goi://images/star.svg"
+		color:  theme.primary
+		width:  24
+		height: 24
+	}
+
+	// A file on this machine, or one fetched over the network.
+	SVG {
+		src:    "goi://images/star.svg"
+		color:  theme.secondary
+		width:  32
+		height: 32
+	}
+
+	Text {
+		text:  "Properties"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	SVG {
+		src:   "goi://images/star.svg"
+		color: theme.onSurfaceVariant
+	}
+}

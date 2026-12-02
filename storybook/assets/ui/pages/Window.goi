@@ -1,0 +1,51 @@
+Column {
+	id:             pageWindow
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Window"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "The root of the tree: it sets the title, the size, the scheme and the title bar, and everything else lives under it. A Window cannot be a child, so this page shows the shape instead of nesting one."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Code {
+		language: goi
+		text:     !"Window {
+		              title:     "My app"
+		              theme:     app.systemMode
+		              titleBar:  system
+		              width:     900
+		              height:    600
+		              resizable: true
+		            }"!
+	}
+
+	Text {
+		text:  "The size limits and the live state are properties too: min and max width and height, resizable, minimizable, maximizable, minimized, maximized and fullscreen. Go reads the state back after the platform reports it, and window.close closes the app."
+		role:  bodySmall
+		color: theme.onSurfaceVariant
+		wrap:  true
+		width: 760
+	}
+}

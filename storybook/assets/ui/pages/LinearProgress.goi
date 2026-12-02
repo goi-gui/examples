@@ -1,0 +1,47 @@
+Column {
+	id:             pageLinearProgress
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "LinearProgress"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A horizontal progress bar."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	LinearProgress {
+		value: 0.65
+	}
+
+	LinearProgress {
+		value: 30
+		min:   0
+		max:   100
+	}
+
+	LinearProgress {
+		variant: wavy
+		value:   0.65
+		width:   320
+	}
+}

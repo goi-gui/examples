@@ -1,0 +1,55 @@
+Column {
+	id:             pageSideSheet
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "SideSheet"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A surface anchored to a side edge, for settings or detail."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	SideSheet {
+		label:  "Filters"
+		width:  320
+		height: 480
+	}
+
+	Text {
+		text:  "Showing and hiding"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Rectangle {
+		width:      100%
+		height:     100%
+		background: #00000066
+		visible:    false
+	}
+
+	SideSheet {
+		visible: false
+		label:   "Share"
+	}
+}

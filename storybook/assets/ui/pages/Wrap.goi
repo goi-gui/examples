@@ -1,0 +1,47 @@
+Column {
+	id:             pageWrap
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Wrap"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Flows children left to right and starts a new run when the next child does not fit."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Wrap {
+		spacing: 8
+
+		Chip {
+			label: "One"
+		}
+
+		Chip {
+			label: "Two"
+		}
+
+		Chip {
+			label: "Three"
+		}
+	}
+}

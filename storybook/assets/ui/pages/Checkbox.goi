@@ -1,0 +1,71 @@
+Column {
+	id:             pageCheckbox
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Checkbox"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A binary choice with an optional label."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Checkbox {
+		label:   "Remember me"
+		checked: true
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "States"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        24
+			crossAxisAlign: center
+
+			Checkbox {
+				label: "Unchecked"
+			}
+
+			Checkbox {
+				label:   "Checked"
+				checked: true
+			}
+
+			Checkbox {
+				label:    "Disabled"
+				disabled: true
+			}
+
+			Checkbox {
+				label:    "Disabled, checked"
+				checked:  true
+				disabled: true
+			}
+		}
+	}
+}

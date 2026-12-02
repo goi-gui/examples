@@ -1,0 +1,87 @@
+Column {
+	id:             pageTab
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Tab"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One tab in a tab bar."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Tab {
+		label:    "Overview"
+		selected: true
+	}
+
+	Tab {
+		label:       "Specs"
+		leadingIcon: tune
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "In a Tabs bar"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Tabs {
+			variant: primary
+
+			Tab {
+				label:       "Flights"
+				leadingIcon: flight
+				selected:    true
+			}
+
+			Tab {
+				label:       "Trips"
+				leadingIcon: luggage
+			}
+
+			Tab {
+				label:       "Explore"
+				leadingIcon: explore
+			}
+		}
+
+		Tabs {
+			Tab {
+				label:    "Overview"
+				selected: true
+			}
+
+			Tab {
+				label: "Specs"
+			}
+
+			Tab {
+				label:    "Archived"
+				disabled: true
+			}
+		}
+	}
+}

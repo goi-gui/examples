@@ -1,0 +1,52 @@
+Column {
+	id:             pageDatePicker
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "DatePicker"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A calendar surface for picking a date."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	DatePicker {
+		label: "Select date"
+		text:  "2026-11-02"
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Read-only"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		DatePicker {
+			label:    "Another date"
+			text:     "2027-01-15"
+			readOnly: true
+		}
+	}
+}

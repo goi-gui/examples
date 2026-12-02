@@ -1,0 +1,48 @@
+Column {
+	id:             pageNavigationItem
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "NavigationItem"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One destination in a navigation bar, rail or drawer."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	NavigationItem {
+		label:       "Home"
+		leadingIcon: home
+		selected:    true
+	}
+
+	NavigationItem {
+		label:       "Search"
+		leadingIcon: search
+	}
+
+	NavigationItem {
+		label:       "Locked"
+		leadingIcon: lock
+		disabled:    true
+	}
+}

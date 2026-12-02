@@ -1,0 +1,65 @@
+Column {
+	id:             pageTimePicker
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "TimePicker"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "An M3 time picker with a clock face or two typed fields. Both show a 12-hour time with an AM/PM switch, and both end with the same Cancel and OK actions."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	TimePicker {
+		text: "07:00"
+	}
+
+	TimePicker {
+		variant: input
+		text:    "19:30"
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "24-hour"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing: 24
+
+			TimePicker {
+				text:       "19:30"
+				hourFormat: 24
+			}
+
+			TimePicker {
+				variant:  input
+				text:     "07:15"
+				readOnly: true
+			}
+		}
+	}
+}

@@ -1,0 +1,55 @@
+Column {
+	id:             pageBottomSheet
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "BottomSheet"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A surface anchored to the bottom edge."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	BottomSheet {
+		label:  "Share"
+		width:  320
+		height: 160
+	}
+
+	Text {
+		text:  "Showing and hiding"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Rectangle {
+		width:      100%
+		height:     100%
+		background: #00000066
+		visible:    false
+	}
+
+	BottomSheet {
+		visible: false
+		label:   "Share"
+	}
+}

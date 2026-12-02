@@ -1,0 +1,157 @@
+Column {
+	id:             pageTable
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Table"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A sortable data grid: TableColumn children declare the columns, TableRow children hold one TableCell per column. A cell's children are what a reader sees, so it can hold a Text, a Chip, an icon-bearing row or any other component; its value is the key sorting reads, kept as the text it was written as (a string, a number or a bool). The header sorts on click, selectable lets a click pick rows, and Go can do both through the same API."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Table {
+		width:      100%
+		striped:    true
+		selectable: single
+
+		TableColumn {
+			key:      "name"
+			label:    "Name"
+			width:    200
+			sortable: true
+		}
+
+		TableColumn {
+			key:      "role"
+			label:    "Role"
+			sortable: true
+		}
+
+		TableColumn {
+			key:      "age"
+			label:    "Age"
+			width:    80
+			align:    end
+			numeric:  true
+			sortable: true
+		}
+
+		TableRow {
+			TableCell {
+				value: "Kaan"
+
+				Text {
+					text: "Kaan"
+				}
+			}
+
+			TableCell {
+				value: "Engineer"
+
+				Text {
+					text: "Engineer"
+				}
+			}
+
+			TableCell {
+				value: "31"
+
+				Text {
+					text: "31"
+				}
+			}
+		}
+
+		TableRow {
+			TableCell {
+				value: "Ada"
+
+				Text {
+					text: "Ada"
+				}
+			}
+
+			TableCell {
+				value: "Mathematician"
+
+				Text {
+					text: "Mathematician"
+				}
+			}
+
+			TableCell {
+				value: "36"
+
+				Text {
+					text: "36"
+				}
+			}
+		}
+	}
+
+	Text {
+		text:  "Scrolling"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Table {
+		width:        100%
+		height:       window.height / 2
+		scroll:       true
+		stickyHeader: true
+		striped:      true
+	}
+
+	Text {
+		text:  "TableRow"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TableRow {
+		background: theme.secondaryContainer
+
+		TableCell {
+			value: "Build passed"
+
+			Text {
+				text: "Build passed"
+			}
+		}
+	}
+
+	Text {
+		text:  "TableCell"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TableCell {
+		value: "2026-11-08"
+
+		Text {
+			text: "8 Nov 2026"
+		}
+	}
+}

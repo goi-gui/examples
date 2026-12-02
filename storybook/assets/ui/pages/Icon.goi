@@ -1,0 +1,84 @@
+Column {
+	id:             pageIcon
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Icon"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One Material Symbols glyph, drawn at the size its box gives it and in the colour the design names."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Icon {
+		icon: home
+	}
+
+	Icon {
+		icon:  favorite
+		size:  32
+		color: theme.primary
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Sizes, filled and colour"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        24
+			crossAxisAlign: center
+
+			Icon {
+				icon: home
+				size: 16
+			}
+
+			Icon {
+				icon: home
+				size: 24
+			}
+
+			Icon {
+				icon: home
+				size: 40
+			}
+
+			Icon {
+				icon:       favorite
+				size:       32
+				filledIcon: true
+				color:      theme.error
+			}
+
+			Icon {
+				icon:  star
+				size:  32
+				color: theme.tertiary
+			}
+		}
+	}
+}

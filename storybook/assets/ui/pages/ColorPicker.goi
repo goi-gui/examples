@@ -1,0 +1,61 @@
+Column {
+	id:             pageColorPicker
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "ColorPicker"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A saturation/value square, a hue bar, an alpha bar and a hex field for picking a colour, with Cancel and OK actions."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	ColorPicker {
+		label: "Accent"
+		text:  "#6750a4"
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Translucent and read-only"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing: 24
+
+			ColorPicker {
+				label: "Translucent"
+				text:  "#6750a480"
+			}
+
+			ColorPicker {
+				label:    "Read only"
+				text:     "#00696d"
+				readOnly: true
+			}
+		}
+	}
+}

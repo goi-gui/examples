@@ -1,0 +1,69 @@
+Column {
+	id:             pageDialog
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Dialog"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A modal surface for a decision or a short form."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Dialog {
+		label:      "Reset settings?"
+		supporting: "This cannot be undone."
+		width:      280
+		height:     168
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "With an icon and children"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Dialog {
+			label:       "Delete project?"
+			supporting:  "The project and its history are removed."
+			leadingIcon: warning
+			width:       320
+
+			Row {
+				spacing:       8
+				mainAxisAlign: end
+
+				Button {
+					label:   "Cancel"
+					variant: text
+				}
+
+				Button {
+					label: "Delete"
+				}
+			}
+		}
+	}
+}

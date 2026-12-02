@@ -1,0 +1,78 @@
+Column {
+	id:             pageTitleBar
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "TitleBar"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A Row that also moves the window. It draws nothing by itself: the custom title bar's contents are its children. Use it together with titleBar: custom on the Window."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Column {
+		gap: 8
+
+		Text {
+			text:  "A custom title bar"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		TitleBar {
+			height:     44
+			radius:     12
+			padding:    12
+			background: theme.surfaceContainerHigh
+
+			Text {
+				text: "Drag here to move the window"
+				role: bodyMedium
+			}
+		}
+
+		TitleBar {
+			height:     44
+			radius:     12
+			padding:    12
+			background: theme.surfaceContainerLow
+
+			Row {
+				spacing: 8
+
+				Text {
+					text: "TitleBar is a Row"
+					role: bodyMedium
+					flex: 1
+				}
+
+				IconButton {
+					icon: minimize
+				}
+
+				IconButton {
+					icon: close
+				}
+			}
+		}
+	}
+}

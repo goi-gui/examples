@@ -1,0 +1,53 @@
+Column {
+	id:             pageSkeleton
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Skeleton"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A placeholder for content that has not arrived: a rounded block with a highlight band that sweeps across it. It stands in for a line of text, a card or a whole list while the data loads, so the page keeps its shape instead of jumping."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Column {
+		spacing: 8
+
+		Skeleton {
+			width:  320
+			height: 16
+		}
+
+		Skeleton {
+			width:  240
+			height: 16
+		}
+
+		// A card: the radius is the common box property, and the sweep can stop.
+		Skeleton {
+			width:    320
+			height:   120
+			radius:   16
+			animated: false
+		}
+	}
+}

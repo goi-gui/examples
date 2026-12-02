@@ -1,0 +1,40 @@
+Column {
+	id:             pageMarkdown
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Markdown"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A whole markdown document, rendered as the elements goi already has: a heading becomes a RichText with a role, a fenced block a Code, a rule a Divider, a list a run of rows, a table a Table. Because the children are real nodes, layout, themes, wrapping and scrolling work without a second renderer inside the component."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Markdown {
+		text: !"# Title
+
+		        A paragraph with **bold** words.
+
+		        - one
+		        - two"!
+	}
+}

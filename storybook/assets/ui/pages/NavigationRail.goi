@@ -1,0 +1,74 @@
+Column {
+	id:             pageNavigationRail
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "NavigationRail"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "The side navigation rail for medium and expanded windows."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	NavigationRail {
+		visible:       responsive {
+			base: false
+			sm: true
+		}
+		paddingBottom: 16
+
+		NavigationItem {
+			label:       "Home"
+			leadingIcon: home
+			selected:    true
+		}
+
+		NavigationItem {
+			label:       "Search"
+			leadingIcon: search
+		}
+
+		// A rail's own actions sit at the bottom, under the destinations.
+		Rectangle {
+			flex: 1
+		}
+
+		Switch {
+			width:     52
+			alignSelf: center
+			iconOn:    dark_mode
+			iconOff:   light_mode
+		}
+	}
+
+	Text {
+		text:  "Properties"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	NavigationRail {
+		borderRightThickness: 1
+		borderRightColor:     theme.outlineVariant
+		// …
+	}
+}

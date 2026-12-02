@@ -1,0 +1,42 @@
+Column {
+	id:             pageTerminal
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Terminal"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A character-cell terminal with ANSI/VT100 colours, cursor movement, scrollback and an alternate screen. The design gives it a box; the app attaches a tty with SetReader and SetWriter."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Terminal {
+		width:      720
+		height:     400
+		fontSize:   14
+		scrollback: 5000
+		padding:    10
+		radius:     12
+		background: #111318
+		foreground: #e8e8e8
+	}
+}

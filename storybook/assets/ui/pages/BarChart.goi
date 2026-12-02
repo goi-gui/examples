@@ -1,0 +1,81 @@
+Column {
+	id:             pageBarChart
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "BarChart"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One bar per value, grouped by series or stacked on top of each other."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	BarChart {
+		width:      100%
+		height:     240
+		legend:     true
+		values:     true
+		barRadius:  6
+		barGap:     4
+		categories: ["Jan", "Feb", "Mar", "Apr", "May"]
+
+		ChartSeries {
+			label:  "2025"
+			values: [12, 18, 15, 24, 21]
+		}
+
+		ChartSeries {
+			label:  "2026"
+			values: [16, 22, 19, 28, 26]
+			color:  theme.tertiary
+		}
+	}
+
+	BarChart {
+		height:             240
+		barBorderThickness: 1
+		barBorderColor:     theme.outline
+		categories:         ["One", "Two", "Three"]
+
+		ChartSeries {
+			values: [24, 38, 19]
+		}
+	}
+
+	Text {
+		text:  "Groups and stacks"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	BarChart {
+		horizontal: true
+		height:     320
+		legend:     true
+		categories: ["Search", "Social", "Direct", "Email"]
+
+		ChartSeries {
+			label:  "Sessions"
+			values: [48, 32, 21, 12]
+		}
+	}
+}

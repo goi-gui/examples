@@ -1,0 +1,66 @@
+Column {
+	id:             pageCarousel
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Carousel"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A horizontal strip of CarouselItem cards that snaps from one card to the next."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Carousel {
+		height: 200
+		gap:    12
+
+		CarouselItem {
+			width: 180
+			label: "Recent highlights"
+
+			Image {
+				src: "goi://images/sample2.jpg"
+				fit: cover
+			}
+		}
+
+		CarouselItem {
+			width: 180
+			label: "La Familia"
+
+			Image {
+				src: "goi://images/sample3.jpg"
+				fit: cover
+			}
+		}
+
+		CarouselItem {
+			width: 180
+			label: "Festivals"
+
+			Image {
+				src: "goi://images/sample.jpg"
+				fit: cover
+			}
+		}
+	}
+}

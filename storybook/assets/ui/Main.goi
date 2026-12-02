@@ -1,0 +1,405 @@
+// One page per component, with the variants and the ways to use it.
+//
+// The sidebar lists every page; Go fills it from the same table that
+// builds the pages, so a new page only has to be added there.
+
+import ColumnPage "./pages/Column.goi"
+import RowPage "./pages/Row.goi"
+import FlexPage "./pages/Flex.goi"
+import StackPage "./pages/Stack.goi"
+import PositionedPage "./pages/Positioned.goi"
+import WrapPage "./pages/Wrap.goi"
+import GridPage "./pages/Grid.goi"
+import AspectRatioPage "./pages/AspectRatio.goi"
+import ClipRRectPage "./pages/ClipRRect.goi"
+import DividerPage "./pages/Divider.goi"
+import TitleBarPage "./pages/TitleBar.goi"
+import WindowPage "./pages/Window.goi"
+import GestureDetectorPage "./pages/GestureDetector.goi"
+import HeroPage "./pages/Hero.goi"
+import TextPage "./pages/Text.goi"
+import RichTextPage "./pages/RichText.goi"
+import IconPage "./pages/Icon.goi"
+import CodePage "./pages/Code.goi"
+import MarkdownPage "./pages/Markdown.goi"
+import MermaidPage "./pages/Mermaid.goi"
+import TerminalPage "./pages/Terminal.goi"
+import WebViewPage "./pages/WebView.goi"
+import RectanglePage "./pages/Rectangle.goi"
+import ImagePage "./pages/Image.goi"
+import SVGPage "./pages/SVG.goi"
+import ButtonPage "./pages/Button.goi"
+import IconButtonPage "./pages/IconButton.goi"
+import FABPage "./pages/FAB.goi"
+import FABMenuPage "./pages/FABMenu.goi"
+import ButtonGroupPage "./pages/ButtonGroup.goi"
+import SplitButtonPage "./pages/SplitButton.goi"
+import SegmentedButtonPage "./pages/SegmentedButton.goi"
+import ChipPage "./pages/Chip.goi"
+import ToolbarPage "./pages/Toolbar.goi"
+import CheckboxPage "./pages/Checkbox.goi"
+import RadioButtonPage "./pages/RadioButton.goi"
+import SwitchPage "./pages/Switch.goi"
+import SliderPage "./pages/Slider.goi"
+import TextFieldPage "./pages/TextField.goi"
+import SearchBarPage "./pages/SearchBar.goi"
+import TextAreaPage "./pages/TextArea.goi"
+import DatePickerPage "./pages/DatePicker.goi"
+import TimePickerPage "./pages/TimePicker.goi"
+import ColorPickerPage "./pages/ColorPicker.goi"
+import CardPage "./pages/Card.goi"
+import ListPage "./pages/List.goi"
+import ListItemPage "./pages/ListItem.goi"
+import TablePage "./pages/Table.goi"
+import CarouselPage "./pages/Carousel.goi"
+import CarouselItemPage "./pages/CarouselItem.goi"
+import DialogPage "./pages/Dialog.goi"
+import BottomSheetPage "./pages/BottomSheet.goi"
+import SideSheetPage "./pages/SideSheet.goi"
+import MenuPage "./pages/Menu.goi"
+import MenuItemPage "./pages/MenuItem.goi"
+import PopoverPage "./pages/Popover.goi"
+import SnackbarPage "./pages/Snackbar.goi"
+import TooltipPage "./pages/Tooltip.goi"
+import TopAppBarPage "./pages/TopAppBar.goi"
+import NavigationBarPage "./pages/NavigationBar.goi"
+import NavigationRailPage "./pages/NavigationRail.goi"
+import NavigationDrawerPage "./pages/NavigationDrawer.goi"
+import NavigationItemPage "./pages/NavigationItem.goi"
+import BreadcrumbPage "./pages/Breadcrumb.goi"
+import TabsPage "./pages/Tabs.goi"
+import TabPage "./pages/Tab.goi"
+import BadgePage "./pages/Badge.goi"
+import LinearProgressPage "./pages/LinearProgress.goi"
+import CircularProgressPage "./pages/CircularProgress.goi"
+import LoadingIndicatorPage "./pages/LoadingIndicator.goi"
+import SkeletonPage "./pages/Skeleton.goi"
+import AudioPage "./pages/Audio.goi"
+import VideoPage "./pages/Video.goi"
+import MapPage "./pages/Map.goi"
+import GeomPage "./pages/Geom.goi"
+import PointPage "./pages/Point.goi"
+import PathPage "./pages/Path.goi"
+import LineChartPage "./pages/LineChart.goi"
+import AreaChartPage "./pages/AreaChart.goi"
+import BarChartPage "./pages/BarChart.goi"
+import PieChartPage "./pages/PieChart.goi"
+import ScatterChartPage "./pages/ScatterChart.goi"
+import RadarChartPage "./pages/RadarChart.goi"
+import GaugeChartPage "./pages/GaugeChart.goi"
+
+store Shell {
+	title    string
+	rows     []navRow
+	onSelect func(id string)
+}
+
+type navRow struct {
+	id     string
+	label  string
+	group  string
+	active bool
+}
+
+Window {
+	id:              main
+	title:           "goi storybook"
+	theme:           app.systemMode
+	themeTransition: wipe 300ms
+	maximized:       true
+
+	Stack {
+		Row {
+			spacing: 0
+
+			// ---- sidebar, from the small window class up
+			Column {
+				id:            sidebar
+				width:         280
+				visible:       responsive {
+					base: false
+					sm: true
+				}
+				background:    theme.surfaceContainerLow
+				padding:       16
+				paddingBottom: 20
+				gap:           12
+
+				Text {
+					text: "goi storybook"
+					role: titleMedium
+				}
+
+				Text {
+					text:  "Every component, its variants and its usage."
+					role:  bodySmall
+					color: theme.onSurfaceVariant
+					wrap:  true
+				}
+
+				Switch {
+					id:      sidebarTheme
+					label:   "Dark mode"
+					checked: app.dark
+					iconOn:  dark_mode
+					iconOff: light_mode
+				}
+
+				List {
+					id:   nav
+					flex: 1
+
+					for _, row := range store.Shell.rows {
+						ListItem {
+							label:      row.label
+							supporting: row.group
+							selected:   row.active
+							onClick:    func() {
+								store.Shell.onSelect(row.id)
+							}
+						}
+					}
+				}
+			}
+
+			Column {
+				flex: 1
+
+				TopAppBar {
+					id:          appbar
+					label:       store.Shell.title
+					leadingIcon: responsive {
+						base: menu
+						sm: ""
+					}
+				}
+
+				// ---- the selected page
+				Stack {
+					flex: 1
+
+					ColumnPage {}
+
+					RowPage {}
+
+					FlexPage {}
+
+					StackPage {}
+
+					PositionedPage {}
+
+					WrapPage {}
+
+					GridPage {}
+
+					AspectRatioPage {}
+
+					ClipRRectPage {}
+
+					DividerPage {}
+
+					TitleBarPage {}
+
+					WindowPage {}
+
+					GestureDetectorPage {}
+
+					HeroPage {}
+
+					TextPage {}
+
+					RichTextPage {}
+
+					IconPage {}
+
+					CodePage {}
+
+					MarkdownPage {}
+
+					MermaidPage {}
+
+					TerminalPage {}
+
+					WebViewPage {}
+
+					RectanglePage {}
+
+					ImagePage {}
+
+					SVGPage {}
+
+					ButtonPage {}
+
+					IconButtonPage {}
+
+					FABPage {}
+
+					FABMenuPage {}
+
+					ButtonGroupPage {}
+
+					SplitButtonPage {}
+
+					SegmentedButtonPage {}
+
+					ChipPage {}
+
+					ToolbarPage {}
+
+					CheckboxPage {}
+
+					RadioButtonPage {}
+
+					SwitchPage {}
+
+					SliderPage {}
+
+					TextFieldPage {}
+
+					SearchBarPage {}
+
+					TextAreaPage {}
+
+					DatePickerPage {}
+
+					TimePickerPage {}
+
+					ColorPickerPage {}
+
+					CardPage {}
+
+					ListPage {}
+
+					ListItemPage {}
+
+					TablePage {}
+
+					CarouselPage {}
+
+					CarouselItemPage {}
+
+					DialogPage {}
+
+					BottomSheetPage {}
+
+					SideSheetPage {}
+
+					MenuPage {}
+
+					MenuItemPage {}
+
+					PopoverPage {}
+
+					SnackbarPage {}
+
+					TooltipPage {}
+
+					TopAppBarPage {}
+
+					NavigationBarPage {}
+
+					NavigationRailPage {}
+
+					NavigationDrawerPage {}
+
+					NavigationItemPage {}
+
+					BreadcrumbPage {}
+
+					TabsPage {}
+
+					TabPage {}
+
+					BadgePage {}
+
+					LinearProgressPage {}
+
+					CircularProgressPage {}
+
+					LoadingIndicatorPage {}
+
+					SkeletonPage {}
+
+					AudioPage {}
+
+					VideoPage {}
+
+					MapPage {}
+
+					GeomPage {}
+
+					PointPage {}
+
+					PathPage {}
+
+					LineChartPage {}
+
+					AreaChartPage {}
+
+					BarChartPage {}
+
+					PieChartPage {}
+
+					ScatterChartPage {}
+
+					RadarChartPage {}
+
+					GaugeChartPage {}
+				}
+			}
+		}
+
+		// ---- compact: the same list, over the page, opened from the bar
+		Rectangle {
+			id:         scrim
+			zIndex:     1
+			background: #00000052
+			visible:    false
+		}
+
+		Positioned {
+			id:      navFrame
+			zIndex:  2
+			left:    0
+			top:     0
+			bottom:  0
+			width:   300
+			visible: false
+
+			Column {
+				background: theme.surfaceContainerLow
+				padding:    16
+				gap:        12
+
+				Text {
+					text: "goi storybook"
+					role: titleMedium
+				}
+
+				Switch {
+					id:      drawerTheme
+					label:   "Dark mode"
+					checked: app.dark
+					iconOn:  dark_mode
+					iconOff: light_mode
+				}
+
+				List {
+					id:   navDrawer
+					flex: 1
+
+					for _, row := range store.Shell.rows {
+						ListItem {
+							label:      row.label
+							supporting: row.group
+							selected:   row.active
+							onClick:    func() {
+								store.Shell.onSelect(row.id)
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

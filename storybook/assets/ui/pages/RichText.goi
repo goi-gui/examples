@@ -1,0 +1,69 @@
+Column {
+	id:             pageRichText
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "RichText"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One paragraph whose runs may differ: bold here, a link there, a code span in the middle. It is the inline model Markdown builds its paragraphs with, and it is available on its own when a design needs mixed styling inside a sentence."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	RichText {
+		role:  bodyLarge
+		wrap:  true
+		width: 100%
+
+		Text {
+			text: "Install with "
+		}
+
+		Text {
+			text:  "go install"
+			color: theme.tertiary
+		}
+
+		Text {
+			text: ", then read the "
+		}
+
+		Text {
+			text: "guide"
+			link: "https://goi.dev/guide"
+		}
+
+		Text {
+			text: " — it is "
+		}
+
+		Text {
+			text:       "short"
+			fontWeight: bold
+			fontStyle:  italic
+		}
+
+		Text {
+			text: "."
+		}
+	}
+}

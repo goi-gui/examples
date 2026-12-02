@@ -1,0 +1,66 @@
+Column {
+	id:             pageBreadcrumb
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Breadcrumb"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A trail of destinations: the crumbs are children, the separators are the component's."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Breadcrumb {
+		Text {
+			text:  "Featured"
+			color: theme.onSurfaceVariant
+		}
+
+		Text {
+			text:  "Shirts"
+			color: theme.onSurfaceVariant
+		}
+
+		Text {
+			text:  "Tops"
+			color: theme.onSurface
+		}
+	}
+
+	Breadcrumb {
+		separator:      chevron_right
+		separatorColor: theme.onSurfaceVariant
+		separatorSize:  18
+
+		Text {
+			text: "Home"
+		}
+
+		Icon {
+			icon: folder
+		}
+
+		Text {
+			text: "Documents"
+		}
+	}
+}

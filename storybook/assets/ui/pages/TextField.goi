@@ -1,0 +1,164 @@
+Column {
+	id:             pageTextField
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "TextField"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "An editable single-line field with a label that floats out of the way."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	TextField {
+		label: "Email"
+		width: 320
+	}
+
+	TextField {
+		label:   "Name"
+		text:    "Ada"
+		variant: outlined
+	}
+
+	TextField {
+		label:       "Email"
+		placeholder: "you@example.com"
+		leadingIcon: mail
+	}
+
+	TextField {
+		label:      "Notes"
+		supporting: "Shown under the field"
+	}
+
+	TextField {
+		label:       "Password"
+		text:        "correct horse"
+		obscureText: true
+		leadingIcon: lock
+	}
+
+	Text {
+		text:  "The floating label"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label:       "Email"
+		placeholder: "you@example.com"
+		variant:     outlined
+	}
+
+	Text {
+		text:  "Leading and trailing bodies"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label:       "Password"
+		text:        "correct horse"
+		obscureText: true
+
+		$leading {
+			Icon {
+				icon: lock
+			}
+		}
+
+		$trailing {
+			IconButton {
+				icon: visibility
+			}
+		}
+	}
+
+	Text {
+		text:  "Hiding the value"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label:       "Password"
+		obscureText: true
+
+		$trailing {
+			IconButton {
+				icon: visibility
+			}
+		}
+	}
+
+	Text {
+		text:  "Clearing the value"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label:       "Search"
+		placeholder: "Type to filter"
+
+		$trailing {
+			IconButton {
+				icon: close
+			}
+		}
+	}
+
+	Text {
+		text:  "Properties"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label: "Phone"
+		type:  numeric
+		mask:  "(###) ###-####"
+		width: 320
+	}
+
+	TextField {
+		label: "Ticket"
+		type:  "ABC123"
+	}
+
+	TextField {
+		label: "Hex"
+		type:  "0123456789abcdefABCDEF#"
+	}
+
+	Text {
+		text:  "Properties"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	TextField {
+		label: "Issue"
+		mask:  "\\# ###"
+	}
+}

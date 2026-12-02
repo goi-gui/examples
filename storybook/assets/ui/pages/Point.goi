@@ -1,0 +1,46 @@
+Column {
+	id:             pagePoint
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Point"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A marker on a Map: a coordinate and whatever children the place needs."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Map {
+		width:  100%
+		height: 360
+		bbox:   [28.5, 40.8, 29.5, 41.4]
+
+		Point {
+			coordinate: [28.97, 41.01]
+
+			IconButton {
+				icon:    location_on
+				variant: filled
+			}
+		}
+	}
+}

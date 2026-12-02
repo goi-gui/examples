@@ -1,0 +1,47 @@
+Column {
+	id:             pageColumn
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Column"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Stacks children vertically, top to bottom."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Column {
+		spacing:        12
+		padding:        16
+		crossAxisAlign: stretch
+
+		Text {
+			text: "Title"
+			role: "titleMedium"
+		}
+
+		Text {
+			text: "Body"
+			role: "bodyMedium"
+		}
+	}
+}

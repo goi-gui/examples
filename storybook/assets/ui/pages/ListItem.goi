@@ -1,0 +1,80 @@
+Column {
+	id:             pageListItem
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "ListItem"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One row in a list: leading icon, label, optional supporting line, trailing affordance."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	ListItem {
+		label:       "Inbox"
+		leadingIcon: inbox
+	}
+
+	ListItem {
+		label:       "Two lines"
+		supporting:  "Supporting text"
+		leadingIcon: photo
+	}
+
+	ListItem {
+		label:       "Selected"
+		leadingIcon: star
+		selected:    true
+	}
+
+	ListItem {
+		label:            "Tinted"
+		labelColor:       theme.primary
+		leadingIconColor: theme.tertiary
+	}
+
+	Text {
+		text:  "Leading and trailing bodies"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	ListItem {
+		label:      "Notifications"
+		supporting: "On"
+
+		$leading {
+			Rectangle {
+				width:      32
+				height:     32
+				radius:     16
+				background: theme.tertiaryContainer
+			}
+		}
+
+		$trailing {
+			Switch {
+				checked: true
+			}
+		}
+	}
+}

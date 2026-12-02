@@ -1,0 +1,51 @@
+Column {
+	id:             pageCard
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Card"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A Material 3 surface that groups related content."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Card {
+		label:      "Elevated"
+		supporting: "Surface container low"
+		variant:    elevated
+		width:      240
+	}
+
+	Card {
+		variant: filled
+		width:   240
+		height:  88
+	}
+
+	Card {
+		label:      "Outlined"
+		supporting: "A 1dp border"
+		variant:    outlined
+		width:      240
+	}
+}

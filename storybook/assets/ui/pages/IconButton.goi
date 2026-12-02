@@ -1,0 +1,51 @@
+Column {
+	id:             pageIconButton
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "IconButton"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A square button that holds only an icon."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	IconButton {
+		icon: favorite
+	}
+
+	IconButton {
+		icon:     favorite
+		variant:  filled
+		selected: true
+	}
+
+	IconButton {
+		icon:    favorite
+		variant: tonal
+	}
+
+	IconButton {
+		icon:    favorite
+		variant: outlined
+	}
+}

@@ -1,0 +1,71 @@
+Column {
+	id:             pagePopover
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Popover"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A surface that floats against its children. The children are the anchor, laid out as a row; everything written in the $popover slot is the panel, which hangs 8dp below them and lines up with align. The panel is closed until show: true, so a design opens it as a condition of its own state."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Popover {
+		align: start // start | center | end, against the anchor's own box
+		show:  true // opens the panel; false by default
+
+		Button {
+			label: "Share"
+		}
+
+		$popover {
+			Card {
+				label:      "Anyone with the link"
+				supporting: "Link sharing is on"
+				width:      240
+				height:     96
+			}
+		}
+	}
+
+	Text {
+		text:  "Showing and hiding"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Popover {
+		Button {
+			label: "Menu"
+		}
+
+		$popover {
+			Card {
+				label: "Panel"
+			}
+		}
+	}
+
+	Button {
+		label: "Close menu"
+	}
+}

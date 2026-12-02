@@ -1,0 +1,46 @@
+Column {
+	id:             pageFAB
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "FAB"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "The floating action button: the primary action of a page."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	FAB {
+		icon: add
+	}
+
+	FAB {
+		icon:    edit
+		label:   "Compose"
+		variant: extended
+	}
+
+	FAB {
+		icon: add
+		size: 40
+	}
+}

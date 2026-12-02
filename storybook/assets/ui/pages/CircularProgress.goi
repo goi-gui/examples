@@ -1,0 +1,80 @@
+Column {
+	id:             pageCircularProgress
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "CircularProgress"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A circular progress ring."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	CircularProgress {
+		value:  0.3
+		width:  64
+		height: 64
+	}
+
+	CircularProgress {
+		value:  70
+		min:    0
+		max:    100
+		width:  48
+		height: 48
+	}
+
+	CircularProgress {
+		variant: wavy
+		value:   0.65
+	}
+
+	Text {
+		text:  "A label or an icon inside"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	CircularProgress {
+		value:  0.72
+		width:  96
+		height: 96
+
+		Text {
+			text: "72%"
+			role: labelLarge
+		}
+	}
+
+	CircularProgress {
+		value:  0.4
+		width:  56
+		height: 56
+
+		SVG {
+			src:    "goi://images/spinner.svg"
+			width:  20
+			height: 20
+			color:  theme.primary
+		}
+	}
+}

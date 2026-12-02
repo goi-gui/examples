@@ -1,0 +1,41 @@
+Column {
+	id:             pageBadge
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Badge"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A small count or status dot, usually overlaid on an icon with Positioned or Stack."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Badge {}
+
+	Badge {
+		label: "12"
+	}
+
+	Badge {
+		label: "99+"
+	}
+}

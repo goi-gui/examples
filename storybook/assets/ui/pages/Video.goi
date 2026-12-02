@@ -1,0 +1,114 @@
+Column {
+	id:             pageVideo
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Video"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A video player. ffmpeg decodes the file behind the scenes and the frames go into the same GPU atlas an image uses, so a video costs one texture and one draw like any other picture."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Video {
+		width:    100%
+		height:   320
+		fit:      contain
+		controls: true
+		loop:     true
+		volume:   0.8
+	}
+
+	Text {
+		text:  "Interaction"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Video {
+		controls: false
+	}
+
+	Button {
+		label:       "Play"
+		leadingIcon: play_arrow
+	}
+
+	Text {
+		text:  "Methods"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Button {
+		onClick: func() {}
+	}
+
+	Text {
+		text:  "Control bar colours"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Video {
+		src:                "goi://images/clip.mp4"
+		controlsIconColor:  theme.primary
+		controlsTextColor:  theme.onSurfaceVariant
+		controlsTrackColor: theme.secondary
+	}
+
+	Text {
+		text:  "Subtitles"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Text {
+		text:  "Styling the captions"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Video {
+		src:                "goi://images/clip.mp4"
+		subtitles:          "goi://images/clip.srt"
+		subtitleFontSize:   26
+		subtitleColor:      #fff59d
+		subtitleFontWeight: bold
+		subtitleShadow:     0 2 4 #000000cc
+		subtitleBackground: #00000080
+	}
+
+	Text {
+		text:  "Live streams"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Video {
+		src:      "rtsp://192.168.1.20/stream"
+		fit:      contain
+		autoplay: true
+		muted:    true
+		buffer:   0.5
+	}
+}

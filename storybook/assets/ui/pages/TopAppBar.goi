@@ -1,0 +1,60 @@
+Column {
+	id:             pageTopAppBar
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "TopAppBar"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "The bar at the top of a screen: a leading icon, a title and a trailing icon."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	TopAppBar {
+		label:        "Inbox"
+		leadingIcon:  menu
+		trailingIcon: search
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Trailing action and filled icons"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		TopAppBar {
+			label:        "Search"
+			leadingIcon:  arrow_back
+			trailingIcon: more_vert
+			filledIcon:   true
+		}
+
+		TopAppBar {
+			label:             "Filled leading only"
+			leadingIcon:       menu
+			filledLeadingIcon: true
+		}
+	}
+}

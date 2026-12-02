@@ -1,0 +1,68 @@
+Column {
+	id:             pageLoadingIndicator
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "LoadingIndicator"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "The M3 indeterminate loading shape: a twelve-lobed star that turns while it morphs into a rounded square, squeezes into a pill, and comes back."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	LoadingIndicator {
+		size: 48
+	}
+
+	LoadingIndicator {
+		size:  96
+		color: theme.tertiary
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Sizes and a non-square box"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        24
+			crossAxisAlign: center
+
+			LoadingIndicator {
+				size: 24
+			}
+
+			LoadingIndicator {
+				size: 48
+			}
+
+			LoadingIndicator {
+				width:  96
+				height: 48
+			}
+		}
+	}
+}

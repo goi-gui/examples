@@ -1,0 +1,68 @@
+Column {
+	id:             pageImage
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Image"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Draws a decoded bitmap. src names a file in the design's asset container (goi://), a file on the machine, or an http/https URL; either way the element takes part in layout immediately. PNG, JPEG, GIF, WebP and JPEG XL all decode; a GIF, APNG, animated WebP or animated JPEG XL plays on its own. Go can also hand it a bitmap directly with SetImage, which needs no file at all."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	// A file inside the design's container: the assets directory in development,
+	// embedded automatically by goi build.
+	Image {
+		src:    "goi://images/sample2.jpg"
+		fit:    cover
+		width:  240
+		height: 135
+		radius: 12
+	}
+
+	// A file on this machine, relative to the working directory or absolute.
+	Image {
+		src:    "goi://images/sample.jpg"
+		fit:    contain
+		width:  240
+		height: 135
+	}
+
+	Image {
+		src:        "https://picsum.photos/600/400"
+		fit:        cover
+		width:      240
+		height:     135
+		radius:     12
+		background: theme.surfaceContainerHighest
+	}
+
+	Text {
+		text:  "Transport"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Image {
+		src: "goi://images/pulse.gif"
+	}
+}

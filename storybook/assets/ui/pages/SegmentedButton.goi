@@ -1,0 +1,50 @@
+Column {
+	id:             pageSegmentedButton
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "SegmentedButton"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A horizontal set of segments. Contiguous siblings form one group."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	SegmentedButton {
+		label:   "Day"
+		width:   84
+		variant: single
+	}
+
+	SegmentedButton {
+		label:    "Week"
+		width:    84
+		variant:  single
+		selected: true
+	}
+
+	SegmentedButton {
+		label:   "Month"
+		width:   96
+		variant: single
+	}
+}

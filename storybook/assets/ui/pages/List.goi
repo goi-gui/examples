@@ -1,0 +1,45 @@
+Column {
+	id:             pageList
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "List"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A vertical container for ListItems and MenuItems."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	List {
+		spacing: 4
+
+		ListItem {
+			label:       "Inbox"
+			leadingIcon: inbox
+		}
+
+		ListItem {
+			label:       "Drafts"
+			leadingIcon: draft
+		}
+	}
+}

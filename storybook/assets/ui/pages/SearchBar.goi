@@ -1,0 +1,74 @@
+Column {
+	id:             pageSearchBar
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "SearchBar"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A text field shaped as a search input, with a leading search glyph and two optional icon-square slots."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	SearchBar {
+		label:       "Search"
+		placeholder: "Search components"
+		width:       360
+	}
+
+	Text {
+		text:  "Leading and trailing bodies"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	SearchBar {
+		label:       "Search"
+		placeholder: "Search components"
+
+		$leading {
+			IconButton {
+				icon: tune
+			}
+		}
+
+		$trailing {
+			IconButton {
+				icon: close
+			}
+		}
+	}
+
+	Text {
+		text:  "Leading and trailing bodies"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	SearchBar {
+		$trailing {
+			IconButton {
+				icon: close
+			}
+		}
+	}
+}

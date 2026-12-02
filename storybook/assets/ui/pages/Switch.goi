@@ -1,0 +1,77 @@
+Column {
+	id:             pageSwitch
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Switch"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A single on/off control with an optional label and optional glyph in the thumb."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Switch {
+		label:   "Dark mode"
+		checked: true
+	}
+
+	Switch {
+		label:   "Notifications"
+		iconOn:  check
+		iconOff: close
+	}
+
+	Switch {
+		label:   "Theme"
+		iconOn:  dark_mode
+		iconOff: light_mode
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "States"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        24
+			crossAxisAlign: center
+
+			Switch {
+				label: "Off"
+			}
+
+			Switch {
+				label:   "On"
+				checked: true
+			}
+
+			Switch {
+				label:    "Disabled"
+				disabled: true
+			}
+		}
+	}
+}

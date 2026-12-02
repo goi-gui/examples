@@ -1,0 +1,64 @@
+Column {
+	id:             pageAudio
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Audio"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "An audio player. It decodes with ffmpeg and plays through the default output device; with controls: true it draws a compact bar with a play button, a scrubber and the position."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Audio {
+		width:    100%
+		height:   64
+		src:      "goi://images/episode.mp3"
+		controls: true
+		volume:   0.8
+	}
+
+	Text {
+		text:  "Interaction"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Audio {
+		controls: false
+	}
+
+	Button {
+		label:       "Play"
+		leadingIcon: play_arrow
+	}
+
+	Text {
+		text:  "Methods"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Button {
+		onClick: func() {}
+	}
+}

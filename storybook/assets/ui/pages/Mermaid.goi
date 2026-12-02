@@ -1,0 +1,39 @@
+Column {
+	id:             pageMermaid
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Mermaid"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A Mermaid diagram drawn from source. Layout and rasterizing run in Go, so the diagram needs no browser, Node.js or network."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Mermaid {
+		width: 520
+		data:  !"flowchart LR
+		         A[Start] --> B{Ready?}
+		         B -->|yes| C([Ship])
+		         B -->|no| D[Wait]"!
+	}
+}

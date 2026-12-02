@@ -1,0 +1,49 @@
+Column {
+	id:             pageScatterChart
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "ScatterChart"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One dot per value, with no line between them, for showing how a set of points sits against a scale."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	ScatterChart {
+		width:      100%
+		height:     240
+		points:     true
+		categories: ["1", "2", "3", "4", "5"]
+
+		ChartSeries {
+			label:  "A"
+			values: [8, 15, 11, 24, 19]
+		}
+
+		ChartSeries {
+			label:  "B"
+			values: [14, 9, 18, 12, 26]
+			color:  theme.tertiary
+		}
+	}
+}

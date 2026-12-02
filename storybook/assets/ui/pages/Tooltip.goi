@@ -1,0 +1,48 @@
+Column {
+	id:             pageTooltip
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Tooltip"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A short hint shown while the pointer is over what it wraps. A Tooltip is a container: its child is the thing being explained, and the bubble floats above that child without taking room in the layout."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Tooltip {
+		text: "Saves to your library"
+
+		Button {
+			label:       "Save"
+			leadingIcon: save
+		}
+	}
+
+	Tooltip {
+		text: "Ctrl+K opens search"
+
+		Text {
+			text: "Search"
+		}
+	}
+}

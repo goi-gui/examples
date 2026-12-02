@@ -1,0 +1,45 @@
+Column {
+	id:             pageRectangle
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Rectangle"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A plain colored box. It has no component behaviour, so it is the cheapest background, scrim or hit area."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Rectangle {
+		background: theme.primary
+		radius:     8
+		height:     4
+	}
+
+	Rectangle {
+		width:      200
+		height:     100
+		background: theme.surfaceContainerHigh
+		radius:     16
+		shadow:     0 8 24 4 #00000033
+	}
+}

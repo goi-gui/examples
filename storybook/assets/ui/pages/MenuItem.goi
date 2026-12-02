@@ -1,0 +1,76 @@
+Column {
+	id:             pageMenuItem
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "MenuItem"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One row in a menu."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	MenuItem {
+		label:       "Cut"
+		leadingIcon: content_cut
+	}
+
+	MenuItem {
+		label:       "Delete"
+		leadingIcon: delete
+		disabled:    true
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "In a menu"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Menu {
+			width: 220
+
+			MenuItem {
+				label:       "Cut"
+				leadingIcon: content_cut
+			}
+
+			MenuItem {
+				label:       "Copy"
+				leadingIcon: content_copy
+			}
+
+			MenuItem {
+				label:    "Paste"
+				selected: true
+			}
+
+			MenuItem {
+				label:    "Delete"
+				disabled: true
+			}
+		}
+	}
+}

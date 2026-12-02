@@ -1,0 +1,39 @@
+Column {
+	id:             pageGestureDetector
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "GestureDetector"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A hit area that reports gestures, the way Flutter's detector works. It wraps its child, sizes to it, and adds a double tap, a long press, a pan and the pointer's position beside the click every element already has."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	GestureDetector {
+		cursor: grab
+
+		Card {
+			label: "Drag me"
+		}
+	}
+}

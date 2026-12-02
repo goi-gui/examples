@@ -1,0 +1,71 @@
+Column {
+	id:             pageDivider
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Divider"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A one-pixel rule between content."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Divider {}
+
+	Divider {
+		variant: vertical
+	}
+
+	Column {
+		gap: 10
+
+		Text {
+			text:  "Vertical, and a tinted rule"
+			role:  titleSmall
+			color: theme.onSurfaceVariant
+		}
+
+		Row {
+			spacing:        16
+			crossAxisAlign: center
+
+			Text {
+				text: "Above"
+				role: bodyMedium
+			}
+
+			Divider {
+				variant: vertical
+				height:  24
+			}
+
+			Text {
+				text: "Below"
+				role: bodyMedium
+			}
+		}
+
+		Divider {
+			background: theme.tertiary
+		}
+	}
+}

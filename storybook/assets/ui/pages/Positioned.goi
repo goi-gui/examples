@@ -1,0 +1,54 @@
+Column {
+	id:             pagePositioned
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Positioned"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Anchors a child inside a Stack. Only valid as a direct child of Stack."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Stack {
+		height: 200
+
+		Positioned {
+			left: 16
+			top:  16
+
+			Card {
+				label: "Top left"
+				width: 160
+			}
+		}
+
+		Positioned {
+			right:  16
+			bottom: 16
+
+			Chip {
+				label: "Bottom right"
+			}
+		}
+	}
+}

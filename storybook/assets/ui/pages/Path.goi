@@ -1,0 +1,42 @@
+Column {
+	id:             pagePath
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Path"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "An open polyline on a Map, one stroke through its coordinates."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Map {
+		width:  100%
+		height: 360
+		bbox:   [28.5, 40.8, 29.5, 41.4]
+
+		Path {
+			coordinates: [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08]]
+			lineColor:   theme.tertiary
+		}
+	}
+}

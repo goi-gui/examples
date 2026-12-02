@@ -1,0 +1,60 @@
+Column {
+	id:             pagePieChart
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "PieChart"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One wedge per value of the first series, with an optional hole for a donut."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	PieChart {
+		width:       260
+		height:      240
+		innerRadius: 0.55
+		legend:      true
+		values:      true
+		startAngle:  -90
+		categories:  ["Direct", "Search", "Social", "Email"]
+
+		ChartSeries {
+			values: [42, 27, 18, 13]
+		}
+	}
+
+	Text {
+		text:  "Slices"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	PieChart {
+		categories: ["Direct", "Search", "Social", "Email"]
+
+		ChartSeries {
+			values: [42, 27, 18, 13]
+			colors: [theme.primary, theme.tertiary, theme.secondary, #c62828]
+		}
+	}
+}

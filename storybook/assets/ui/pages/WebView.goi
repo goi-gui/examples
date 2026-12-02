@@ -1,0 +1,49 @@
+Column {
+	id:             pageWebView
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "WebView"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A native system web view embedded in the window: **WebKitGTK** on Linux, **WebView2** on Windows and **WKWebView** on macOS. The engine draws the page and handles pointer and keyboard input itself, and Go can load URLs, run JavaScript and receive messages from the page."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	WebView {
+		src:    "https://example.com"
+		width:  720
+		height: 420
+	}
+
+	WebView {
+		src:    "goi://images/sample2.jpg"
+		width:  720
+		height: 420
+	}
+
+	WebView {
+		width:  520
+		height: 320
+		html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+	}
+}

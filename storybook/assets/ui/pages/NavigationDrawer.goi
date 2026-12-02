@@ -1,0 +1,46 @@
+Column {
+	id:             pageNavigationDrawer
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "NavigationDrawer"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A modal drawer that lists the same destinations as the rail and bar."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	NavigationDrawer {
+		label: "Categories"
+
+		NavigationItem {
+			label:       "Home"
+			leadingIcon: home
+			selected:    true
+		}
+
+		NavigationItem {
+			label:       "Search"
+			leadingIcon: search
+		}
+	}
+}

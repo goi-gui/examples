@@ -1,0 +1,45 @@
+Column {
+	id:             pageRow
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Row"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Places children left to right."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Row {
+		spacing:        8
+		crossAxisAlign: center
+
+		Button {
+			label: "Save"
+		}
+
+		Button {
+			label:   "Cancel"
+			variant: text
+		}
+	}
+}

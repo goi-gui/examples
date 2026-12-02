@@ -1,0 +1,42 @@
+Column {
+	id:             pageGaugeChart
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "GaugeChart"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One value as an arc against its range, with the number in the middle: uptime, disk usage, a score out of 100."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	GaugeChart {
+		width:  320
+		height: 260
+		max:    100
+
+		ChartSeries {
+			label:  "Uptime"
+			values: [99.4]
+		}
+	}
+}

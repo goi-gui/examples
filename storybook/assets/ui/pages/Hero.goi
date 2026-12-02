@@ -1,0 +1,43 @@
+Column {
+	id:             pageHero
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Hero"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A shared element that flies from one page to another. Put a Hero around the same thing on both pages and give the two copies the same tag; when the pages switch, the old copy travels from its box to the new copy's box instead of disappearing."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Hero {
+		tag:      "cover"
+		duration: 300ms
+
+		Image {
+			src:    "goi://images/sample.jpg"
+			width:  160
+			height: 100
+			radius: 12
+		}
+	}
+}

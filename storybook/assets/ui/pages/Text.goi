@@ -1,0 +1,95 @@
+Column {
+	id:             pageText
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Text"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "One run of text at a Material 3 type-scale role."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Text {
+		text:  "Body copy"
+		role:  "bodyMedium"
+		wrap:  true
+		width: 320
+	}
+
+	Text {
+		text:   "Headline"
+		role:   "displaySmall"
+		shadow: 0 2 6 theme.onSurfaceVariant
+	}
+
+	Text {
+		text:            "Underlined link"
+		fontStyle:       italic
+		decoration:      underline
+		decorationStyle: wavy
+		decorationColor: theme.primary
+	}
+
+	Text {
+		text:  "Emoji"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Text {
+		text: "Deployed 🚀 in 2 minutes 🎉"
+	}
+
+	Text {
+		text: "Family 👨‍👩‍👧‍👦 · flag 🇯🇵 · thumb 👍🏽"
+	}
+
+	Text {
+		text:  "Properties"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Text {
+		text:     "A title that is too long for one line"
+		width:    180
+		truncate: true
+	}
+
+	Text {
+		text:     "A paragraph that may run long, clamped to two lines"
+		width:    240
+		maxLines: 2
+	}
+
+	Text {
+		text:  "A custom font"
+		role:  titleSmall
+		color: theme.onSurfaceVariant
+	}
+
+	Text {
+		text:       "Example"
+		fontFamily: "Inter"
+	}
+}

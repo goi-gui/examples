@@ -1,0 +1,54 @@
+Column {
+	id:             pageAspectRatio
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "AspectRatio"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "Sizes its box from a ratio: the parent gives the width and the height follows, or the other way round in a row. It is the element for a picture or a video panel that must keep its shape whatever the window does."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Column {
+		width: 320
+
+		AspectRatio {
+			aspectRatio: 1.7777 // 16:9
+			radius:      12
+			background:  theme.surfaceContainerHigh
+		}
+	}
+
+	Row {
+		height: 200
+
+		AspectRatio {
+			aspectRatio: 2
+
+			Image {
+				src: "goi://images/sample2.jpg"
+				fit: cover
+			}
+		}
+	}
+}

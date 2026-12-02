@@ -1,0 +1,95 @@
+Column {
+	id:             pageSlider
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Slider"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A continuous value control with three shapes: a standard slider, one that fills out from a center value, and a range with two handles. It runs horizontally by default and can be turned vertical, with an optional icon at each end."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Slider {
+		value: 0.4
+		min:   0
+		max:   1
+		width: 320
+	}
+
+	Slider {
+		value: 40
+		min:   0
+		max:   100
+		step:  10
+	}
+
+	Slider {
+		variant: centered // fills out from 0.5
+		value:   0.7
+		min:     0
+		max:     1
+	}
+
+	Slider {
+		variant: centered
+		center:  0.25
+		value:   0.7
+		min:     0
+		max:     1
+	}
+
+	Slider {
+		variant: range
+		value:   20
+		end:     70
+		min:     0
+		max:     100
+		step:    5
+	}
+
+	Slider {
+		showTooltip: true // the value while hovered or dragged
+		value:       0.4
+		min:         0
+		max:         1
+	}
+
+	Slider {
+		orientation:  vertical
+		value:        0.6
+		min:          0
+		max:          1
+		leadingIcon:  volume_mute
+		trailingIcon: volume_up
+	}
+
+	Slider {
+		variant:      range
+		value:        20
+		end:          80
+		min:          0
+		max:          100
+		leadingIcon:  brightness_low
+		trailingIcon: brightness_high
+	}
+}

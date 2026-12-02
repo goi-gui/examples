@@ -1,0 +1,57 @@
+Column {
+	id:             pageChip
+	visible:        false
+	scroll:         true
+	gap:            28
+	padding:        32
+	crossAxisAlign: start
+
+	Column {
+		gap: 6
+
+		Text {
+			text: "Chip"
+			role: headlineMedium
+		}
+
+		Text {
+			text:  "A compact, rounded element for filters, inputs, suggestions and tags."
+			role:  bodyMedium
+			color: theme.onSurfaceVariant
+			wrap:  true
+			width: 760
+		}
+	}
+
+	Rectangle {
+		height:     1
+		width:      100%
+		background: theme.outlineVariant
+	}
+
+	Chip {
+		label:       "Assist"
+		leadingIcon: event
+	}
+
+	Chip {
+		label:    "Filter"
+		variant:  filter
+		selected: true
+	}
+
+	Chip {
+		label:   "Input"
+		variant: input
+	}
+
+	Chip {
+		label:   "Suggestion"
+		variant: suggestion
+	}
+
+	Chip {
+		label:        "Tag"
+		trailingIcon: close
+	}
+}
