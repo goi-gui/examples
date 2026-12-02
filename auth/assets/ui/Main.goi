@@ -11,10 +11,9 @@ setup {
 }
 
 Window {
-	title:  "Example Auth"
-	width:  640
-	height: 400
-	theme:  light
+	title:     "Example Auth"
+	theme:     lightFromSeed
+	maximized: true
 
 	Stack {
 		Positioned {

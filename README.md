@@ -5,9 +5,9 @@ Each directory here is its own goi project, with the layout `goi init` writes:
 `assets/`, with the `.goi` files in `assets/ui/`. The Go code finds the nodes it
 needs by id and attaches behaviour; the assets directory and the feature tags
 live in `goi.yaml`. The pictures below are those apps, captured in the light
-scheme and in the dark scheme, at the size the app opens with. Shopping is shown
-and auth are shown as clips so their colour seeds, theme changes and screen
-transitions are visible.
+scheme and in the dark scheme, at the size the app opens with. Shopping and auth
+are shown as clips so their colour seeds, theme changes and screen transitions
+are visible.
 
 Install the CLI once, then run an example from its own directory:
 

@@ -10,6 +10,9 @@ web:
 		cp index.html dist/js-wasm/ && \
 		echo "serve it with: python3 -m http.server -d web/dist/js-wasm"
 
+auth:
+	cd auth && $(GOI) run
+
 search:
 	cd search && $(GOI) run
 
@@ -24,9 +27,6 @@ popover:
 
 hero:
 	cd hero && $(GOI) run
-
-auth:
-	cd auth && $(GOI) run
 
 gallery:
 	cd gallery && $(GOI) run
