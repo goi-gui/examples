@@ -6,7 +6,8 @@ Each directory here is its own goi project, with the layout `goi init` writes:
 needs by id and attaches behaviour; the assets directory and the feature tags
 live in `goi.yaml`. The pictures below are those apps, captured in the light
 scheme and in the dark scheme, at the size the app opens with. Shopping is shown
-as a clip so its colour seeds and theme changes are visible.
+and auth are shown as clips so their colour seeds, theme changes and screen
+transitions are visible.
 
 Install the CLI once, then run an example from its own directory:
 
@@ -246,6 +247,14 @@ toolbar loads a URL, walks the history, runs JavaScript and reloads. Needs the
 | ![webview in the light scheme](images/webview-light.png) | ![webview in the dark scheme](images/webview-dark.png) |
 
 ## Whole apps
+
+### auth
+
+Login and register screens that slide over each other, every string read from
+three translation catalogs with `t(...)`. One seed colour builds the scheme with
+`NewThemeFromSeed`, and the language selector switches the catalog from Go.
+
+![auth: login and register screens, a language selector and the slide between them](images/auth.gif)
 
 ### charts
 
