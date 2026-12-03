@@ -108,6 +108,46 @@ Column {
 			animated: false
 		}
 
+		// The two animations side by side: a band sweeping across the block, or
+		// the whole block breathing towards the surface behind it.
+		Row {
+			spacing:        16
+			crossAxisAlign: start
+
+			Column {
+				spacing: 6
+
+				Text {
+					text:  "shimmer"
+					role:  "labelMedium"
+					color: theme.onSurfaceVariant
+				}
+
+				Skeleton {
+					width:  200
+					height: 96
+					radius: 16
+				}
+			}
+
+			Column {
+				spacing: 6
+
+				Text {
+					text:  "pulse"
+					role:  "labelMedium"
+					color: theme.onSurfaceVariant
+				}
+
+				Skeleton {
+					variant: pulse
+					width:   200
+					height:  96
+					radius:  16
+				}
+			}
+		}
+
 		Skeleton {
 			width:     200
 			height:    96
