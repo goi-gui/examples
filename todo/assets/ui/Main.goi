@@ -1,0 +1,59 @@
+import "goi://components/TodoItem.goi"
+
+Window {
+	title:  "Hello"
+	width:  640
+	height: 400
+	theme:  app.systemMode
+
+	Column {
+		width:  100%
+		height: 100%
+
+		Row {
+			padding:        20
+			crossAxisAlign: center
+			mainAxisAlign:  spaceBetween
+
+			Text {
+				text: "Todo"
+				role: titleLarge
+			}
+
+			Row {
+				IconButton {
+					icon:    shuffle
+					onClick: store.Todo.shuffle
+				}
+
+				IconButton {
+					icon:    add
+					onClick: store.Todo.add
+				}
+			}
+		}
+
+		Column {
+			flex: 1
+			gap:  10
+
+			for i, todo := range store.Todo.list {
+				TodoItem {
+					key:        todo.ID
+					todo:       todo
+					in:         fly {
+						y: 100
+						duration: 200ms
+					}
+					out:        fade {
+						duration: 200ms
+					}
+					flip:       100ms
+					background: conditional {
+						i % 2 == 0: theme.surfaceContainer
+					}
+				}
+			}
+		}
+	}
+}

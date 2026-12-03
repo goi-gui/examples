@@ -103,6 +103,9 @@ chat:
 shopping:
 	cd shopping && $(GOI) run
 
+todo:
+	cd todo && $(GOI) run
+
 # goi setup installs the formatter next to the CLI.
 FMT ?= goifmt
 
@@ -112,4 +115,4 @@ fmt:
 fmt-list:
 	$(FMT) -l .
 
-.PHONY: auth storybook search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero
+.PHONY: todo auth storybook search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero

@@ -1,0 +1,15 @@
+store Todo {
+	list    []Todo
+	add     func()
+	edit    func(id int, text string)
+	toggle  func(id int)
+	delete  func(id int)
+	shuffle func()
+}
+
+type Todo struct {
+	ID   int
+	Text string
+	Done bool
+}
+

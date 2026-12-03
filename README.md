@@ -5,9 +5,8 @@ Each directory here is its own goi project, with the layout `goi init` writes:
 `assets/`, with the `.goi` files in `assets/ui/`. The Go code finds the nodes it
 needs by id and attaches behaviour; the assets directory and the feature tags
 live in `goi.yaml`. The pictures below are those apps, captured in the light
-scheme and in the dark scheme, at the size the app opens with. Shopping and auth
-are shown as clips so their colour seeds, theme changes and screen transitions
-are visible.
+scheme and in the dark scheme, at the size the app opens with. Shopping, auth and
+todo are shown as clips so their motion is visible.
 
 Install the CLI once, then run an example from its own directory:
 
@@ -338,6 +337,17 @@ a `Flex` that turns from a row into a column, and a scroll column.
 | Desktop, 1000 × 1000 | Phone, 500 × 1000 |
 | --- | --- |
 | ![shopping on a desktop, dark then light](images/shopping-desktop.gif) | ![shopping on a phone, dark then light](images/shopping-mobile.gif) |
+
+### todo
+
+A todo list built around a keyed `for` loop: every row is a fragment with its
+own setup state, props and conditionals, so opening or editing one row leaves
+the others alone. A row is clicked to edit its title in place, the checkbox
+toggles it, and the delete action flies the row out with the `flip` timing. The
+list itself lives in Go and reaches the design through the store, so a data
+write only builds the rows that are new.
+
+![todo: adding a row, editing a title in place, toggling one and deleting another](images/todo.gif)
 
 ## In the browser
 

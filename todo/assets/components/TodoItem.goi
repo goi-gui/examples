@@ -1,0 +1,73 @@
+props {
+	todo Todo
+}
+
+setup {
+	var editMode = false || props.todo.Text == ""
+}
+
+Row {
+	paddingX:       20
+	gap:            10
+	crossAxisAlign: center
+
+	Checkbox {
+		checked:  props.todo.Done
+		onToggle: func(value bool) {
+			store.Todo.toggle(props.todo.ID)
+		}
+	}
+
+	if editMode {
+		TextField {
+			flex:           1
+			text:           props.todo.Text
+			placeholder:    "empty"
+			autoFocus:      true
+			onClickOutside: func() {
+				editMode = false
+			}
+			onEdit:         func(value string) {
+				store.Todo.edit(props.todo.ID, value)
+			}
+			onSubmit:       func(value string) {
+				editMode = false
+			}
+		}
+	} else {
+		Row {
+			height:         56
+			flex:           1
+			paddingX:       16
+			crossAxisAlign: center
+			onClick:        func() {
+				editMode = true
+			}
+
+			if props.todo.Text == "" {
+				Text {
+					flex:     1
+					text:     "empty"
+					fontSize: 16
+					truncate: true
+					opacity:  0.7
+				}
+			} else {
+				Text {
+					flex:       1
+					text:       props.todo.Text
+					fontSize:   16
+					truncate:   true
+					decoration: props.todo.Done ? "line-through" : none
+				}
+			}
+		}
+	}
+
+	IconButton {
+		icon:    delete
+		onClick: func() {
+			store.Todo.delete(props.todo.ID)
+		}
+	}
+}
