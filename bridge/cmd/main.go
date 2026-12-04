@@ -2,7 +2,7 @@
 // fragment receiving one of those values and one of those handlers as props.
 //
 // The .goi files declare the handlers and which event calls each one; this file
-// supplies the bodies with ui.SetHandler and appends every event to the log.
+// supplies the bodies with Store.SetHandler and appends every event to the log.
 // Run with: make bridge (or cd bridge && goi run)
 package main
 

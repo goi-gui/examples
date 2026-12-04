@@ -1,7 +1,7 @@
 // Command datalist shows a list a design draws from data the app holds.
 //
 // The design declares its values and handlers in a `store` block; Go fills the
-// values with ui.SetData and the handlers with ui.SetHandler.
+// values with Store.SetData and the handlers with Store.SetHandler.
 // Run with: make datalist (or cd datalist && goi run)
 package main
 

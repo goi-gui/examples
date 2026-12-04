@@ -59,7 +59,7 @@ type galleryRow struct {
 	Supporting string `goi:"supporting"`
 }
 
-// person is one row of the Table page, filled with ui.SetData.
+// person is one row of the Table page, filled through the Table store.
 type person struct {
 	Name string `goi:"name"`
 	Role string `goi:"role"`

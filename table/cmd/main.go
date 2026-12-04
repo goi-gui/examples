@@ -1,7 +1,7 @@
 // Table: a sortable data table the app fills from Go.
 //
-// The `store` block declares the rows and the handlers. Go sets the rows with
-// ui.SetData; the `for` loop builds one TableRow per person. Clicking a sortable
+// The `store` block declares the rows and the handlers. Go sets the rows
+// through the Table store; the `for` loop builds one TableRow per person. Clicking a sortable
 // header sorts, clicking a row selects it, and Go can sort or select too.
 //
 // Run with: make table (or cd table && goi run)
