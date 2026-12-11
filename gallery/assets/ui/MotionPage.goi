@@ -1,3 +1,17 @@
+store Motion {
+	left      []dragCard
+	right     []dragCard
+	moveLeft  func(from int, to int)
+	moveRight func(from int, to int)
+	dropLeft  func(data string, index int)
+	dropRight func(data string, index int)
+}
+
+type dragCard struct {
+	id    int
+	label string
+}
+
 Column {
 	id:             pageMotion
 	visible:        false
@@ -335,6 +349,123 @@ Column {
 			label:       "Fly"
 			leadingIcon: open_in_full
 			variant:     tonal
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Drag and drop"
+			role: "titleMedium"
+		}
+
+		Text {
+			text:  "Drag a card by its handle, or drop it on the other list. The source keeps its slot while a ghost follows the pointer."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 460
+			}
+		}
+
+		Row {
+			gap: 12
+
+			Flex {
+				direction:  column
+				width:      220
+				height:     220
+				padding:    8
+				gap:        6
+				background: theme.surfaceContainerLow
+				radius:     12
+				onMove:     store.Motion.moveLeft
+				onDrop:     store.Motion.dropLeft
+
+				for _, card := range store.Motion.left {
+					Draggable {
+						key:    card.id
+						data:   formatf("%d", card.id)
+						flip:   120ms
+						width:  100%
+						height: 44
+
+						Row {
+							padding:        8
+							gap:            8
+							crossAxisAlign: center
+							background:     theme.surface
+							radius:         8
+
+							GestureDetector {
+								dragHandle: true
+								width:      24
+								height:     24
+								cursor:     grab
+
+								Icon {
+									icon:  drag_indicator
+									color: theme.onSurfaceVariant
+								}
+							}
+
+							Text {
+								text: card.label
+								role: titleSmall
+							}
+						}
+					}
+				}
+			}
+
+			Flex {
+				direction:  column
+				width:      220
+				height:     220
+				padding:    8
+				gap:        6
+				background: theme.surfaceContainerLow
+				radius:     12
+				onMove:     store.Motion.moveRight
+				onDrop:     store.Motion.dropRight
+
+				for _, card := range store.Motion.right {
+					Draggable {
+						key:    card.id
+						data:   formatf("%d", card.id)
+						flip:   120ms
+						width:  100%
+						height: 44
+
+						Row {
+							padding:        8
+							gap:            8
+							crossAxisAlign: center
+							background:     theme.surface
+							radius:         8
+
+							GestureDetector {
+								dragHandle: true
+								width:      24
+								height:     24
+								cursor:     grab
+
+								Icon {
+									icon:  drag_indicator
+									color: theme.onSurfaceVariant
+								}
+							}
+
+							Text {
+								text: card.label
+								role: titleSmall
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

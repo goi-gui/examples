@@ -12,6 +12,7 @@ import (
 	"image"
 	"image/color"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -67,6 +68,19 @@ type person struct {
 	Age  int    `goi:"age"`
 }
 
+// dragCard is one card of the Motion page's drag and drop demo.
+type dragCard struct {
+	ID    int    `goi:"id"`
+	Label string `goi:"label"`
+}
+
+var dragLeft = []dragCard{
+	{ID: 1, Label: "Design"},
+	{ID: 2, Label: "Build"},
+	{ID: 3, Label: "Ship"},
+}
+var dragRight = []dragCard{{ID: 4, Label: "Review"}}
+
 // people lives outside Bind: Bind runs again after a hot reload, so the rows are
 // app state and Bind only re-applies them.
 var people = []person{
@@ -80,6 +94,47 @@ var people = []person{
 	{Name: "Barbara", Role: "Language designer", Team: "Research", Age: 47},
 	{Name: "Ken", Role: "Systems programmer", Team: "Core", Age: 52},
 	{Name: "Radia", Role: "Network engineer", Team: "Product", Age: 33},
+}
+
+func moveDragCards(items []dragCard, from, to int) []dragCard {
+	if from == to || from < 0 || from >= len(items) {
+		return items
+	}
+	if to < 0 {
+		to = 0
+	}
+	if to > len(items)-1 {
+		to = len(items) - 1
+	}
+	card := items[from]
+	items = append(items[:from], items[from+1:]...)
+	items = append(items, dragCard{})
+	copy(items[to+1:], items[to:])
+	items[to] = card
+	return items
+}
+
+func insertDragCard(items []dragCard, card dragCard, index int) []dragCard {
+	if index < 0 || index > len(items) {
+		index = len(items)
+	}
+	items = append(items, dragCard{})
+	copy(items[index+1:], items[index:])
+	items[index] = card
+	return items
+}
+
+func removeDragCard(id int) (dragCard, bool) {
+	for _, list := range []*[]dragCard{&dragLeft, &dragRight} {
+		for i, card := range *list {
+			if card.ID != id {
+				continue
+			}
+			*list = append((*list)[:i], (*list)[i+1:]...)
+			return card, true
+		}
+	}
+	return dragCard{}, false
 }
 
 func main() {
@@ -312,6 +367,52 @@ func main() {
 		// design take one number from Go and keep the rest in the file.
 		w.Store("Charts").SetData("uptime", 99.4)
 		w.Store("Charts").SetData("direct", 42.0)
+
+		// The Motion page's drag and drop demo: the two lists are Go state, and
+		// the handlers move the cards before rebuilding the rows.
+		motion := w.Store("Motion")
+		pushDrag := func() {
+			motion.SetData("left", dragLeft)
+			motion.SetData("right", dragRight)
+		}
+		pushDrag()
+		if err := motion.SetHandler("moveLeft", func(from, to int) {
+			dragLeft = moveDragCards(dragLeft, from, to)
+			pushDrag()
+		}); err != nil {
+			return err
+		}
+		if err := motion.SetHandler("moveRight", func(from, to int) {
+			dragRight = moveDragCards(dragRight, from, to)
+			pushDrag()
+		}); err != nil {
+			return err
+		}
+		dropDrag := func(right bool) func(data string, index int) {
+			return func(data string, index int) {
+				id, err := strconv.Atoi(data)
+				if err != nil {
+					return
+				}
+				card, ok := removeDragCard(id)
+				if !ok {
+					return
+				}
+				if right {
+					dragRight = insertDragCard(dragRight, card, index)
+				} else {
+					dragLeft = insertDragCard(dragLeft, card, index)
+				}
+				pushDrag()
+			}
+		}
+		if err := motion.SetHandler("dropLeft", dropDrag(false)); err != nil {
+			return err
+		}
+		if err := motion.SetHandler("dropRight", dropDrag(true)); err != nil {
+			return err
+		}
+
 		w.SetCustomColor("accent", 0xC62828FF)
 		if table, err := w.ByID[*ui.Table]("tablePeople"); err == nil {
 			showSorted := func(key string, ascending bool, cleared bool) {
