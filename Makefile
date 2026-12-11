@@ -106,6 +106,9 @@ shopping:
 todo:
 	cd todo && $(GOI) run
 
+kanban:
+	cd kanban && $(GOI) run
+
 # goi setup installs the formatter next to the CLI.
 FMT ?= goifmt
 
@@ -115,4 +118,4 @@ fmt:
 fmt-list:
 	$(FMT) -l .
 
-.PHONY: todo webview auth storybook search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero
+.PHONY: todo kanban webview auth storybook search spike counter popover gallery hello scroll composition theme seed titlebar datalist bridge svg terminal window format fmt fmt-list i18n cursor table league charts media web markdown map tv chat shopping hero

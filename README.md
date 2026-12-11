@@ -349,6 +349,18 @@ write only builds the rows that are new.
 
 ![todo: adding a row, editing a title in place, toggling one and deleting another](images/todo.gif)
 
+### kanban
+
+A board app: four columns, cards dragged by their handle to reorder or to move
+between columns, auto-scroll when a card is held near the top or bottom edge,
+file drop onto a card for attachments, and a popup that adds or edits a card's
+title, description and priority. The board is one `store` in the design, so
+moving a card writes a store handler and Go recarries the rows.
+
+| Light | Dark |
+| --- | --- |
+| ![kanban in the light scheme](images/kanban-light.png) | ![kanban in the dark scheme](images/kanban-dark.png) |
+
 ## In the browser
 
 `web` is the counter design compiled to WebAssembly: the same `.goi` file, tree,

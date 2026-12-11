@@ -1,0 +1,145 @@
+props {
+	id          int
+	title       string
+	desc        string
+	tag         string
+	priority    string
+	attachments int
+}
+
+Draggable {
+	data:  formatf("%d", props.id)
+	flip:  160ms
+	width: 100%
+
+	DropTarget {
+		accepts:    files
+		onDropFile: func(path string, index int) {
+			store.Board.attach(props.id, path)
+		}
+
+		Column {
+			width:           100%
+			padding:         12
+			gap:             7
+			background:      theme.surface
+			radius:          12
+			borderThickness: 1
+			borderColor:     theme.surfaceContainerHighest
+
+			Row {
+				mainAxisAlign:  spaceBetween
+				crossAxisAlign: center
+
+				Text {
+					text:  props.tag
+					role:  labelSmall
+					color: theme.onSurfaceVariant
+				}
+
+				GestureDetector {
+					dragHandle: true
+					width:      26
+					height:     28
+					cursor:     grab
+
+					Icon {
+						icon:  drag_indicator
+						color: theme.onSurfaceVariant
+					}
+				}
+			}
+
+			Text {
+				text: props.title
+				role: titleSmall
+				wrap: true
+			}
+
+			Text {
+				text:     props.desc
+				role:     bodySmall
+				color:    theme.onSurfaceVariant
+				wrap:     true
+				maxLines: 2
+				truncate: true
+			}
+
+			Row {
+				mainAxisAlign:  spaceBetween
+				crossAxisAlign: center
+
+				if props.priority == "High" {
+					Chip {
+						label:      "High"
+						background: theme.errorContainer
+						labelColor: theme.onErrorContainer
+					}
+				} else if props.priority == "Medium" {
+					Chip {
+						label:      "Medium"
+						background: theme.tertiaryContainer
+						labelColor: theme.onTertiaryContainer
+					}
+				} else {
+					Chip {
+						label:      "Low"
+						background: theme.primaryContainer
+						labelColor: theme.onPrimaryContainer
+					}
+				}
+
+				if props.attachments > 0 {
+					Row {
+						gap:            4
+						crossAxisAlign: center
+
+						Icon {
+							icon:  attach_file
+							size:  14
+							color: theme.onSurfaceVariant
+						}
+
+						Text {
+							text:  formatf("%d", props.attachments)
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+					}
+				}
+			}
+
+			Row {
+				mainAxisAlign:  spaceBetween
+				crossAxisAlign: center
+
+				Text {
+					text:  formatf("#%d", props.id)
+					role:  labelSmall
+					color: theme.outline
+				}
+
+				Row {
+					gap:            2
+					crossAxisAlign: center
+
+					IconButton {
+						icon:     edit
+						iconSize: 18
+						onClick:  func() {
+							store.Board.openEdit(props.id)
+						}
+					}
+
+					IconButton {
+						icon:     delete
+						iconSize: 18
+						onClick:  func() {
+							store.Board.remove(props.id)
+						}
+					}
+				}
+			}
+		}
+	}
+}

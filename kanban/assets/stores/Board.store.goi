@@ -1,0 +1,47 @@
+store Board {
+	backlog []Task
+	ready   []Task
+	doing   []Task
+	done    []Task
+
+	last string
+
+	editorOpen     bool
+	editorHeading  string
+	draftTitle     string
+	draftDesc      string
+	draftTag       string
+	draftPriority  string
+
+	openAdd     func(column string)
+	openEdit    func(id int)
+	saveEditor  func()
+	closeEditor func()
+	setTitle    func(value string)
+	setDesc     func(value string)
+	setTag      func(value string)
+	setPriority func(value string)
+
+	remove func(id int)
+	attach func(id int, path string)
+	reset  func()
+
+	moveBacklog func(from int, to int)
+	moveReady   func(from int, to int)
+	moveDoing   func(from int, to int)
+	moveDone    func(from int, to int)
+
+	dropBacklog func(data string, index int)
+	dropReady   func(data string, index int)
+	dropDoing   func(data string, index int)
+	dropDone    func(data string, index int)
+}
+
+type Task struct {
+	id          int
+	title       string
+	desc        string
+	tag         string
+	priority    string
+	attachments int
+}

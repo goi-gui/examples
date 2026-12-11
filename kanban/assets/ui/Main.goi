@@ -1,0 +1,375 @@
+import TaskCard "../components/KanbanCard.goi"
+
+Window {
+	title:  "Kanban"
+	width:  1280
+	height: 860
+	theme:  app.systemMode
+
+	Stack {
+		width:          100%
+		height:         100%
+		crossAxisAlign: center
+		mainAxisAlign:  center
+
+		Column {
+			padding: 20
+			gap:     14
+
+			Row {
+				mainAxisAlign:  spaceBetween
+				crossAxisAlign: center
+
+				Column {
+					gap: 2
+
+					Text {
+						text: "Kanban"
+						role: titleLarge
+					}
+
+					Text {
+						text:  "Drag a card by its handle, or drop it on another column. Files can be dropped on a card as attachments."
+						role:  bodySmall
+						color: theme.onSurfaceVariant
+					}
+				}
+
+				Row {
+					gap:            10
+					crossAxisAlign: center
+
+					Text {
+						text:  store.Board.last
+						role:  labelMedium
+						color: theme.onSurfaceVariant
+					}
+
+					Button {
+						label:   "Reset"
+						variant: tonal
+						onClick: store.Board.reset
+					}
+				}
+			}
+
+			Row {
+				flex:           1
+				gap:            12
+				crossAxisAlign: stretch
+
+				Flex {
+					width:      300
+					height:     100%
+					direction:  column
+					gap:        8
+					padding:    10
+					background: theme.surfaceContainerLow
+					radius:     16
+					onMove:     store.Board.moveBacklog
+					onDrop:     store.Board.dropBacklog
+
+					Row {
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Row {
+							gap:            6
+							crossAxisAlign: center
+
+							Text {
+								text: "Backlog"
+								role: titleMedium
+							}
+
+							Text {
+								text:  formatf("%d", len(store.Board.backlog))
+								role:  labelMedium
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:    add
+							onClick: func() {
+								store.Board.openAdd("backlog")
+							}
+						}
+					}
+
+					for _, card := range store.Board.backlog {
+						TaskCard {
+							key:         card.id
+							id:          card.id
+							title:       card.title
+							desc:        card.desc
+							tag:         card.tag
+							priority:    card.priority
+							attachments: card.attachments
+						}
+					}
+				}
+
+				Flex {
+					width:      300
+					height:     100%
+					direction:  column
+					gap:        8
+					padding:    10
+					background: theme.surfaceContainerLow
+					radius:     16
+					onMove:     store.Board.moveReady
+					onDrop:     store.Board.dropReady
+
+					Row {
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Row {
+							gap:            6
+							crossAxisAlign: center
+
+							Text {
+								text: "Ready"
+								role: titleMedium
+							}
+
+							Text {
+								text:  formatf("%d", len(store.Board.ready))
+								role:  labelMedium
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:    add
+							onClick: func() {
+								store.Board.openAdd("ready")
+							}
+						}
+					}
+
+					for _, card := range store.Board.ready {
+						TaskCard {
+							key:         card.id
+							id:          card.id
+							title:       card.title
+							desc:        card.desc
+							tag:         card.tag
+							priority:    card.priority
+							attachments: card.attachments
+						}
+					}
+				}
+
+				Flex {
+					width:      300
+					height:     100%
+					direction:  column
+					gap:        8
+					padding:    10
+					background: theme.surfaceContainerLow
+					radius:     16
+					onMove:     store.Board.moveDoing
+					onDrop:     store.Board.dropDoing
+
+					Row {
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Row {
+							gap:            6
+							crossAxisAlign: center
+
+							Text {
+								text: "Doing"
+								role: titleMedium
+							}
+
+							Text {
+								text:  formatf("%d", len(store.Board.doing))
+								role:  labelMedium
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:    add
+							onClick: func() {
+								store.Board.openAdd("doing")
+							}
+						}
+					}
+
+					for _, card := range store.Board.doing {
+						TaskCard {
+							key:         card.id
+							id:          card.id
+							title:       card.title
+							desc:        card.desc
+							tag:         card.tag
+							priority:    card.priority
+							attachments: card.attachments
+						}
+					}
+				}
+
+				Flex {
+					width:      300
+					height:     100%
+					direction:  column
+					gap:        8
+					padding:    10
+					background: theme.surfaceContainerLow
+					radius:     16
+					onMove:     store.Board.moveDone
+					onDrop:     store.Board.dropDone
+
+					Row {
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Row {
+							gap:            6
+							crossAxisAlign: center
+
+							Text {
+								text: "Done"
+								role: titleMedium
+							}
+
+							Text {
+								text:  formatf("%d", len(store.Board.done))
+								role:  labelMedium
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:    add
+							onClick: func() {
+								store.Board.openAdd("done")
+							}
+						}
+					}
+
+					for _, card := range store.Board.done {
+						TaskCard {
+							key:         card.id
+							id:          card.id
+							title:       card.title
+							desc:        card.desc
+							tag:         card.tag
+							priority:    card.priority
+							attachments: card.attachments
+						}
+					}
+				}
+			}
+		}
+
+		Rectangle {
+			visible:    store.Board.editorOpen
+			width:      100%
+			height:     100%
+			background: #00000088
+			onClick:    store.Board.closeEditor
+		}
+
+		Column {
+			visible:         store.Board.editorOpen
+			width:           540
+			height:          440
+			padding:         20
+			gap:             12
+			background:      theme.surface
+			radius:          20
+			borderThickness: 1
+			borderColor:     theme.outlineVariant
+
+			Text {
+				text: store.Board.editorHeading
+				role: titleLarge
+			}
+
+			TextField {
+				id:     editorTitle
+				width:  100%
+				label:  "Title"
+				text:   store.Board.draftTitle
+				onEdit: store.Board.setTitle
+			}
+
+			TextArea {
+				id:     editorDesc
+				width:  100%
+				height: 96
+				label:  "Description"
+				text:   store.Board.draftDesc
+				onEdit: store.Board.setDesc
+			}
+
+			TextField {
+				id:     editorTag
+				width:  100%
+				label:  "Tag"
+				text:   store.Board.draftTag
+				onEdit: store.Board.setTag
+			}
+
+			Column {
+				gap: 6
+
+				Text {
+					text:  "Priority"
+					role:  labelMedium
+					color: theme.onSurfaceVariant
+				}
+
+				Row {
+					gap: 8
+
+					Chip {
+						label:    "High"
+						selected: store.Board.draftPriority == "High"
+						onClick:  func() {
+							store.Board.setPriority("High")
+						}
+					}
+
+					Chip {
+						label:    "Medium"
+						selected: store.Board.draftPriority == "Medium"
+						onClick:  func() {
+							store.Board.setPriority("Medium")
+						}
+					}
+
+					Chip {
+						label:    "Low"
+						selected: store.Board.draftPriority == "Low"
+						onClick:  func() {
+							store.Board.setPriority("Low")
+						}
+					}
+				}
+			}
+
+			Row {
+				mainAxisAlign: end
+				gap:           8
+
+				Button {
+					label:   "Cancel"
+					variant: tonal
+					onClick: store.Board.closeEditor
+				}
+
+				Button {
+					label:   "Save"
+					onClick: store.Board.saveEditor
+				}
+			}
+		}
+	}
+}
