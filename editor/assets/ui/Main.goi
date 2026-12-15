@@ -1,0 +1,382 @@
+store Editor {
+	project            string
+	fileName           string
+	language           string
+	status             string
+	selected           string
+	dirty              bool
+	files              []File
+	onOpenFolder       func()
+	onSave             func()
+	onPalette          func()
+	onRow              func(path string, dir bool)
+	onFolderSubmit     func()
+	onFolderSubmitPath func(path string)
+	onFolderCancel     func()
+}
+
+type File struct {
+	name     string
+	path     string
+	icon     string
+	depth    int
+	dir      bool
+	expanded bool
+}
+
+Window {
+	title:      "goi studio"
+	width:      1240
+	height:     800
+	theme:      light
+	background: theme.surface
+
+	Stack {
+		width:  100%
+		height: 100%
+
+		Column {
+			width:  100%
+			height: 100%
+
+			// ---- title bar
+			Row {
+				width:          100%
+				height:         38
+				paddingX:       10
+				crossAxisAlign: center
+				mainAxisAlign:  spaceBetween
+				background:     theme.surfaceContainerHigh
+
+				Row {
+					gap:            9
+					crossAxisAlign: center
+
+					Text {
+						text:  "goi studio"
+						role:  labelLarge
+						color: theme.onSurface
+					}
+
+					Rectangle {
+						width:      1
+						height:     18
+						background: theme.outlineVariant
+					}
+
+					Text {
+						text:  store.Editor.project
+						role:  labelMedium
+						color: theme.onSurfaceVariant
+					}
+				}
+
+				IconButton {
+					icon:       search
+					variant:    standard
+					width:      30
+					height:     30
+					radius:     8
+					iconSize:   17
+					iconColor:  theme.onSurface
+					background: "#00000000"
+					onClick:    store.Editor.onPalette
+				}
+			}
+
+			// ---- explorer, editor and terminal
+			SplitView {
+				flex:        1
+				width:       100%
+				ratio:       0.22
+				divider:     4
+				min:         180
+				orientation: horizontal
+
+				Column {
+					width:      100%
+					height:     100%
+					background: theme.surfaceContainerLow
+
+					Row {
+						width:          100%
+						height:         36
+						paddingLeft:    12
+						paddingRight:   5
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Text {
+							text:  "EXPLORER"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						IconButton {
+							icon:       folder_open
+							variant:    standard
+							width:      28
+							height:     28
+							radius:     7
+							iconSize:   17
+							iconColor:  theme.onSurface
+							background: "#00000000"
+							onClick:    store.Editor.onOpenFolder
+						}
+					}
+
+					List {
+						flex:    1
+						width:   100%
+						padding: 4
+						spacing: 0
+
+						for _, file := range store.Editor.files {
+							ListItem {
+								height:      28
+								paddingLeft: 8 + file.depth * 14
+								label:       file.name
+								leadingIcon: file.icon
+								selected:    file.path == store.Editor.selected
+								onClick:     func() {
+									store.Editor.onRow(file.path, file.dir)
+								}
+							}
+						}
+					}
+
+					Text {
+						visible: false
+						text:    "Open a folder to start."
+						role:    bodySmall
+						color:   "#A8A8A8"
+						padding: 12
+					}
+				}
+
+				SplitView {
+					width:       100%
+					height:      100%
+					ratio:       0.7
+					divider:     4
+					min:         80
+					orientation: vertical
+
+					Column {
+						width:      100%
+						height:     100%
+						background: theme.surface
+
+						Row {
+							width:          100%
+							height:         34
+							paddingLeft:    12
+							paddingRight:   6
+							crossAxisAlign: center
+							mainAxisAlign:  spaceBetween
+							background:     theme.surfaceContainer
+
+							Row {
+								minWidth:       1
+								height:         24
+								gap:            8
+								crossAxisAlign: center
+
+								Text {
+									text:  store.Editor.fileName
+									role:  labelMedium
+									color: theme.onSurface
+								}
+
+								Text {
+									visible: store.Editor.dirty
+									text:    "●"
+									role:    labelSmall
+									color:   "#E9A84C"
+								}
+							}
+
+							Row {
+								gap:            7
+								crossAxisAlign: center
+
+								Text {
+									text:  store.Editor.language
+									role:  labelSmall
+									color: theme.onSurfaceVariant
+								}
+
+								IconButton {
+									icon:       save
+									variant:    standard
+									width:      27
+									height:     27
+									radius:     6
+									iconSize:   16
+									iconColor:  theme.onSurface
+									background: "#00000000"
+									onClick:    store.Editor.onSave
+								}
+							}
+						}
+
+						Code {
+							id:         editor
+							flex:       1
+							width:      100%
+							text:       ""
+							language:   goi
+							editable:   false
+							showCopy:   false
+							padding:    14
+							background: theme.surface
+						}
+					}
+
+					Column {
+						width:      100%
+						height:     100%
+						background: "#181818"
+
+						Row {
+							width:          100%
+							height:         28
+							paddingLeft:    10
+							paddingRight:   6
+							crossAxisAlign: center
+							mainAxisAlign:  spaceBetween
+							background:     theme.surfaceContainer
+
+							Text {
+								text:  "TERMINAL"
+								role:  labelSmall
+								color: theme.onSurfaceVariant
+							}
+
+							Text {
+								text:  "shell"
+								role:  labelSmall
+								color: theme.outline
+							}
+						}
+
+						Terminal {
+							id:         term
+							flex:       1
+							width:      100%
+							fontSize:   13
+							scrollback: 4000
+							padding:    10
+							background: "#181818"
+							foreground: "#D4D4D4"
+						}
+					}
+				}
+			}
+
+			Row {
+				width:          100%
+				height:         24
+				paddingX:       10
+				crossAxisAlign: center
+				mainAxisAlign:  spaceBetween
+				background:     theme.primary
+
+				Text {
+					text:     store.Editor.status
+					role:     labelSmall
+					color:    theme.onPrimary
+					truncate: true
+				}
+
+				Row {
+					gap: 14
+
+					Text {
+						text:  store.Editor.project
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  "Go"
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  "UTF-8"
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+				}
+			}
+		}
+
+		// ---- in-app fallback for machines without a native folder dialog
+		Stack {
+			id:      folderDialog
+			visible: false
+			width:   100%
+			height:  100%
+			zIndex:  15
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Dialog {
+					label:      "Open Folder"
+					supporting: "Enter the path to a project folder."
+					width:      520
+
+					Column {
+						padding: 16
+						gap:     14
+
+						TextField {
+							id:        folderPath
+							label:     "Folder path"
+							width:     100%
+							autoFocus: true
+							onSubmit:  store.Editor.onFolderSubmitPath
+						}
+
+						Row {
+							width:          100%
+							mainAxisAlign:  end
+							crossAxisAlign: center
+							gap:            8
+
+							Button {
+								label:   "Cancel"
+								variant: text
+								onClick: store.Editor.onFolderCancel
+							}
+
+							Button {
+								label:   "Open"
+								variant: filled
+								onClick: store.Editor.onFolderSubmit
+							}
+						}
+					}
+				}
+			}
+		}
+
+		CommandPalette {
+			id:          palette
+			placeholder: "Type a command…"
+			zIndex:      30
+		}
+	}
+}

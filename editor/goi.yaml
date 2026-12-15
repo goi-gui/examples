@@ -1,0 +1,10 @@
+name: editor
+id: com.example.editor
+
+# A pty has one reader, so the watcher stays off there; a reload cannot open
+# a second shell on the terminal.
+runFlags: [all, nohotreload]
+buildFlags: [auto, nohotreload]
+
+assets: assets
+entrypoint: cmd
