@@ -2,7 +2,7 @@ module github.com/goi-gui/examples/titlebar
 
 go 1.27.3
 
-require github.com/goi-gui/goi v0.41.7
+require github.com/goi-gui/goi v0.41.8
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast v1.1.2 // indirect
@@ -15,6 +15,7 @@ require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
 	github.com/caarlos0/env/v11 v11.4.2 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/danieljoos/wincred v1.2.3 // indirect
 	github.com/dchest/jsmin v1.0.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.2 // indirect
 	github.com/ebitengine/purego v0.11.3 // indirect
@@ -54,6 +55,7 @@ require (
 	github.com/tetratelabs/wazero v1.12.0 // indirect
 	github.com/traefik/yaegi v0.16.3 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
+	github.com/zalando/go-keyring v0.2.8 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect
