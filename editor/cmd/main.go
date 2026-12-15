@@ -170,6 +170,10 @@ func main() {
 			refresh()
 			setStatus("File tree reloaded.")
 		}
+		setTheme := func(name string) {
+			w.Root().Theme.Set(name)
+			setStatus("Theme: " + name)
+		}
 
 		store.SetHandler("onOpenFolder", chooseFolder)
 		store.SetHandler("onSave", saveFile)
@@ -197,6 +201,8 @@ func main() {
 			ui.Command{ID: "save", Label: "Save File", Detail: "Write the open file", Icon: "save", Shortcut: "Ctrl+S", Run: saveFile},
 			ui.Command{ID: "reload", Label: "Reload File Tree", Detail: "Rescan the current project", Icon: "refresh", Keywords: "refresh scan", Run: reloadTree},
 			ui.Command{ID: "clear-terminal", Label: "Clear Terminal", Detail: "Clear the shell view", Icon: "delete_sweep", Keywords: "shell console", Run: term.Clear},
+			ui.Command{ID: "theme-light", Label: "Light Theme", Detail: "Switch to the light colour scheme", Icon: "light_mode", Keywords: "theme appearance color scheme light", Run: func() { setTheme("light") }},
+			ui.Command{ID: "theme-dark", Label: "Dark Theme", Detail: "Switch to the dark colour scheme", Icon: "dark_mode", Keywords: "theme appearance color scheme dark", Run: func() { setTheme("dark") }},
 		)
 		_ = w.BindShortcut("Mod+Shift+P", palette.Toggle)
 		_ = w.BindShortcut("Mod+O", chooseFolder)

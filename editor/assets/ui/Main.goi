@@ -236,7 +236,7 @@ Window {
 					Column {
 						width:      100%
 						height:     100%
-						background: "#181818"
+						background: theme.surfaceContainerLowest
 
 						Row {
 							width:          100%
@@ -267,8 +267,6 @@ Window {
 							fontSize:   13
 							scrollback: 4000
 							padding:    10
-							background: "#181818"
-							foreground: "#D4D4D4"
 						}
 					}
 				}
