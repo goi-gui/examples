@@ -234,17 +234,6 @@ window through the terminal's `OnExit` event.
 | --- | --- |
 | ![terminal in the light scheme](images/terminal-light.png) | ![terminal in the dark scheme](images/terminal-dark.png) |
 
-### editor
-
-A VS Code-like workspace built from the framework's own pieces: a `SplitView`
-holds the Explorer tree, an editable syntax-highlighted `Code` pane and a real
-shell `Terminal`; a `CommandPalette` opens with `Ctrl+Shift+P`, and the Open
-Folder command scans any directory you choose into the tree.
-
-| Light | Dark |
-| --- | --- |
-| ![editor in the light scheme](images/editor-light.png) | ![editor in the dark scheme](images/editor-dark.png) |
-
 ### webview
 
 The system web engine embedded in the window. An embedded `goi://` page keeps
