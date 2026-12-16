@@ -387,54 +387,93 @@ Column {
 		spacing: 10
 
 		Text {
-			text: "Date picker"
+			text: "Date and time pickers"
 			role: "titleMedium"
 		}
 
-		Text {
-			id:   dateValue
-			text: "No date picked"
-			role: "bodySmall"
-		}
+		Wrap {
+			spacing: 24
 
-		DatePicker {
-			id:    datePicker
-			label: "Select date"
-		}
-	}
+			Column {
+				spacing: 8
+				width:   328
 
-	Column {
-		spacing: 10
+				Text {
+					text: "Date picker"
+					role: "labelLarge"
+				}
 
-		Text {
-			text: "Time picker"
-			role: "titleMedium"
-		}
+				Text {
+					id:   dateValue
+					text: "No date picked"
+					role: "bodySmall"
+				}
 
-		Text {
-			id:   timeValue
-			text: "No time picked"
-			role: "bodySmall"
-		}
-
-		Grid {
-			columns: responsive {
-				base: 1
-				sm: 2
-			}
-			spacing: 28
-
-			TimePicker {
-				id:    timePicker
-				label: "Select time"
+				DatePicker {
+					id:    datePicker
+					label: "Select date"
+					width: 328
+				}
 			}
 
-			TimePicker {
-				id:         timeInput
-				variant:    input
-				label:      "Enter time, 24-hour"
-				text:       "19:30"
-				hourFormat: 24
+			Column {
+				spacing: 8
+				width:   328
+
+				Text {
+					text: "Time picker"
+					role: "labelLarge"
+				}
+
+				Text {
+					id:   timeValue
+					text: "No time picked"
+					role: "bodySmall"
+				}
+
+				TimePicker {
+					id:    timePicker
+					label: "Select time"
+					width: 328
+				}
+
+				TimePicker {
+					id:         timeInput
+					variant:    input
+					label:      "Enter time, 24-hour"
+					text:       "19:30"
+					hourFormat: 24
+					width:      328
+				}
+			}
+
+			Column {
+				spacing: 8
+				width:   328
+
+				Text {
+					text: "Date range picker"
+					role: "labelLarge"
+				}
+
+				DateRangePicker {
+					id:     galleryDateRange
+					label:  "Trip dates"
+					start:  "2026-12-14"
+					end:    "2026-12-20"
+					width:  328
+					height: 480
+				}
+			}
+		}
+
+		Text {
+			text:  "The date, time and date range pickers share one row. Click a day to pick a date, set a time on the dial or type it in the input, and pick a start and end day for a range; the range end is empty while it is still being picked."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 900
 			}
 		}
 	}
@@ -693,34 +732,6 @@ Column {
 			width: responsive {
 				base: 280
 				md: 520
-			}
-		}
-	}
-
-	Column {
-		spacing: 10
-
-		Text {
-			text: "Date range picker"
-			role: "titleMedium"
-		}
-
-		DateRangePicker {
-			id:     galleryDateRange
-			label:  "Trip dates"
-			start:  "2026-12-14"
-			end:    "2026-12-20"
-			width:  328
-			height: 480
-		}
-
-		Text {
-			text:  "Click a day to start a range and another to close it; endpoints are filled and the days between take the container colour."
-			role:  "bodySmall"
-			wrap:  true
-			width: responsive {
-				base: 280
-				md: 360
 			}
 		}
 	}
