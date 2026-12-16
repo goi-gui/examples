@@ -241,4 +241,56 @@ Column {
 			}
 		}
 	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Banner"
+			role: "titleMedium"
+		}
+
+		Banner {
+			id:         galleryBanner
+			label:      "Update ready"
+			supporting: "Restart to install it"
+			action:     "Restart"
+			variant:    warning
+			width:      responsive {
+				base: 100%
+				md: 520
+			}
+		}
+
+		Banner {
+			label:      "All changes saved"
+			supporting: "Synced to the cloud"
+			variant:    success
+			width:      responsive {
+				base: 100%
+				md: 520
+			}
+		}
+
+		Banner {
+			label:      "Connection lost"
+			supporting: "Check your network and try again"
+			action:     "Retry"
+			variant:    error
+			width:      responsive {
+				base: 100%
+				md: 520
+			}
+		}
+
+		Text {
+			text:  "A full-width message with a severity, an optional detail line and one action. The banner stays until the design or app hides it."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
 }

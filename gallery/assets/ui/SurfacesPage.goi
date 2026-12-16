@@ -483,4 +483,308 @@ Column {
 			}
 		}
 	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Accordion"
+			role: "titleMedium"
+		}
+
+		Accordion {
+			id:         shippingAccordion
+			label:      "Shipping details"
+			supporting: "Takes 3-5 working days"
+			expanded:   true
+			width:      responsive {
+				base: 100%
+				md: 520
+			}
+
+			Column {
+				padding: 16
+				gap:     8
+
+				Text {
+					text: "Orders leave the warehouse the next working day."
+					role: "bodyMedium"
+				}
+
+				Text {
+					text: "Tracking arrives by e-mail."
+					role: "bodyMedium"
+				}
+			}
+		}
+
+		Accordion {
+			label:      "Returns"
+			supporting: "30-day window"
+			width:      responsive {
+				base: 100%
+				md: 520
+			}
+
+			Text {
+				text:    "Unused items can be returned within 30 days."
+				role:    "bodyMedium"
+				padding: 16
+			}
+		}
+
+		Text {
+			text:  "Press a header to open or close its body; the box grows and shrinks over 200ms."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "CarouselItem"
+			role: "titleMedium"
+		}
+
+		Carousel {
+			height: 220
+			gap:    12
+
+			CarouselItem {
+				width:      200
+				height:     200
+				label:      "Recent highlights"
+				supporting: "Last month"
+
+				Image {
+					src: "goi://images/sample.jpg"
+					fit: cover
+				}
+			}
+
+			CarouselItem {
+				width:      200
+				height:     200
+				label:      "Team offsite"
+				supporting: "Istanbul"
+
+				Image {
+					src: "goi://images/pulse.png"
+					fit: cover
+				}
+			}
+
+			CarouselItem {
+				width:      200
+				height:     200
+				label:      "No picture"
+				supporting: "A plain card"
+
+				Rectangle {
+					background: theme.tertiaryContainer
+				}
+			}
+		}
+
+		Text {
+			text:  "CarouselItem clips its child to rounded corners and puts the label and supporting line over a bottom scrim."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "TreeView and TreeItem"
+			role: "titleMedium"
+		}
+
+		TreeView {
+			width: responsive {
+				base: 100%
+				md: 360
+			}
+
+			TreeItem {
+				label:        "Documents"
+				leadingIcon:  folder
+				trailingIcon: more_vert
+				expanded:     true
+
+				TreeItem {
+					label: "Report.pdf"
+				}
+
+				TreeItem {
+					label:    "Budget.xlsx"
+					selected: true
+				}
+			}
+
+			TreeItem {
+				label:       "Photos"
+				leadingIcon: photo_library
+
+				TreeItem {
+					label: "Cover.png"
+				}
+			}
+
+			TreeItem {
+				label: "Shared"
+
+				$leading {
+					Rectangle {
+						width:      24
+						height:     24
+						radius:     12
+						background: theme.tertiaryContainer
+					}
+				}
+
+				$trailing {
+					Switch {
+						checked: true
+					}
+				}
+			}
+		}
+
+		Text {
+			text:  "The arrow expands nested rows; pressing the row selects it. Leading and trailing slots take any element."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 420
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Menubar and MenuButton"
+			role: "titleMedium"
+		}
+
+		Menubar {
+			width: responsive {
+				base: 100%
+				md: 520
+			}
+
+			MenuButton {
+				label: "File"
+
+				$menu {
+					Menu {
+						MenuItem {
+							label:       "New"
+							leadingIcon: add
+						}
+
+						MenuItem {
+							label:       "Open…"
+							leadingIcon: folder_open
+						}
+
+						Divider {}
+
+						MenuItem {
+							label:       "Save"
+							leadingIcon: save
+						}
+					}
+				}
+			}
+
+			MenuButton {
+				label: "Edit"
+
+				$menu {
+					Menu {
+						MenuItem {
+							label:       "Undo"
+							leadingIcon: undo
+						}
+
+						MenuItem {
+							label:       "Redo"
+							leadingIcon: redo
+						}
+					}
+				}
+			}
+		}
+
+		MenuButton {
+			id:    galleryActions
+			label: "Actions"
+			width: 180
+
+			$menu {
+				Menu {
+					MenuItem {
+						label:       "Rename"
+						leadingIcon: edit
+					}
+
+					MenuItem {
+						label:       "Delete"
+						leadingIcon: delete
+					}
+				}
+			}
+		}
+
+		Text {
+			text:  "A Menubar holds MenuButton titles that open Menu panels; a MenuButton can also stand alone as a dropdown button."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Command palette"
+			role: "titleMedium"
+		}
+
+		Text {
+			text:  "Press Ctrl+K or Cmd+K, or the button below, to open the window-wide command launcher. Type to filter, use Up and Down, and press Enter."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+
+		Button {
+			id:          openPalette
+			label:       "Open command palette"
+			leadingIcon: search
+			variant:     tonal
+		}
+	}
 }

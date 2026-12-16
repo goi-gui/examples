@@ -575,4 +575,154 @@ Column {
 			}
 		}
 	}
+
+	// ---- TreeTable
+	Column {
+		spacing: 8
+
+		Text {
+			text: "TreeTable"
+			role: "titleMedium"
+		}
+
+		Text {
+			text:  "Rows may contain child rows; a parent row draws a chevron in its first cell and hides its children while expanded is false. Selectable rows report a flattened depth-first index."
+			role:  "bodySmall"
+			wrap:  true
+			width: 100%
+		}
+	}
+
+	TreeTable {
+		id:         treeTableFiles
+		width:      100%
+		striped:    true
+		selectable: single
+
+		TableColumn {
+			label: "Name"
+			width: 240
+		}
+
+		TableColumn {
+			label: "Kind"
+		}
+
+		TableColumn {
+			label:   "Size"
+			width:   90
+			align:   end
+			numeric: true
+		}
+
+		TableRow {
+			id:       docsRow
+			expanded: true
+
+			TableCell {
+				value: "Documents"
+
+				Text {
+					text: "Documents"
+				}
+			}
+
+			TableCell {
+				value: "Folder"
+
+				Text {
+					text: "Folder"
+				}
+			}
+
+			TableCell {
+				value: ""
+
+				Text {
+					text: "—"
+				}
+			}
+
+			TableRow {
+				TableCell {
+					value: "report.pdf"
+
+					Text {
+						text: "report.pdf"
+					}
+				}
+
+				TableCell {
+					value: "PDF"
+
+					Text {
+						text: "PDF"
+					}
+				}
+
+				TableCell {
+					value: "1.2 MB"
+
+					Text {
+						text: "1.2 MB"
+					}
+				}
+			}
+		}
+
+		TableRow {
+			id:       downloadsRow
+			expanded: false
+
+			TableCell {
+				value: "Downloads"
+
+				Text {
+					text: "Downloads"
+				}
+			}
+
+			TableCell {
+				value: "Folder"
+
+				Text {
+					text: "Folder"
+				}
+			}
+
+			TableCell {
+				value: ""
+
+				Text {
+					text: "—"
+				}
+			}
+
+			TableRow {
+				TableCell {
+					value: "app.dmg"
+
+					Text {
+						text: "app.dmg"
+					}
+				}
+
+				TableCell {
+					value: "Disk image"
+
+					Text {
+						text: "Disk image"
+					}
+				}
+
+				TableCell {
+					value: "84 MB"
+
+					Text {
+						text: "84 MB"
+					}
+				}
+			}
+		}
+	}
 }

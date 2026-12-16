@@ -285,6 +285,62 @@ func main() {
 			}
 		}
 
+		// Seed the Terminal page's demo screen; Clear keeps a hot reload from
+		// appending it a second time.
+		if term, err := w.ByID[*ui.Terminal]("galleryTerminal"); err == nil {
+			term.Clear()
+			term.FeedString("\x1b[1;32mgoi gallery\x1b[0m\r\n$ goi run\r\n\x1b[38;5;75mready\x1b[0m - edit a .goi file to reload\r\n")
+		}
+
+		// The command palette opens from its button or Mod+K; its commands
+		// reuse the same navigation and theme handlers as the visible controls.
+		if palette, err := w.ByID[*ui.CommandPalette]("palette"); err == nil {
+			showPage := func(id string) {
+				for i, p := range pages {
+					if p.id == id {
+						show(i)
+						return
+					}
+				}
+			}
+			palette.SetCommands(
+				ui.Command{
+					ID:       "theme",
+					Label:    "Toggle dark mode",
+					Detail:   "Switch the gallery theme",
+					Icon:     "dark_mode",
+					Keywords: "light dark scheme",
+					Run:      func() { applyTheme(!dark) },
+				},
+				ui.Command{
+					ID:       "charts",
+					Label:    "Go to Charts",
+					Detail:   "Open the chart components",
+					Icon:     "bar_chart",
+					Keywords: "graphs data",
+					Run:      func() { showPage("pageCharts") },
+				},
+				ui.Command{
+					ID:       "layout",
+					Label:    "Go to Layout",
+					Detail:   "Open layout and navigation components",
+					Icon:     "dashboard",
+					Keywords: "pagination stepper timeline",
+					Run:      func() { showPage("pageLayout") },
+				},
+			)
+			if b, err := w.ByID[*ui.Button]("openPalette"); err == nil {
+				b.OnClick(func(ui.ClickEvent) { palette.Toggle() })
+			}
+			if err := w.BindShortcut("Mod+K", palette.Toggle); err != nil {
+				return err
+			}
+		}
+
+		if banner, err := w.ByID[*ui.Banner]("galleryBanner"); err == nil {
+			banner.OnAction(func(action string) { fmt.Println("banner:", action) })
+		}
+
 		// Restore the state a reload must not lose. A still-unset theme is left
 		// to `app.systemMode`, so the switch starts on whatever the desktop uses.
 		show(active)

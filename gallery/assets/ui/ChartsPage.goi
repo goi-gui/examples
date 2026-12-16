@@ -17,7 +17,6 @@ store Charts {
 //	points      a dot at each value (line, scatter, radar)
 //	stacked     add the series instead of grouping them (bar, area)
 //	horizontal  run the bars left to right (bar)
-
 Column {
 	id:             pageCharts
 	visible:        false
@@ -332,6 +331,195 @@ Column {
 				label:  "Requests"
 				values: [120, 180, 150, 240, 210]
 			}
+		}
+	}
+
+	// --------------------------------------------- financial and matrix
+	Row {
+		spacing: 20
+		width:   100%
+
+		Column {
+			flex:    1
+			spacing: 8
+
+			Text {
+				text: "CandlestickChart"
+				role: "labelLarge"
+			}
+
+			CandlestickChart {
+				width:      100%
+				height:     240
+				grid:       true
+				axis:       true
+				categories: ["Mon", "Tue", "Wed", "Thu", "Fri"]
+
+				ChartSeries {
+					label:  "Open"
+					values: [100, 102, 104, 101, 106]
+				}
+
+				ChartSeries {
+					label:  "High"
+					values: [110, 112, 108, 109, 116]
+				}
+
+				ChartSeries {
+					label:  "Low"
+					values: [95, 99, 100, 98, 103]
+				}
+
+				ChartSeries {
+					label:  "Close"
+					values: [108, 101, 106, 105, 113]
+				}
+			}
+		}
+
+		Column {
+			flex:    1
+			spacing: 8
+
+			Text {
+				text: "HeatmapChart"
+				role: "labelLarge"
+			}
+
+			HeatmapChart {
+				width:      100%
+				height:     240
+				grid:       true
+				axis:       true
+				values:     true
+				categories: ["Mon", "Tue", "Wed", "Thu", "Fri"]
+
+				ChartSeries {
+					label:  "Morning"
+					values: [2, 4, 3, 5, 4]
+				}
+
+				ChartSeries {
+					label:  "Afternoon"
+					values: [5, 6, 4, 3, 2]
+				}
+
+				ChartSeries {
+					label:  "Evening"
+					values: [1, 2, 3, 4, 5]
+				}
+			}
+		}
+	}
+
+	// ------------------------------------ funnel and treemap
+	Row {
+		spacing: 20
+		width:   100%
+
+		Column {
+			flex:    1
+			spacing: 8
+
+			Text {
+				text: "FunnelChart"
+				role: "labelLarge"
+			}
+
+			FunnelChart {
+				width:      100%
+				height:     260
+				values:     true
+				categories: ["Visited", "Signed up", "Activated", "Subscribed"]
+
+				ChartSeries {
+					label:  "This month"
+					values: [4200, 1850, 760, 290]
+				}
+			}
+		}
+
+		Column {
+			flex:    1
+			spacing: 8
+
+			Text {
+				text: "TreemapChart"
+				role: "labelLarge"
+			}
+
+			TreemapChart {
+				width:      100%
+				height:     260
+				grid:       true
+				values:     true
+				categories: ["Media", "Documents", "Apps", "Cache"]
+
+				ChartSeries {
+					label:  "Storage"
+					values: [48, 22, 18, 12]
+					colors: [theme.primary, theme.tertiary, theme.secondary, theme.primaryContainer]
+				}
+			}
+		}
+	}
+
+	// ------------------------------------------------ flow diagram
+	Column {
+		spacing: 8
+
+		Text {
+			text: "SankeyChart"
+			role: "labelLarge"
+		}
+
+		SankeyChart {
+			width:  100%
+			height: 300
+			values: true
+
+			SankeyLink {
+				from:  "Visited"
+				to:    "Signed up"
+				value: 60
+			}
+
+			SankeyLink {
+				from:  "Visited"
+				to:    "Left"
+				value: 40
+			}
+
+			SankeyLink {
+				from:  "Signed up"
+				to:    "Activated"
+				value: 35
+			}
+
+			SankeyLink {
+				from:  "Signed up"
+				to:    "Dropped"
+				value: 25
+			}
+
+			SankeyLink {
+				from:  "Activated"
+				to:    "Paid"
+				value: 20
+			}
+
+			SankeyLink {
+				from:  "Activated"
+				to:    "Trial"
+				value: 15
+			}
+		}
+
+		Text {
+			text:  "Nodes flow left to right by level and each SankeyLink draws a band whose thickness follows its value."
+			role:  "bodySmall"
+			wrap:  true
+			width: 640
 		}
 	}
 }

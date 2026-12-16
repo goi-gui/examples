@@ -319,4 +319,167 @@ Column {
 			}
 		}
 	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Map"
+			role: "titleMedium"
+		}
+
+		Map {
+			id:     cityMap
+			width:  100%
+			height: 300
+			radius: 16
+			bbox:   [28.5, 40.8, 29.5, 41.4]
+
+			Geom {
+				data:      [[28.97, 41.01], [29.06, 41.01], [29.06, 41.08], [28.97, 41.08]]
+				lineColor: theme.primary
+				fillColor: #6750a433
+			}
+
+			Path {
+				coordinates: [[28.97, 41.01], [29.02, 41.04], [29.06, 41.08]]
+				lineColor:   theme.tertiary
+			}
+
+			Point {
+				coordinate: [28.97, 41.01]
+
+				IconButton {
+					icon:    location_on
+					variant: filled
+				}
+			}
+		}
+
+		Text {
+			text:  "Map with a Geom polygon, a Path route and a Point marker. Drag to pan, use the wheel to zoom and double-click to zoom in one level."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Codes"
+			role: "titleMedium"
+		}
+
+		Wrap {
+			spacing: 24
+
+			Column {
+				spacing: 8
+
+				QRCode {
+					width:           180
+					data:            "https://goi.kaanksc.com"
+					errorCorrection: high
+				}
+
+				Text {
+					text: "QRCode"
+					role: "labelMedium"
+				}
+			}
+
+			Column {
+				spacing: 8
+
+				Barcode {
+					width:  320
+					height: 80
+					data:   "GOI-2026-0042"
+				}
+
+				Text {
+					text: "Barcode"
+					role: "labelMedium"
+				}
+			}
+		}
+
+		Text {
+			text:  "QRCode encodes short text or URLs with selectable error correction; Barcode encodes printable ASCII as Code 128."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 520
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "Terminal"
+			role: "titleMedium"
+		}
+
+		Terminal {
+			id:         galleryTerminal
+			width:      responsive {
+				base: 100%
+				md: 560
+			}
+			height:     200
+			fontSize:   13
+			scrollback: 200
+			padding:    10
+			radius:     12
+			background: #111318
+			foreground: #e8e8e8
+		}
+
+		Text {
+			text:  "A character-cell terminal with ANSI colours, scrollback and cell selection. This demo shows a Go-fed screen; an app attaches its own tty with SetReader and SetWriter."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 560
+			}
+		}
+	}
+
+	Column {
+		spacing: 10
+
+		Text {
+			text: "WebView"
+			role: "titleMedium"
+		}
+
+		WebView {
+			id:     galleryWebView
+			width:  responsive {
+				base: 100%
+				md: 560
+			}
+			height: 220
+			html:   "<h2>Hello from goi</h2><p>This is a native web view.</p>"
+		}
+
+		Text {
+			text:  "A native system web view: WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS and the system view on Android. Inline HTML is shown here; src loads a page or a goi:// asset."
+			role:  "bodySmall"
+			wrap:  true
+			width: responsive {
+				base: 280
+				md: 560
+			}
+		}
+	}
 }
