@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/creack/pty v1.1.24
 	github.com/fsnotify/fsnotify v1.10.1
-	github.com/goi-gui/goi v0.42.2
+	github.com/goi-gui/goi v0.42.3
 )
 
 require (
