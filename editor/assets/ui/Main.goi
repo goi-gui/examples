@@ -1,0 +1,2217 @@
+store Editor {
+	project                  string
+	rootPath                 string
+	language                 string
+	encoding                 string
+	lineEnding               string
+	cursorLine               int
+	cursorCol                int
+	languageLabel            string
+	status                   string
+	selected                 string
+	files                    []File
+	tabs                     []Tab
+	hasTabs                  bool
+	actionTitle              string
+	actionMessage            string
+	actionConfirmLabel       string
+	showActionInput          bool
+	termTabs                 []TermTab
+	activeTerm               string
+	showFind                 bool
+	showSearch               bool
+	searchResults            []SearchHit
+	showQuickOpen            bool
+	quickFiles               []QuickFile
+	showSymbols              bool
+	symbols                  []SymbolHit
+	showOutline              bool
+	outline                  []SymbolHit
+	breadcrumbs              string
+	showConflict             bool
+	conflictMessage          string
+	splitEditor              bool
+	splitFile                string
+	showSettings             bool
+	panel                    string
+	problems                 []Problem
+	showGit                  bool
+	gitBranch                string
+	gitFiles                 []GitFile
+	showDiff                 bool
+	diffTitle                string
+	diffText                 string
+	showShortcuts            bool
+	shortcuts                []ShortcutEntry
+	showCompletions          bool
+	completionCount          int
+	completionHeight         float64
+	completions              []CompletionItem
+	showHover                bool
+	hoverTitle               string
+	hoverText                string
+	showHoverTip             bool
+	hoverTipText             string
+	showExtensions           bool
+	extensions               []ExtensionInfo
+	problemCount             int
+	output                   string
+	onOpenFolder             func()
+	onSave                   func()
+	onSaveAll                func()
+	onPalette                func()
+	onRow                    func(path string, dir bool)
+	onTab                    func(path string)
+	onFindNext               func()
+	onFindSubmit             func(value string)
+	onReplaceOne             func()
+	onReplaceSubmit          func(value string)
+	onReplaceAll             func()
+	onFindClose              func()
+	onToggleSearch           func()
+	onWorkspaceSearch        func()
+	onWorkspaceSearchSubmit  func(value string)
+	onWorkspaceReplaceAll    func()
+	onWorkspaceReplaceSubmit func(value string)
+	onSearchHit              func(path string, start int, end int)
+	onQuickFilter            func(value string)
+	onQuickSubmit            func(value string)
+	onQuickPick              func(path string)
+	onQuickClose             func()
+	onSymbolFilter           func(value string)
+	onSymbolSubmit           func(value string)
+	onSymbolPick             func(line int, col int)
+	onSymbolClose            func()
+	onToggleOutline          func()
+	onOutlinePick            func(line int, col int)
+	onConflictReload         func()
+	onConflictKeep           func()
+	onConflictClose          func()
+	onToggleSplit            func()
+	onOpenToSide             func(path string)
+	onSettingsClose          func()
+	onShowPanel              func(panel string)
+	onProblemPick            func(file string, line int, col int)
+	onToggleGit              func()
+	onGitRefresh             func()
+	onGitStage               func(path string)
+	onGitUnstage             func(path string)
+	onGitStageAll            func()
+	onGitUnstageAll          func()
+	onGitDiff                func(path string)
+	onDiffClose              func()
+	onGitCommit              func()
+	onGitCommitSubmit        func(value string)
+	onGitSwitchBranch        func()
+	onGitNewBranch           func()
+	onOpenShortcuts          func()
+	onShortcutsClose         func()
+	onShortcutPick           func(id string)
+	onResetShortcuts         func()
+	onCompletionPick         func(insert string)
+	onCompletionClose        func()
+	onHoverClose             func()
+	onExtensionsClose        func()
+	onExtensionToggle        func(name string)
+	onReloadExtensions       func()
+	onInstallExtension       func()
+	onCloseTab               func(path string)
+	onDuplicate              func(path string, dir bool)
+	onRename                 func(path string, dir bool)
+	onDelete                 func(path string, dir bool)
+	onNewFile                func(path string, dir bool)
+	onNewFolder              func(path string, dir bool)
+	onActionConfirm          func()
+	onActionSubmit           func(value string)
+	onActionCancel           func()
+	onNewTerm                func()
+	onTermTab                func(id string)
+	onCloseTerm              func(id string)
+	onFolderSubmit           func()
+	onFolderSubmitPath       func(path string)
+	onFolderCancel           func()
+}
+
+type File struct {
+	name     string
+	path     string
+	icon     string
+	depth    int
+	dir      bool
+	expanded bool
+}
+
+type Tab struct {
+	name  string
+	path  string
+	dirty bool
+}
+
+type TermTab struct {
+	id    string
+	title string
+}
+
+type ExtensionInfo struct {
+	name         string
+	version      string
+	description  string
+	author       string
+	enabled      bool
+	commandCount int
+	path         string
+}
+
+type CompletionItem struct {
+	label    string
+	detail   string
+	insert   string
+	icon     string
+	selected bool
+}
+
+type ShortcutEntry struct {
+	id       string
+	label    string
+	shortcut string
+}
+
+type GitFile struct {
+	path    string
+	status  string
+	staged  bool
+	changed bool
+}
+
+type Problem struct {
+	file     string
+	line     int
+	col      int
+	message  string
+	severity string
+}
+
+type QuickFile struct {
+	name string
+	rel  string
+	path string
+}
+
+type SymbolHit struct {
+	name string
+	line int
+	col  int
+	path string
+}
+
+type SearchHit struct {
+	name    string
+	path    string
+	preview string
+	line    int
+	col     int
+	start   int
+	end     int
+}
+
+Window {
+	title:      "goi studio"
+	width:      1240
+	height:     800
+	theme:      app.systemMode
+	background: theme.surface
+
+	Stack {
+		width:  100%
+		height: 100%
+
+		Column {
+			width:  100%
+			height: 100%
+
+			// ---- title bar
+			Row {
+				width:          100%
+				height:         38
+				paddingX:       10
+				crossAxisAlign: center
+				mainAxisAlign:  spaceBetween
+				background:     theme.surfaceContainerHigh
+
+				Row {
+					gap:            9
+					crossAxisAlign: center
+
+					Text {
+						text:  "goi studio"
+						role:  labelLarge
+						color: theme.onSurface
+					}
+
+					Rectangle {
+						width:      1
+						height:     18
+						background: theme.outlineVariant
+					}
+
+					Text {
+						text:  store.Editor.project
+						role:  labelMedium
+						color: theme.onSurfaceVariant
+					}
+				}
+
+				IconButton {
+					icon:           search
+					variant:        standard
+					width:          30
+					height:         30
+					radius:         8
+					iconSize:       17
+					iconColor:      theme.onSurface
+					background:     "#00000000"
+					onClick:        store.Editor.onPalette
+					semanticsLabel: "Open command palette"
+				}
+			}
+
+			// ---- explorer, editor and terminal
+			SplitView {
+				flex:        1
+				width:       100%
+				ratio:       0.22
+				divider:     4
+				min:         180
+				orientation: horizontal
+
+				Column {
+					width:      100%
+					height:     100%
+					background: theme.surfaceContainerLow
+
+					Row {
+						width:          100%
+						height:         36
+						paddingLeft:    12
+						paddingRight:   5
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Text {
+							text:  "EXPLORER"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						Row {
+							gap:            2
+							crossAxisAlign: center
+
+							IconButton {
+								icon:           account_tree
+								variant:        standard
+								width:          28
+								height:         28
+								radius:         7
+								iconSize:       17
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onToggleGit
+								semanticsLabel: "Toggle git panel"
+							}
+
+							IconButton {
+								icon:           list
+								variant:        standard
+								width:          28
+								height:         28
+								radius:         7
+								iconSize:       17
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onToggleOutline
+								semanticsLabel: "Toggle outline"
+							}
+
+							IconButton {
+								icon:           search
+								variant:        standard
+								width:          28
+								height:         28
+								radius:         7
+								iconSize:       17
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onToggleSearch
+								semanticsLabel: "Search workspace"
+							}
+
+							IconButton {
+								icon:           folder_open
+								variant:        standard
+								width:          28
+								height:         28
+								radius:         7
+								iconSize:       17
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onOpenFolder
+								semanticsLabel: "Open folder"
+							}
+						}
+					}
+
+					ContextMenu {
+						visible: !store.Editor.showSearch && !store.Editor.showOutline && !store.Editor.showGit
+						flex:    1
+						width:   100%
+						height:  100%
+
+						List {
+							flex:    1
+							width:   100%
+							height:  100%
+							padding: 4
+							spacing: 0
+
+							for _, file := range store.Editor.files {
+								ContextMenu {
+									ListItem {
+										height:      28
+										paddingLeft: 8 + file.depth * 14
+										label:       file.name
+										leadingIcon: file.icon
+										selected:    file.path == store.Editor.selected
+										onClick:     func() {
+											store.Editor.onRow(file.path, file.dir)
+										}
+									}
+
+									$menu {
+										Menu {
+											MenuItem {
+												label:       "New File"
+												leadingIcon: note_add
+												onClick:     func() {
+													store.Editor.onNewFile(file.path, file.dir)
+												}
+											}
+
+											MenuItem {
+												label:       "New Folder"
+												leadingIcon: create_new_folder
+												onClick:     func() {
+													store.Editor.onNewFolder(file.path, file.dir)
+												}
+											}
+
+											Divider {}
+
+											MenuItem {
+												label:       "Open to Side"
+												leadingIcon: vertical_split
+												onClick:     func() {
+													store.Editor.onOpenToSide(file.path)
+												}
+											}
+
+											Divider {}
+
+											MenuItem {
+												label:       "Duplicate"
+												leadingIcon: content_copy
+												onClick:     func() {
+													store.Editor.onDuplicate(file.path, file.dir)
+												}
+											}
+
+											MenuItem {
+												label:       "Rename"
+												leadingIcon: edit
+												onClick:     func() {
+													store.Editor.onRename(file.path, file.dir)
+												}
+											}
+
+											Divider {}
+
+											MenuItem {
+												label:       "Delete"
+												leadingIcon: delete
+												onClick:     func() {
+													store.Editor.onDelete(file.path, file.dir)
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+
+						$menu {
+							Menu {
+								MenuItem {
+									label:       "New File"
+									leadingIcon: note_add
+									onClick:     func() {
+										store.Editor.onNewFile(store.Editor.rootPath, true)
+									}
+								}
+
+								MenuItem {
+									label:       "New Folder"
+									leadingIcon: create_new_folder
+									onClick:     func() {
+										store.Editor.onNewFolder(store.Editor.rootPath, true)
+									}
+								}
+							}
+						}
+					}
+
+					Column {
+						visible: store.Editor.showGit
+						flex:    1
+						width:   100%
+						padding: 8
+						gap:     6
+
+						Text {
+							text:  "GIT"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						Row {
+							width:          100%
+							crossAxisAlign: center
+							mainAxisAlign:  spaceBetween
+
+							Text {
+								text:     formatf("Branch: %s", store.Editor.gitBranch)
+								role:     labelSmall
+								color:    theme.onSurface
+								truncate: true
+							}
+
+							Row {
+								gap:            2
+								crossAxisAlign: center
+
+								IconButton {
+									icon:           refresh
+									variant:        standard
+									width:          24
+									height:         24
+									radius:         6
+									iconSize:       15
+									iconColor:      theme.onSurfaceVariant
+									background:     "#00000000"
+									onClick:        store.Editor.onGitRefresh
+									semanticsLabel: "Refresh git status"
+								}
+
+								IconButton {
+									icon:           add
+									variant:        standard
+									width:          24
+									height:         24
+									radius:         6
+									iconSize:       15
+									iconColor:      theme.onSurfaceVariant
+									background:     "#00000000"
+									onClick:        store.Editor.onGitStageAll
+									semanticsLabel: "Stage all changes"
+								}
+
+								IconButton {
+									icon:           remove
+									variant:        standard
+									width:          24
+									height:         24
+									radius:         6
+									iconSize:       15
+									iconColor:      theme.onSurfaceVariant
+									background:     "#00000000"
+									onClick:        store.Editor.onGitUnstageAll
+									semanticsLabel: "Unstage all changes"
+								}
+							}
+						}
+
+						Row {
+							width: 100%
+							gap:   4
+
+							Button {
+								label:   "Switch…"
+								variant: text
+								onClick: store.Editor.onGitSwitchBranch
+							}
+
+							Button {
+								label:   "New…"
+								variant: text
+								onClick: store.Editor.onGitNewBranch
+							}
+						}
+
+						TextField {
+							id:       gitCommitInput
+							label:    "Commit message"
+							width:    100%
+							height:   50
+							onSubmit: store.Editor.onGitCommitSubmit
+						}
+
+						Button {
+							label:   "Commit"
+							variant: filled
+							onClick: store.Editor.onGitCommit
+						}
+
+						Text {
+							text:  formatf("%d changed", len(store.Editor.gitFiles))
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						List {
+							flex:    1
+							width:   100%
+							spacing: 0
+
+							for _, f := range store.Editor.gitFiles {
+								ContextMenu {
+									ListItem {
+										height:      30
+										label:       formatf("%s  %s", f.status, f.path)
+										leadingIcon: description
+										selected:    f.staged
+										onClick:     func() {
+											store.Editor.onGitDiff(f.path)
+										}
+									}
+
+									$menu {
+										Menu {
+											MenuItem {
+												label:       "Open Diff"
+												leadingIcon: difference
+												onClick:     func() {
+													store.Editor.onGitDiff(f.path)
+												}
+											}
+
+											Divider {}
+
+											MenuItem {
+												label:       "Stage"
+												leadingIcon: add
+												onClick:     func() {
+													store.Editor.onGitStage(f.path)
+												}
+											}
+
+											MenuItem {
+												label:       "Unstage"
+												leadingIcon: remove
+												onClick:     func() {
+													store.Editor.onGitUnstage(f.path)
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					Column {
+						visible: store.Editor.showOutline
+						flex:    1
+						width:   100%
+						padding: 8
+						gap:     4
+
+						Text {
+							text:  "OUTLINE"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						List {
+							flex:    1
+							width:   100%
+							spacing: 0
+
+							for _, sym := range store.Editor.outline {
+								ListItem {
+									height:      30
+									label:       formatf("%s  :%d", sym.name, sym.line)
+									leadingIcon: tag
+									onClick:     func() {
+										store.Editor.onOutlinePick(sym.line, sym.col)
+									}
+								}
+							}
+						}
+					}
+
+					Column {
+						visible: store.Editor.showSearch
+						flex:    1
+						width:   100%
+						padding: 8
+						gap:     7
+
+						TextField {
+							id:        wsSearchInput
+							label:     "Search workspace"
+							width:     100%
+							height:    56
+							autoFocus: true
+							onSubmit:  store.Editor.onWorkspaceSearchSubmit
+						}
+
+						TextField {
+							id:       wsReplaceInput
+							label:    "Replace with"
+							width:    100%
+							height:   56
+							onSubmit: store.Editor.onWorkspaceReplaceSubmit
+						}
+
+						Row {
+							gap:            2
+							crossAxisAlign: center
+
+							Checkbox {
+								id:      wsCase
+								label:   "Aa"
+								checked: false
+							}
+
+							Checkbox {
+								id:      wsWord
+								label:   "Word"
+								checked: false
+							}
+
+							Checkbox {
+								id:      wsRegex
+								label:   ".*"
+								checked: false
+							}
+						}
+
+						Row {
+							gap:   6
+							width: 100%
+
+							Button {
+								label:   "Find"
+								variant: tonal
+								onClick: store.Editor.onWorkspaceSearch
+							}
+
+							Button {
+								label:   "Replace All"
+								variant: outlined
+								onClick: store.Editor.onWorkspaceReplaceAll
+							}
+						}
+
+						Text {
+							text:  formatf("%d results", len(store.Editor.searchResults))
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						List {
+							flex:    1
+							width:   100%
+							spacing: 2
+
+							for _, hit := range store.Editor.searchResults {
+								ListItem {
+									height:     46
+									label:      formatf("%s:%d", hit.name, hit.line)
+									supporting: hit.preview
+									onClick:    func() {
+										store.Editor.onSearchHit(hit.path, hit.start, hit.end)
+									}
+								}
+							}
+						}
+					}
+
+					Text {
+						visible: false
+						text:    "Open a folder to start."
+						role:    bodySmall
+						color:   "#A8A8A8"
+						padding: 12
+					}
+				}
+
+				SplitView {
+					width:       100%
+					height:      100%
+					ratio:       0.7
+					divider:     4
+					min:         80
+					orientation: vertical
+
+					Column {
+						width:      100%
+						height:     100%
+						background: theme.surface
+
+						Row {
+							visible:        store.Editor.hasTabs
+							width:          100%
+							height:         34
+							crossAxisAlign: center
+							background:     theme.surfaceContainer
+
+							Row {
+								flex:           1
+								height:         34
+								scroll:         true
+								crossAxisAlign: center
+
+								for _, tab := range store.Editor.tabs {
+									Row {
+										key:            tab.path
+										semanticsRole:  tab
+										semanticsLabel: formatf("File tab %s", tab.name)
+										semanticsHint:  "Switch to this file"
+										height:         34
+										paddingLeft:    12
+										paddingRight:   8
+										gap:            6
+										crossAxisAlign: center
+										background:     tab.path == store.Editor.selected ? theme.surfaceContainerLow : theme.surfaceContainer
+										onClick:        func() {
+											store.Editor.onTab(tab.path)
+										}
+
+										Text {
+											text:  tab.name
+											role:  labelMedium
+											color: tab.path == store.Editor.selected ? theme.onSurface : theme.onSurfaceVariant
+										}
+
+										Text {
+											visible: tab.dirty
+											text:    "●"
+											role:    labelSmall
+											color:   "#E9A84C"
+										}
+
+										IconButton {
+											icon:           close
+											variant:        standard
+											width:          18
+											height:         18
+											radius:         9
+											iconSize:       13
+											iconColor:      theme.onSurfaceVariant
+											background:     "#00000000"
+											opacity:        parent.state.hover ? 1 : 0
+											semanticsLabel: formatf("Close tab %s", tab.name)
+											onClick:        func() {
+												store.Editor.onCloseTab(tab.path)
+											}
+										}
+									}
+								}
+							}
+
+							Row {
+								height:         34
+								paddingLeft:    8
+								paddingRight:   6
+								gap:            7
+								crossAxisAlign: center
+								background:     theme.surfaceContainer
+
+								Text {
+									text:  store.Editor.language
+									role:  labelSmall
+									color: theme.onSurfaceVariant
+								}
+
+								IconButton {
+									icon:           save
+									variant:        standard
+									width:          27
+									height:         27
+									radius:         6
+									iconSize:       16
+									iconColor:      theme.onSurface
+									background:     "#00000000"
+									onClick:        store.Editor.onSave
+									semanticsLabel: "Save file"
+								}
+							}
+						}
+
+						Row {
+							visible:        store.Editor.hasTabs
+							width:          100%
+							height:         24
+							paddingLeft:    12
+							paddingRight:   8
+							crossAxisAlign: center
+							background:     theme.surfaceContainerLow
+
+							Text {
+								text:     store.Editor.breadcrumbs
+								role:     labelSmall
+								color:    theme.onSurfaceVariant
+								truncate: true
+							}
+						}
+
+						Row {
+							visible:        store.Editor.showFind
+							width:          100%
+							height:         58
+							paddingLeft:    8
+							paddingRight:   6
+							gap:            6
+							crossAxisAlign: center
+							background:     theme.surfaceContainerLow
+
+							TextField {
+								id:        findInput
+								label:     "Find"
+								width:     190
+								height:    56
+								autoFocus: true
+								onSubmit:  store.Editor.onFindSubmit
+							}
+
+							TextField {
+								id:       replaceInput
+								label:    "Replace"
+								width:    190
+								height:   56
+								onSubmit: store.Editor.onReplaceSubmit
+							}
+
+							Checkbox {
+								id:      findCase
+								label:   "Case"
+								checked: false
+							}
+
+							Checkbox {
+								id:      findWord
+								label:   "Word"
+								checked: false
+							}
+
+							Checkbox {
+								id:      findRegex
+								label:   "Regex"
+								checked: false
+							}
+
+							IconButton {
+								icon:           search
+								variant:        standard
+								width:          32
+								height:         32
+								radius:         8
+								iconSize:       18
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onFindNext
+								semanticsLabel: "Find next match"
+							}
+
+							IconButton {
+								icon:           find_replace
+								variant:        standard
+								width:          32
+								height:         32
+								radius:         8
+								iconSize:       18
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onReplaceOne
+								semanticsLabel: "Replace current match"
+							}
+
+							IconButton {
+								icon:           done_all
+								variant:        standard
+								width:          32
+								height:         32
+								radius:         8
+								iconSize:       18
+								iconColor:      theme.onSurface
+								background:     "#00000000"
+								onClick:        store.Editor.onReplaceAll
+								semanticsLabel: "Replace all matches"
+							}
+
+							IconButton {
+								icon:           close
+								variant:        standard
+								width:          32
+								height:         32
+								radius:         8
+								iconSize:       18
+								iconColor:      theme.onSurfaceVariant
+								background:     "#00000000"
+								onClick:        store.Editor.onFindClose
+								semanticsLabel: "Close find bar"
+							}
+						}
+
+						Row {
+							flex:   1
+							width:  100%
+							height: 100%
+
+							Column {
+								flex:   1
+								width:  100%
+								height: 100%
+
+								Code {
+									id:                   editor
+									semanticsLabel:       "Code editor"
+									semanticsHint:        "Edit the active file. Press Ctrl+P to open a file or Ctrl+Shift+P for commands."
+									flex:                 1
+									width:                100%
+									text:                 ""
+									language:             goi
+									editable:             false
+									lineNumbers:          true
+									highlightCurrentLine: true
+									showCopy:             false
+									padding:              14
+									background:           theme.surface
+								}
+							}
+
+							Rectangle {
+								visible:    store.Editor.splitEditor
+								width:      4
+								height:     100%
+								background: theme.surfaceContainerHighest
+							}
+
+							Column {
+								visible: store.Editor.splitEditor
+								flex:    1
+								width:   100%
+								height:  100%
+
+								Row {
+									width:          100%
+									height:         24
+									paddingLeft:    12
+									crossAxisAlign: center
+									background:     theme.surfaceContainerLow
+
+									Text {
+										text:     store.Editor.splitFile
+										role:     labelSmall
+										color:    theme.onSurfaceVariant
+										truncate: true
+									}
+								}
+
+								Code {
+									id:                   editor2
+									semanticsLabel:       "Second code editor"
+									semanticsHint:        "Edit the file open in the side pane."
+									flex:                 1
+									width:                100%
+									text:                 ""
+									language:             goi
+									editable:             false
+									lineNumbers:          true
+									highlightCurrentLine: true
+									showCopy:             false
+									padding:              14
+									background:           theme.surface
+								}
+							}
+						}
+					}
+
+					Column {
+						width:      100%
+						height:     100%
+						background: theme.surfaceContainerLowest
+
+						Row {
+							width:          100%
+							height:         30
+							crossAxisAlign: center
+							background:     theme.surfaceContainer
+
+							Row {
+								height:         30
+								crossAxisAlign: center
+
+								Row {
+									height:         30
+									paddingLeft:    10
+									paddingRight:   10
+									crossAxisAlign: center
+									background:     store.Editor.panel == "terminal" ? theme.surfaceContainerLowest : theme.surfaceContainer
+									onClick:        func() {
+										store.Editor.onShowPanel("terminal")
+									}
+
+									Text {
+										text:  "TERMINAL"
+										role:  labelSmall
+										color: store.Editor.panel == "terminal" ? theme.onSurface : theme.onSurfaceVariant
+									}
+								}
+
+								Row {
+									height:         30
+									paddingLeft:    10
+									paddingRight:   10
+									crossAxisAlign: center
+									background:     store.Editor.panel == "problems" ? theme.surfaceContainerLowest : theme.surfaceContainer
+									onClick:        func() {
+										store.Editor.onShowPanel("problems")
+									}
+
+									Text {
+										text:  formatf("PROBLEMS %d", store.Editor.problemCount)
+										role:  labelSmall
+										color: store.Editor.panel == "problems" ? theme.onSurface : theme.onSurfaceVariant
+									}
+								}
+
+								Row {
+									height:         30
+									paddingLeft:    10
+									paddingRight:   10
+									crossAxisAlign: center
+									background:     store.Editor.panel == "output" ? theme.surfaceContainerLowest : theme.surfaceContainer
+									onClick:        func() {
+										store.Editor.onShowPanel("output")
+									}
+
+									Text {
+										text:  "OUTPUT"
+										role:  labelSmall
+										color: store.Editor.panel == "output" ? theme.onSurface : theme.onSurfaceVariant
+									}
+								}
+							}
+
+							Row {
+								flex:           1
+								visible:        store.Editor.panel == "terminal"
+								height:         30
+								scroll:         true
+								crossAxisAlign: center
+
+								for _, tt := range store.Editor.termTabs {
+									Row {
+										key:            tt.id
+										semanticsRole:  tab
+										semanticsLabel: formatf("Terminal tab %s", tt.title)
+										height:         30
+										paddingLeft:    10
+										paddingRight:   6
+										gap:            5
+										crossAxisAlign: center
+										background:     tt.id == store.Editor.activeTerm ? theme.surfaceContainerLowest : theme.surfaceContainer
+										onClick:        func() {
+											store.Editor.onTermTab(tt.id)
+										}
+
+										Text {
+											text:  tt.title
+											role:  labelSmall
+											color: tt.id == store.Editor.activeTerm ? theme.onSurface : theme.onSurfaceVariant
+										}
+
+										IconButton {
+											icon:           close
+											variant:        standard
+											width:          18
+											height:         18
+											radius:         9
+											iconSize:       13
+											iconColor:      theme.onSurfaceVariant
+											background:     "#00000000"
+											opacity:        parent.state.hover ? 1 : 0
+											semanticsLabel: formatf("Close terminal %s", tt.title)
+											onClick:        func() {
+												store.Editor.onCloseTerm(tt.id)
+											}
+										}
+									}
+								}
+							}
+
+							IconButton {
+								icon:           add
+								visible:        store.Editor.panel == "terminal"
+								variant:        standard
+								width:          24
+								height:         24
+								radius:         6
+								iconSize:       16
+								iconColor:      theme.onSurfaceVariant
+								background:     "#00000000"
+								onClick:        store.Editor.onNewTerm
+								semanticsLabel: "New terminal"
+							}
+						}
+
+						Stack {
+							flex:   1
+							width:  100%
+							height: 100%
+
+							Column {
+								visible: store.Editor.panel == "terminal"
+								flex:    1
+								width:   100%
+								height:  100%
+
+								for _, tt := range store.Editor.termTabs {
+									Terminal {
+										key:            tt.id
+										visible:        tt.id == store.Editor.activeTerm
+										semanticsLabel: formatf("Terminal %s", tt.title)
+										width:          100%
+										height:         100%
+										fontSize:       13
+										scrollback:     4000
+										padding:        10
+									}
+								}
+							}
+
+							Column {
+								visible: store.Editor.panel == "problems"
+								flex:    1
+								width:   100%
+								height:  100%
+								padding: 6
+								gap:     4
+
+								Text {
+									visible: store.Editor.problemCount == 0
+									text:    "No problems detected."
+									role:    bodySmall
+									color:   theme.onSurfaceVariant
+									padding: 8
+								}
+
+								List {
+									flex:    1
+									width:   100%
+									spacing: 0
+
+									for _, p := range store.Editor.problems {
+										ListItem {
+											height:      30
+											label:       formatf("%s:%d:%d  %s", p.file, p.line, p.col, p.message)
+											leadingIcon: error
+											onClick:     func() {
+												store.Editor.onProblemPick(p.file, p.line, p.col)
+											}
+										}
+									}
+								}
+							}
+
+							Column {
+								visible: store.Editor.panel == "output"
+								flex:    1
+								width:   100%
+								height:  100%
+
+								Code {
+									id:          outputView
+									flex:        1
+									width:       100%
+									height:      100%
+									text:        store.Editor.output
+									language:    text
+									editable:    false
+									lineNumbers: false
+									showCopy:    false
+									padding:     10
+									background:  theme.surface
+								}
+							}
+						}
+					}
+				}
+			}
+
+			Row {
+				width:          100%
+				height:         24
+				paddingX:       10
+				crossAxisAlign: center
+				mainAxisAlign:  spaceBetween
+				background:     theme.primary
+
+				Text {
+					text:     store.Editor.status
+					role:     labelSmall
+					color:    theme.onPrimary
+					truncate: true
+				}
+
+				Row {
+					gap: 14
+
+					Text {
+						text:  store.Editor.project
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  store.Editor.languageLabel
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  formatf("Ln %d, Col %d", store.Editor.cursorLine, store.Editor.cursorCol)
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  store.Editor.encoding
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+
+					Text {
+						text:  store.Editor.lineEnding
+						role:  labelSmall
+						color: theme.onPrimary
+					}
+				}
+			}
+		}
+
+		// ---- in-app fallback for machines without a native folder dialog
+		Stack {
+			id:      folderDialog
+			visible: false
+			width:   100%
+			height:  100%
+			zIndex:  15
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Dialog {
+					label:      "Open Folder"
+					supporting: "Enter the path to a project folder."
+					width:      520
+
+					Column {
+						padding: 16
+						gap:     14
+
+						TextField {
+							id:        folderPath
+							label:     "Folder path"
+							width:     100%
+							autoFocus: true
+							onSubmit:  store.Editor.onFolderSubmitPath
+						}
+
+						Row {
+							width:          100%
+							mainAxisAlign:  end
+							crossAxisAlign: center
+							gap:            8
+
+							Button {
+								label:   "Cancel"
+								variant: text
+								onClick: store.Editor.onFolderCancel
+							}
+
+							Button {
+								label:   "Open"
+								variant: filled
+								onClick: store.Editor.onFolderSubmit
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// ---- keyboard shortcuts editor
+		Stack {
+			id:      shortcutsDialog
+			visible: store.Editor.showShortcuts
+			width:   100%
+			height:  100%
+			zIndex:  21
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onShortcutsClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Column {
+					width:      560
+					height:     560
+					padding:    12
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					Row {
+						width:          100%
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Column {
+							gap: 2
+
+							Text {
+								text:  "Keyboard Shortcuts"
+								role:  titleSmall
+								color: theme.onSurface
+							}
+
+							Text {
+								text:  "Click a row to change its shortcut. Use Mod, Ctrl, Alt, Shift and a key."
+								role:  labelSmall
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:           close
+							variant:        standard
+							width:          28
+							height:         28
+							radius:         7
+							iconSize:       17
+							iconColor:      theme.onSurfaceVariant
+							background:     "#00000000"
+							onClick:        store.Editor.onShortcutsClose
+							semanticsLabel: "Close keyboard shortcuts"
+						}
+					}
+
+					List {
+						flex:    1
+						width:   100%
+						spacing: 0
+
+						for _, sc := range store.Editor.shortcuts {
+							ListItem {
+								height:       44
+								label:        sc.label
+								supporting:   sc.shortcut
+								trailingIcon: edit
+								onClick:      func() {
+									store.Editor.onShortcutPick(sc.id)
+								}
+							}
+						}
+					}
+
+					Row {
+						width:          100%
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Button {
+							label:   "Reset All"
+							variant: text
+							onClick: store.Editor.onResetShortcuts
+						}
+
+						Button {
+							label:   "Done"
+							variant: filled
+							onClick: store.Editor.onShortcutsClose
+						}
+					}
+				}
+			}
+		}
+
+		// ---- extensions manager
+		Stack {
+			id:      extensionsDialog
+			visible: store.Editor.showExtensions
+			width:   100%
+			height:  100%
+			zIndex:  23
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onExtensionsClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Column {
+					width:      620
+					height:     560
+					padding:    12
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					Row {
+						width:          100%
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Column {
+							gap: 2
+
+							Text {
+								text:  "Extensions"
+								role:  titleSmall
+								color: theme.onSurface
+							}
+
+							Text {
+								text:  "Click an extension to enable or disable it. Manifests live in .goi-studio/extensions."
+								role:  labelSmall
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:           close
+							variant:        standard
+							width:          28
+							height:         28
+							radius:         7
+							iconSize:       17
+							iconColor:      theme.onSurfaceVariant
+							background:     "#00000000"
+							onClick:        store.Editor.onExtensionsClose
+							semanticsLabel: "Close extensions manager"
+						}
+					}
+
+					Text {
+						visible: len(store.Editor.extensions) == 0
+						text:    "No extensions installed."
+						role:    bodySmall
+						color:   theme.onSurfaceVariant
+						padding: 8
+					}
+
+					List {
+						flex:    1
+						width:   100%
+						spacing: 2
+
+						for _, ext := range store.Editor.extensions {
+							ListItem {
+								height:       52
+								label:        formatf("%s v%s", ext.name, ext.version)
+								supporting:   ext.description
+								trailingIcon: power_settings_new
+								selected:     ext.enabled
+								onClick:      func() {
+									store.Editor.onExtensionToggle(ext.name)
+								}
+							}
+						}
+					}
+
+					Row {
+						width:          100%
+						mainAxisAlign:  spaceBetween
+						crossAxisAlign: center
+
+						Row {
+							gap: 4
+
+							Button {
+								label:   "Reload"
+								variant: text
+								onClick: store.Editor.onReloadExtensions
+							}
+
+							Button {
+								label:   "Install…"
+								variant: text
+								onClick: store.Editor.onInstallExtension
+							}
+						}
+
+						Button {
+							label:   "Done"
+							variant: filled
+							onClick: store.Editor.onExtensionsClose
+						}
+					}
+				}
+			}
+		}
+
+		// ---- LSP completion popup anchored below the caret
+		Stack {
+			id:            completionDialog
+			visible:       store.Editor.showCompletions
+			width:         100%
+			height:        100%
+			zIndex:        22
+			pointerEvents: none
+
+			Positioned {
+				id:            completionPos
+				left:          0
+				top:           0
+				pointerEvents: auto
+
+				Column {
+					width:           480
+					height:          store.Editor.completionHeight
+					radius:          12
+					background:      theme.surfaceContainerHighest
+					borderColor:     theme.outlineVariant
+					borderThickness: 1
+					shadow:          0 8 24 #00000066
+
+					Row {
+						width:          100%
+						height:         36
+						paddingLeft:    12
+						paddingRight:   8
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Row {
+							gap:            7
+							crossAxisAlign: center
+
+							Icon {
+								icon:  auto_awesome
+								size:  15
+								color: theme.primary
+							}
+
+							Text {
+								text:  "IntelliSense"
+								role:  labelMedium
+								color: theme.onSurface
+							}
+
+							Text {
+								text:  formatf("%d", store.Editor.completionCount)
+								role:  labelSmall
+								color: theme.onSurfaceVariant
+							}
+						}
+
+						IconButton {
+							icon:           close
+							variant:        standard
+							width:          26
+							height:         26
+							radius:         7
+							iconSize:       16
+							iconColor:      theme.onSurfaceVariant
+							background:     "#00000000"
+							onClick:        store.Editor.onCompletionClose
+							semanticsLabel: "Close completions"
+						}
+					}
+
+					Divider {}
+
+					List {
+						flex:          1
+						width:         100%
+						spacing:       0
+						paddingX:      6
+						paddingTop:    4
+						paddingBottom: 4
+
+						for _, c := range store.Editor.completions {
+							ListItem {
+								height:      38
+								label:       c.label
+								supporting:  c.detail
+								leadingIcon: c.icon
+								selected:    c.selected
+								onClick:     func() {
+									store.Editor.onCompletionPick(c.insert)
+								}
+							}
+						}
+					}
+
+					Divider {}
+
+					Row {
+						width:          100%
+						height:         28
+						paddingLeft:    12
+						paddingRight:   12
+						gap:            12
+						crossAxisAlign: center
+
+						Text {
+							text:  "Up/Down Navigate"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						Text {
+							text:  "Enter Accept"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+
+						Text {
+							text:  "Esc Dismiss"
+							role:  labelSmall
+							color: theme.onSurfaceVariant
+						}
+					}
+				}
+			}
+		}
+
+		// ---- mouse hover tooltip pinned near the pointer
+		Stack {
+			id:            hoverTipLayer
+			visible:       store.Editor.showHoverTip
+			width:         100%
+			height:        100%
+			zIndex:        24
+			pointerEvents: none
+
+			Positioned {
+				id:   hoverTip
+				left: 0
+				top:  0
+
+				Column {
+					width:      420
+					padding:    10
+					gap:        4
+					radius:     8
+					background: theme.surfaceContainerHighest
+
+					Text {
+						text:  store.Editor.hoverTipText
+						role:  bodySmall
+						color: theme.onSurface
+						wrap:  true
+					}
+				}
+			}
+		}
+
+		// ---- LSP hover popup
+		Stack {
+			id:      hoverDialog
+			visible: store.Editor.showHover
+			width:   100%
+			height:  100%
+			zIndex:  22
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onHoverClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Column {
+					width:      560
+					padding:    14
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					Row {
+						width:          100%
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Text {
+							text:  store.Editor.hoverTitle
+							role:  titleSmall
+							color: theme.onSurface
+						}
+
+						IconButton {
+							icon:           close
+							variant:        standard
+							width:          28
+							height:         28
+							radius:         7
+							iconSize:       17
+							iconColor:      theme.onSurfaceVariant
+							background:     "#00000000"
+							onClick:        store.Editor.onHoverClose
+							semanticsLabel: "Close hover information"
+						}
+					}
+
+					Code {
+						id:          hoverView
+						width:       100%
+						height:      240
+						text:        store.Editor.hoverText
+						language:    text
+						editable:    false
+						lineNumbers: false
+						showCopy:    false
+						padding:     10
+						background:  theme.surface
+					}
+				}
+			}
+		}
+
+		// ---- git diff viewer
+		Stack {
+			id:      gitDiff
+			visible: store.Editor.showDiff
+			width:   100%
+			height:  100%
+			zIndex:  19
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onDiffClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Column {
+					width:      760
+					height:     600
+					padding:    12
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					Row {
+						width:          100%
+						crossAxisAlign: center
+						mainAxisAlign:  spaceBetween
+
+						Text {
+							text:     formatf("Diff: %s", store.Editor.diffTitle)
+							role:     titleSmall
+							color:    theme.onSurface
+							truncate: true
+						}
+
+						IconButton {
+							icon:           close
+							variant:        standard
+							width:          28
+							height:         28
+							radius:         7
+							iconSize:       17
+							iconColor:      theme.onSurfaceVariant
+							background:     "#00000000"
+							onClick:        store.Editor.onDiffClose
+							semanticsLabel: "Close diff view"
+						}
+					}
+
+					Code {
+						id:          diffView
+						flex:        1
+						width:       100%
+						text:        store.Editor.diffText
+						language:    diff
+						editable:    false
+						lineNumbers: false
+						showCopy:    false
+						padding:     10
+						background:  theme.surface
+					}
+				}
+			}
+		}
+
+		// ---- settings dialog
+		Stack {
+			id:      settingsDialog
+			visible: store.Editor.showSettings
+			width:   100%
+			height:  100%
+			zIndex:  18
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onSettingsClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Dialog {
+					label:      "Settings"
+					supporting: "Changes apply immediately and are saved for the next launch."
+					width:      480
+
+					Column {
+						padding: 16
+						gap:     14
+
+						Select {
+							id:            settingsTheme
+							label:         "Theme"
+							options:       ["System", "Light", "Dark"]
+							selectedIndex: 0
+							width:         100%
+						}
+
+						TextField {
+							id:    settingsFont
+							label: "Editor font size (8–36)"
+							width: 100%
+						}
+
+						TextField {
+							id:    settingsTab
+							label: "Tab size (1–16)"
+							width: 100%
+						}
+
+						Switch {
+							id:      settingsSpaces
+							label:   "Insert spaces when pressing Tab"
+							checked: true
+						}
+
+						Switch {
+							id:      settingsHighContrast
+							label:   "High contrast colours"
+							checked: false
+						}
+
+						Row {
+							width:          100%
+							mainAxisAlign:  spaceBetween
+							crossAxisAlign: center
+
+							Button {
+								label:   "Keyboard Shortcuts…"
+								variant: text
+								onClick: store.Editor.onOpenShortcuts
+							}
+
+							Button {
+								label:   "Done"
+								variant: filled
+								onClick: store.Editor.onSettingsClose
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// ---- external file-change conflict warning
+		Stack {
+			id:      conflictDialog
+			visible: store.Editor.showConflict
+			width:   100%
+			height:  100%
+			zIndex:  20
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Dialog {
+					label:      "File Changed on Disk"
+					supporting: store.Editor.conflictMessage
+					width:      480
+
+					Row {
+						width:          100%
+						padding:        16
+						gap:            8
+						mainAxisAlign:  end
+						crossAxisAlign: center
+
+						Button {
+							label:   "Keep My Changes"
+							variant: text
+							onClick: store.Editor.onConflictKeep
+						}
+
+						Button {
+							label:   "Reload from Disk"
+							variant: filled
+							onClick: store.Editor.onConflictReload
+						}
+					}
+				}
+			}
+		}
+
+		// ---- quick open overlay
+		Stack {
+			id:      quickOpen
+			visible: store.Editor.showQuickOpen
+			width:   100%
+			height:  100%
+			zIndex:  25
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onQuickClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				paddingTop:     64
+				crossAxisAlign: center
+
+				Column {
+					width:      560
+					padding:    12
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					TextField {
+						id:        qoInput
+						label:     "Go to file"
+						width:     100%
+						height:    56
+						autoFocus: true
+						onEdit:    store.Editor.onQuickFilter
+						onSubmit:  store.Editor.onQuickSubmit
+					}
+
+					List {
+						width:   100%
+						height:  320
+						spacing: 0
+
+						for _, f := range store.Editor.quickFiles {
+							ListItem {
+								height:      34
+								label:       f.rel
+								leadingIcon: description
+								onClick:     func() {
+									store.Editor.onQuickPick(f.path)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// ---- go to symbol overlay
+		Stack {
+			id:      symbolOpen
+			visible: store.Editor.showSymbols
+			width:   100%
+			height:  100%
+			zIndex:  26
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+				onClick:    store.Editor.onSymbolClose
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				paddingTop:     64
+				crossAxisAlign: center
+
+				Column {
+					width:      520
+					padding:    12
+					gap:        8
+					radius:     12
+					background: theme.surfaceContainerHigh
+
+					TextField {
+						id:        symInput
+						label:     "Go to symbol"
+						width:     100%
+						height:    56
+						autoFocus: true
+						onEdit:    store.Editor.onSymbolFilter
+						onSubmit:  store.Editor.onSymbolSubmit
+					}
+
+					List {
+						width:   100%
+						height:  300
+						spacing: 0
+
+						for _, sym := range store.Editor.symbols {
+							ListItem {
+								height:      34
+								label:       formatf("%s  :%d", sym.name, sym.line)
+								leadingIcon: tag
+								onClick:     func() {
+									store.Editor.onSymbolPick(sym.line, sym.col)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// ---- file action dialog: rename and delete confirmation
+		Stack {
+			id:      actionDialog
+			visible: false
+			width:   100%
+			height:  100%
+			zIndex:  16
+
+			Rectangle {
+				width:      100%
+				height:     100%
+				background: "#000000AA"
+			}
+
+			Column {
+				width:          100%
+				height:         100%
+				mainAxisAlign:  center
+				crossAxisAlign: center
+
+				Dialog {
+					label:      store.Editor.actionTitle
+					supporting: store.Editor.actionMessage
+					width:      460
+
+					Column {
+						padding: 16
+						gap:     14
+
+						TextField {
+							id:        actionInput
+							label:     "Name"
+							width:     100%
+							visible:   store.Editor.showActionInput
+							autoFocus: true
+							onSubmit:  store.Editor.onActionSubmit
+						}
+
+						Row {
+							width:          100%
+							mainAxisAlign:  end
+							crossAxisAlign: center
+							gap:            8
+
+							Button {
+								label:   "Cancel"
+								variant: text
+								onClick: store.Editor.onActionCancel
+							}
+
+							Button {
+								label:   store.Editor.actionConfirmLabel
+								variant: filled
+								onClick: store.Editor.onActionConfirm
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// The palette paints over the window itself, so it needs no box. A
+		// closed full-window palette hit-tests as an overlay on v0.41.8 and
+		// swallows every click, so keep it zero-sized while pinned there.
+		CommandPalette {
+			id:             palette
+			width:          0
+			height:         0
+			placeholder:    "Type a command…"
+			semanticsLabel: "Command palette"
+			semanticsHint:  "Type a command name and press Enter."
+			zIndex:         30
+		}
+	}
+}
