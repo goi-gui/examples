@@ -2,7 +2,7 @@ module kanban
 
 go 1.27.4
 
-require github.com/goi-gui/goi v0.42.6
+require github.com/goi-gui/goi v0.42.7
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast v1.1.2 // indirect
