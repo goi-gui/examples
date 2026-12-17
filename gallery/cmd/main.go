@@ -206,66 +206,22 @@ func main() {
 			}
 		}
 
-		// The drawer slides in from the left edge and back out to it. translateX
-		// is the animation (left reserves -1 for "auto") and visibility only
-		// flips at the ends, so a half-open sheet keeps drawing; a second press
-		// mid-slide continues from where it is instead of jumping.
-		const drawerW = 320
-		var drawerStop *ui.Tween
-		slideDrawer := func(frame *ui.Positioned, to float64, visibleAfter bool, done func()) {
-			if drawerStop != nil {
-				drawerStop.Stop()
-				drawerStop = nil
-			}
-			from := frame.TranslateX.Get()
-			if from == to {
-				frame.SetVisible(visibleAfter)
-				if done != nil {
-					done()
-				}
-				return
-			}
-			ease := ui.Emphasized
-			if to > from {
-				ease = ui.Standard
-			}
-			drawerStop = app.Tween(250*time.Millisecond, ease, func(p float64) {
-				frame.TranslateX.Set(from + (to-from)*p)
-				if p >= 1 {
-					frame.SetVisible(visibleAfter)
-					if done != nil {
-						done()
-					}
-				}
-			})
-		}
+		// The DrawerWrapper owns the slide, scrim and swipe gesture; Go only sets
+		// the state and remembers it across hot reloads.
 		setDrawer := func(open bool) {
 			drawerOpen = open
-			scrim, _ := w.ByID[*ui.Rectangle]("scrim")
-			frame, err := w.ByID[*ui.Positioned]("drawerFrame")
+			drawer, err := w.ByID[*ui.DrawerWrapper]("drawer")
 			if err != nil {
 				return
 			}
 			if open {
-				if !frame.Base().Visible() {
-					frame.TranslateX.Set(-drawerW)
-					frame.SetVisible(true)
-				}
-				if scrim != nil {
-					scrim.SetVisible(true)
-				}
-				slideDrawer(frame, 0, true, nil)
-				return
+				drawer.Open()
+			} else {
+				drawer.Close()
 			}
-			if !frame.Base().Visible() {
-				return
-			}
-			// The scrim stays for the slide out, then goes with the sheet.
-			slideDrawer(frame, -drawerW, false, func() {
-				if scrim != nil {
-					scrim.SetVisible(false)
-				}
-			})
+		}
+		if drawer, err := w.ByID[*ui.DrawerWrapper]("drawer"); err == nil {
+			drawer.OnToggle(func(open bool) { drawerOpen = open })
 		}
 
 		// Both theme controls drive this one function: the rail switch and the
@@ -399,14 +355,6 @@ func main() {
 				}
 			})
 		}
-		if scrim, err := w.ByID[*ui.Rectangle]("scrim"); err == nil {
-			scrim.OnClick(func(ui.ClickEvent) { setDrawer(false) })
-		}
-		w.OnKey(func(e ui.KeyEvent) {
-			if e.Key == ui.KeyEscape {
-				setDrawer(false)
-			}
-		})
 
 		// The data demo: the design's for loop builds one row per item, so
 		// Bind only supplies the slice.

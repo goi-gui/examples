@@ -28,256 +28,242 @@ Window {
 	maximized:       true
 
 	Stack {
-		Row {
-			spacing: 0
+		DrawerWrapper {
+			id:   drawer
+			mode: overlay
 
-			// ---- medium and expanded: rail
-			NavigationRail {
-				id:            rail
-				visible:       responsive {
-					base: false
-					sm: true
-				}
-				// Room under the theme switch, so it does not touch the edge.
-				paddingTop:    16
-				paddingBottom: 16
+			$leading {
+				NavigationDrawer {
+					label: "Categories"
+					width: 320
 
-				NavigationItem {
-					label:       "Buttons"
-					leadingIcon: smart_button
-					selected:    true
-				}
+					NavigationItem {
+						id:          drawerButtons
+						label:       "Buttons"
+						leadingIcon: smart_button
+						selected:    true
+					}
 
-				NavigationItem {
-					label:       "Inputs"
-					leadingIcon: tune
-				}
+					NavigationItem {
+						id:          drawerInputs
+						label:       "Inputs"
+						leadingIcon: tune
+					}
 
-				NavigationItem {
-					label:       "Surfaces"
-					leadingIcon: layers
-				}
+					NavigationItem {
+						id:          drawerSurfaces
+						label:       "Surfaces"
+						leadingIcon: layers
+					}
 
-				NavigationItem {
-					label:       "Feedback"
-					leadingIcon: notifications
-				}
+					NavigationItem {
+						id:          drawerFeedback
+						label:       "Feedback"
+						leadingIcon: notifications
+					}
 
-				NavigationItem {
-					label:       "Layout"
-					leadingIcon: dashboard
-				}
+					NavigationItem {
+						id:          drawerLayout
+						label:       "Layout"
+						leadingIcon: dashboard
+					}
 
-				NavigationItem {
-					label:       "Motion"
-					leadingIcon: animation
-				}
+					NavigationItem {
+						id:          drawerMotion
+						label:       "Motion"
+						leadingIcon: animation
+					}
 
-				NavigationItem {
-					label:       "Table"
-					leadingIcon: table_chart
-				}
+					NavigationItem {
+						id:          drawerTable
+						label:       "Table"
+						leadingIcon: table_chart
+					}
 
-				NavigationItem {
-					label:       "Typography"
-					leadingIcon: text_fields
-				}
+					NavigationItem {
+						id:          drawerTypography
+						label:       "Typography"
+						leadingIcon: text_fields
+					}
 
-				NavigationItem {
-					label:       "Markdown"
-					leadingIcon: article
-				}
+					NavigationItem {
+						id:          drawerMarkdown
+						label:       "Markdown"
+						leadingIcon: article
+					}
 
-				NavigationItem {
-					label:       "Mermaid"
-					leadingIcon: account_tree
-				}
+					NavigationItem {
+						id:          drawerMermaid
+						label:       "Mermaid"
+						leadingIcon: account_tree
+					}
 
-				NavigationItem {
-					label:       "Media"
-					leadingIcon: perm_media
-				}
+					NavigationItem {
+						id:          drawerMedia
+						label:       "Media"
+						leadingIcon: perm_media
+					}
 
-				NavigationItem {
-					label:       "Charts"
-					leadingIcon: bar_chart
-				}
+					NavigationItem {
+						id:          drawerCharts
+						label:       "Charts"
+						leadingIcon: bar_chart
+					}
 
-				// The theme lives at the bottom of the rail, where a rail puts its
-				// own actions, instead of floating in the app bar.
-				Rectangle {
-					flex: 1
-				}
+					// Same place a rail keeps its own actions: pinned to the bottom,
+					// after a spacer, so the list can grow above it.
+					Rectangle {
+						flex: 1
+					}
 
-				Switch {
-					id:        railTheme
-					width:     52
-					alignSelf: center
-					checked:   app.dark
-					// Checked means dark, so the checked thumb carries the moon.
-					iconOn:    dark_mode
-					iconOff:   light_mode
+					Switch {
+						id:           drawerTheme
+						label:        "Dark mode"
+						checked:      app.dark
+						iconOn:       dark_mode
+						iconOff:      light_mode
+						marginLeft:   12
+						marginRight:  12
+						marginBottom: 16
+					}
 				}
 			}
 
-			Column {
+			Row {
 				spacing: 0
-				flex:    1
 
-				TopAppBar {
-					id:          appbar
-					label:       "Buttons"
-					// The hamburger is the compact-only way into the drawer: at
-					// sm and up the rail is on screen, so the bar drops it.
-					leadingIcon: responsive {
-						base: menu
-						sm: ""
+				// ---- medium and expanded: rail
+				NavigationRail {
+					id:            rail
+					visible:       responsive {
+						base: false
+						sm: true
+					}
+					// Room under the theme switch, so it does not touch the edge.
+					paddingTop:    16
+					paddingBottom: 16
+
+					NavigationItem {
+						label:       "Buttons"
+						leadingIcon: smart_button
+						selected:    true
+					}
+
+					NavigationItem {
+						label:       "Inputs"
+						leadingIcon: tune
+					}
+
+					NavigationItem {
+						label:       "Surfaces"
+						leadingIcon: layers
+					}
+
+					NavigationItem {
+						label:       "Feedback"
+						leadingIcon: notifications
+					}
+
+					NavigationItem {
+						label:       "Layout"
+						leadingIcon: dashboard
+					}
+
+					NavigationItem {
+						label:       "Motion"
+						leadingIcon: animation
+					}
+
+					NavigationItem {
+						label:       "Table"
+						leadingIcon: table_chart
+					}
+
+					NavigationItem {
+						label:       "Typography"
+						leadingIcon: text_fields
+					}
+
+					NavigationItem {
+						label:       "Markdown"
+						leadingIcon: article
+					}
+
+					NavigationItem {
+						label:       "Mermaid"
+						leadingIcon: account_tree
+					}
+
+					NavigationItem {
+						label:       "Media"
+						leadingIcon: perm_media
+					}
+
+					NavigationItem {
+						label:       "Charts"
+						leadingIcon: bar_chart
+					}
+
+					// The theme lives at the bottom of the rail, where a rail puts its
+					// own actions, instead of floating in the app bar.
+					Rectangle {
+						flex: 1
+					}
+
+					Switch {
+						id:        railTheme
+						width:     52
+						alignSelf: center
+						checked:   app.dark
+						// Checked means dark, so the checked thumb carries the moon.
+						iconOn:    dark_mode
+						iconOff:   light_mode
 					}
 				}
 
-				// ---- one page at a time
-				Stack {
-					flex: 1
+				Column {
+					spacing: 0
+					flex:    1
 
-					ButtonsPage {}
+					TopAppBar {
+						id:          appbar
+						label:       "Buttons"
+						// The hamburger is the compact-only way into the drawer: at
+						// sm and up the rail is on screen, so the bar drops it.
+						leadingIcon: responsive {
+							base: menu
+							sm: ""
+						}
+					}
 
-					InputsPage {}
+					// ---- one page at a time
+					Stack {
+						flex: 1
 
-					SurfacesPage {}
+						ButtonsPage {}
 
-					FeedbackPage {}
+						InputsPage {}
 
-					LayoutPage {}
+						SurfacesPage {}
 
-					MotionPage {}
+						FeedbackPage {}
 
-					TablePage {}
+						LayoutPage {}
 
-					TypographyPage {}
+						MotionPage {}
 
-					MarkdownPage {}
+						TablePage {}
 
-					MermaidPage {}
+						TypographyPage {}
 
-					MediaPage {}
+						MarkdownPage {}
 
-					ChartsPage {}
-				}
-			}
-		}
+						MermaidPage {}
 
-		// ---- modal drawer: the same categories, for when a bar or rail is out of
-		// reach, plus the overlay pattern itself.
-		// The pages hold popover panels, which lift their branch above later
-		// siblings. zIndex is the stronger claim, so the drawer and its scrim
-		// stay on top of whatever the page contains.
-		Rectangle {
-			id:         scrim
-			zIndex:     1
-			background: #00000052
-			visible:    false
-		}
+						MediaPage {}
 
-		Positioned {
-			id:      drawerFrame
-			zIndex:  2
-			left:    0
-			top:     0
-			bottom:  0
-			width:   320
-			visible: false
-
-			NavigationDrawer {
-				label: "Categories"
-
-				NavigationItem {
-					id:          drawerButtons
-					label:       "Buttons"
-					leadingIcon: smart_button
-					selected:    true
-				}
-
-				NavigationItem {
-					id:          drawerInputs
-					label:       "Inputs"
-					leadingIcon: tune
-				}
-
-				NavigationItem {
-					id:          drawerSurfaces
-					label:       "Surfaces"
-					leadingIcon: layers
-				}
-
-				NavigationItem {
-					id:          drawerFeedback
-					label:       "Feedback"
-					leadingIcon: notifications
-				}
-
-				NavigationItem {
-					id:          drawerLayout
-					label:       "Layout"
-					leadingIcon: dashboard
-				}
-
-				NavigationItem {
-					id:          drawerMotion
-					label:       "Motion"
-					leadingIcon: animation
-				}
-
-				NavigationItem {
-					id:          drawerTable
-					label:       "Table"
-					leadingIcon: table_chart
-				}
-
-				NavigationItem {
-					id:          drawerTypography
-					label:       "Typography"
-					leadingIcon: text_fields
-				}
-
-				NavigationItem {
-					id:          drawerMarkdown
-					label:       "Markdown"
-					leadingIcon: article
-				}
-
-				NavigationItem {
-					id:          drawerMermaid
-					label:       "Mermaid"
-					leadingIcon: account_tree
-				}
-
-				NavigationItem {
-					id:          drawerMedia
-					label:       "Media"
-					leadingIcon: perm_media
-				}
-
-				NavigationItem {
-					id:          drawerCharts
-					label:       "Charts"
-					leadingIcon: bar_chart
-				}
-
-				// Same place a rail keeps its own actions: pinned to the bottom,
-				// after a spacer, so the list can grow above it.
-				Rectangle {
-					flex: 1
-				}
-
-				Switch {
-					id:           drawerTheme
-					label:        "Dark mode"
-					checked:      app.dark
-					iconOn:       dark_mode
-					iconOff:      light_mode
-					marginLeft:   12
-					marginRight:  12
-					marginBottom: 16
+						ChartsPage {}
+					}
 				}
 			}
 		}
